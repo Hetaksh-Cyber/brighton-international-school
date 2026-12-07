@@ -1,0 +1,53 @@
+# Robotics & STEM highlights. From brightoninternational.in/curriculum/robotics (relaunched site, Dec 2026).
+# The school's page lists four 2026-27 wins twice (duplicate pages); each appears once here.
+projectSubmitUrl: https://atlbrighton.netlify.app
+images: [2024/12/12.jpg, 2024/12/10.jpg, 2024/12/13.jpg, 2024/12/11.jpg, 2024/12/8.jpg, 2024/12/9.jpg]
+highlights:
+  - year: 2026-27
+    items:
+      - Second position at Brain Wave, Intelligence Fest 2026, KPS Dunda
+      - National award at Samsung Solve for Tomorrow 2026
+      - Startup funding at Vedic Shark Tank, Vedic International School
+      - First prize at Regional Science Centre Raipur on World Ozone Day
+      - First and second prizes at SRIJAN 5.0, Anjaneya University
+      - Won both robotics competitions at Excella Fest 2026, CPS Raipur
+      - Multiple awards at Youth Conclave 2026, NIT Raipur
+      - Second prize in two robotics events at Xplora 6.0, KPS Dunda
+  - year: 2025-26
+    items:
+      - Top 20 at BIGBANG 2026, Coimbatore
+      - First Prize in Junior and Senior categories at Scientific 2026
+      - Super Winner at Xplora 5.0, KPS Dunda
+      - Success at INSEF Science Fair 2026
+      - Multiple awards at Rising Spirit Fest, KPS Tulsi
+      - CBSE Regional Science Exhibition 2026
+      - Brightonites shine at Excella Fest 2025
+      - Top honours at SRIJAN 4.0
+      - National award at STEM Innovation League
+      - First Prize at Kanger Valley Biz-Pitch 2.0
+      - Selected for INSPIRE MANAK Awards 2026
+  - year: 2024-25
+    items:
+      - Win at a global competition, USA
+      - Gold at the INSEF National Fair
+      - Success at INSEF 2024
+      - Super Winner at CPS Excella Fest 2024
+      - First Prize at Anjaneya University, Srijan 2024
+      - Winner at Xplora "The Robotics Fest", KPS Dunda Raipur
+      - Selected in the Top 100 at IIT Delhi
+      - Selected in the Top 500 in India, Ideathon 2024
+      - 5-day workshop on Arduino and PCB design
+      - Intelifest 2024, KPS Dunda Raipur
+      - ATL Community Day
+      - 4-day workshop on Artificial Intelligence
+      - Training programme for teachers
+      - IDE Bootcamp 2024, Bhubaneswar
+  - year: 2023-24
+    items:
+      - Business model presentation, Anjaneya University
+      - Regional Science Exhibition 2023
+      - Intelifest 2023, KPS Dunda Raipur
+      - Science Exhibition 2023, CPS Raipur
+      - NEXUS 2023, SSIPMT Raipur
+      - Tinkerthon 2023, ATL-AIM Bilaspur
+      - Aurora 2023, DPS Raipur

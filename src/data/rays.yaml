@@ -1,0 +1,48 @@
+# Rays, the school magazine. Issues as listed on brightoninternational.in/blogs (relaunched site, captured 6 Dec 2026).
+# Each file is a PDF on the school's site. Add a new issue at the top of its year.
+years:
+  - year: 2026
+    issues:
+      - { title: "August 2026", file: "https://brightoninternational.in/files/2026/03/RAYS-August-2026.pdf" }
+      - { title: "January 2026", file: "https://brightoninternational.in/files/2026/03/RAYS-January-2026.pdf" }
+  - year: 2025
+    issues:
+      - { title: "September 2025", file: "https://brightoninternational.in/files/2026/03/RAYS-September-2025.pdf" }
+      - { title: "March 2025", file: "https://brightoninternational.in/files/2026/03/RAYS-March-2025.pdf" }
+  - year: 2024
+    issues:
+      - { title: "December 2024", file: "https://brightoninternational.in/files/2026/03/RAYS-December-2024.pdf" }
+      - { title: "August 2024", file: "https://brightoninternational.in/files/2024/09/Volume-25.pdf" }
+      - { title: "March 2024", file: "https://brightoninternational.in/files/2024/09/Volume-22-Brighton-Rays_6-04-2024.pdf" }
+  - year: 2023
+    issues:
+      - { title: "September 2023", file: "https://brightoninternational.in/files/2024/09/2023-Rays-Sept.pdf" }
+      - { title: "June 2023", file: "https://brightoninternational.in/files/2024/09/2023-Rays-June.pdf" }
+  - year: 2021
+    issues:
+      - { title: "October 2021", file: "https://brightoninternational.in/files/2024/09/2021-Rays-Oct_compressed.pdf" }
+  - year: 2020
+    issues:
+      - { title: "December 2020", file: "https://brightoninternational.in/files/2024/09/2020-Rays-Dec.pdf" }
+  - year: 2019
+    issues:
+      - { title: "October 2019", file: "https://brightoninternational.in/files/2024/09/2019-Rays-Oct.pdf" }
+      - { title: "August 2019", file: "https://brightoninternational.in/files/2024/09/2019-Rays-Aug.pdf" }
+  - year: 2018
+    issues:
+      - { title: "September 2018", file: "https://brightoninternational.in/files/2024/09/2018-Rays-Sept.pdf" }
+      - { title: "August 2018", file: "https://brightoninternational.in/files/2024/09/2018-Rays-Aug.pdf" }
+      - { title: "January 2018", file: "https://brightoninternational.in/files/2024/09/2018-Rays-January.pdf" }
+  - year: 2017
+    issues:
+      - { title: "October 2017", file: "https://brightoninternational.in/files/2024/09/2017-Rays-Oct.pdf" }
+  - year: 2016
+    issues:
+      - { title: "July 2016", file: "https://brightoninternational.in/files/2024/09/2016-Rays-July.pdf" }
+  - year: 2015
+    issues:
+      - { title: "December 2015", file: "https://brightoninternational.in/files/2024/09/2015-Rays-Dec.pdf" }
+      - { title: "November 2015", file: "https://brightoninternational.in/files/2024/09/2015-Rays-Nov.pdf" }
+  - year: 2013
+    issues:
+      - { title: "September 2013", file: "https://brightoninternational.in/files/2024/09/2013-Rays-Sept.pdf" }

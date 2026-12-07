@@ -1,0 +1,19 @@
+# CBSE board results, from https://brightoninternational.in/curriculum/board-results
+# Students' names are deliberately left out: they are minors, and the published figures need no names.
+# top = highest percentage in that year (Class X) or in each stream (Class XII).
+classX:
+  - { year: "2025-26", appeared: 142, pass: "100%", above90: 49, top: 98.8 }
+  - { year: "2024-25", appeared: 125, pass: "100%", above90: 34, top: 98.2 }
+  - { year: "2023-24", appeared: 93, pass: "100%", top: 97.2 }
+  - { year: "2022-23", appeared: 79, pass: "100%", above90: 13, top: 97.6 }
+  - { year: "2021-22", appeared: 94, pass: "98%", above90: 17, top: 97.6 }
+  - { year: "2020-21", appeared: 87, pass: "97%", above90: 8, top: 96.4 }
+  - { year: "2018-19", appeared: 74, pass: "98.6%", above90: 9, top: 95.8 }
+  - { year: "2017-18", appeared: 58, pass: "78%", above90: 1, top: 90.4 }
+classXII:
+  - { year: "2025-26", appeared: 90, pass: "100%", top: { Science: 94.2, Commerce: 96.4, HSBA: 94.6, Humanities: 95.8 } }
+  - { year: "2024-25", appeared: 64, pass: "100%", top: { Science: 91, Commerce: 96.4, HSBA: 92.6, Humanities: 94.2 } }
+  - { year: "2023-24", appeared: 94, pass: "100%", top: { Science: 93.2, Commerce: 96, HSBA: 95.6, Humanities: 95.2 } }
+  - { year: "2022-23", appeared: 66, pass: "95%", top: { Humanities: 92.2, Commerce: 92, Science: 92.2 } }
+  - { year: "2021-22", appeared: 93, pass: "98%", top: { Humanities: 95.8, Commerce: 91.2, Science: 94.2 } }
+  - { year: "2020-21", appeared: 91, pass: "98.9%", top: { Humanities: 96.4, Commerce: 94.4, Science: 94.2 } }

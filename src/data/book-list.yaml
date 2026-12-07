@@ -1,0 +1,187 @@
+# Migrated from https://brightoninternational.in/book-list/ (session 2025-26 list as published).
+# Edit freely; each class has a list of [subject, book, publisher].
+- class: Nursery
+  books:
+    - [EVS, "Pre-School EVS Activity Book (A)", Grafalco]
+    - [English, "Pre-School Picture Dictionary", Grafalco]
+    - [Hindi, "Bouncy Bears-1, हिंदी अ से अः", "Edutree Publishers Pvt. Ltd."]
+    - [Drawing, "Bouncy Bears Colouring Book A", "Edutree Publishers Pvt. Ltd."]
+- class: KG I
+  books:
+    - [EVS, "Sunbeam Picture Dictionary-A", "Sunbeam Publishers Pvt. Ltd."]
+    - [English, "Jolly English Reader (Text-cum-Workbook) Level-1", "Sunbeam Publishers Pvt. Ltd."]
+    - [Hindi, "Bouncy Bears- हिंदी शब्दज्ञान -2", "Edutree Publishers Pvt. Ltd."]
+    - [Drawing, "Colouring Book -C", "Edutree Publishers Pvt. Ltd."]
+- class: KG II
+  books:
+    - [English, "Jolly English Reader (Text-cum-Workbook) Level-2", "Sunbeam Publishers Pvt. Ltd."]
+    - [Hindi, "स्वर परिचय", "Blue Bills Publication"]
+- class: I
+  books:
+    - [English, "New English Ferry, Reader-1", "Macmillan Education"]
+    - [Maths, "Maths Ace Prime-1", Pearson]
+    - [Hindi, "सूर्यकिरण -1", "Macmillan Education"]
+    - [EVS, "The World-for You and Me-1", "Macmillan Education"]
+    - [GK, "Know Your Aptitude-1", "Goyal Brothers Prakashan"]
+- class: II
+  books:
+    - [English, "New English Ferry, Reader-2", "Macmillan Education"]
+    - [Maths, "New Maths Explorer -2", "Kirti Prakashan Pvt Ltd."]
+    - [Hindi, "सूर्यकिरण -2", "Macmillan Education"]
+    - [EVS, "The World-for You and Me-2", "Macmillan Education"]
+    - [GK, "Know Your Aptitude-2", "Goyal Brothers Prakashan"]
+- class: III
+  books:
+    - [English, "New English Ferry, Reader-3", "Macmillan Education"]
+    - [Maths, "New Maths Explorer -3", "Kirti Prakashan Pvt Ltd."]
+    - [Hindi, "सूर्यकिरण -3", "Macmillan Education"]
+    - [EVS, "The World-for You and Me-3", "Macmillan Education"]
+    - [GK, "Know Your Aptitude-3", "Goyal Brothers Prakashan"]
+- class: IV
+  books:
+    - [English, "New English Ferry, Reader-4", "Macmillan Education"]
+    - [Maths, "New Maths Explorer- 4", "Kirti Prakashan Pvt Ltd."]
+    - [Hindi, "सूर्यकिरण -4", "Macmillan Education"]
+    - [EVS, "The World-for You and Me-4", "Macmillan Education"]
+    - [GK, "Know Your Aptitude-4", "Goyal Brothers Prakashan"]
+- class: V
+  books:
+    - [English, "New English Ferry, Reader-5", "Macmillan Education"]
+    - [Maths, "New Maths Explorer-5", "Kirti Prakashan Pvt Ltd."]
+    - [Hindi, "सूर्यकिरण -5", "Macmillan Education"]
+    - [EVS, "The World-for You and Me-5", "Macmillan Education"]
+    - [GK, "Know Your Aptitude-5", "Goyal Brothers Prakashan"]
+- class: VI
+  books:
+    - [English, "New English Ferry, Reader-6", "Macmillan Education"]
+    - [Maths, "Ganita Prakash-6", NCERT]
+    - [Hindi, "सूर्यकिरण -6", "Macmillan Education"]
+    - [Social Studies, "Social Studies", NCERT]
+    - [Science, "Curiosity-6", NCERT]
+    - [Sanskrit, "Deepakam-6", NCERT]
+    - [Sanskrit, "व्याकरण -कणिका", "P.P. Brothers"]
+    - [GK, "Know Your Aptitude-6", "Goyal Brothers Prakashan"]
+- class: VII
+  books:
+    - [English, "New English Ferry, Reader-7", "Macmillan Education"]
+    - [Maths, "Ganita Prakash-7", NCERT]
+    - [Hindi, "सूर्यकिरण -7", "Macmillan Education"]
+    - [Social Studies, "Social Studies", NCERT]
+    - [Science, "Curiosity-7", NCERT]
+    - [Sanskrit, "Deepakam-7", NCERT]
+    - [Sanskrit, "व्याकरण -कणिका", "P.P. Brothers"]
+    - [GK, "Know Your Aptitude-7", "Goyal Brothers Prakashan"]
+- class: VIII
+  books:
+    - [English, "New English Ferry, Reader-8", "Macmillan Education"]
+    - [Maths, "Ganita Prakash-8", NCERT]
+    - [Hindi, "सूर्यकिरण -8", "Macmillan Education"]
+    - [Social Studies, "Social Studies", NCERT]
+    - [Science, "Curiosity-8", NCERT]
+    - [Sanskrit, "Deepakam-8", NCERT]
+    - [Sanskrit, "व्याकरण -कणिका", "P.P. Brothers"]
+    - [GK, "Know Your Aptitude-8", "Goyal Brothers Prakashan"]
+- class: IX
+  books:
+    - [English, "Moments", NCERT]
+    - [English, "Beehive", NCERT]
+    - [Maths, "Textbook of Mathematics", NCERT]
+    - [Hindi, "स्पर्श, भाग-1 (कोर्स बी)", NCERT]
+    - [Hindi, "संचयन, भाग-1 (कोर्स बी)", NCERT]
+    - [Social Studies, "History: India and the Contemporary World-I", NCERT]
+    - [Social Studies, "Geography: Contemporary India-I", NCERT]
+    - [Social Studies, "Civics: Democratic Politics-I", NCERT]
+    - [Social Studies, "Economics: Textbook for Class IX", NCERT]
+    - [Information Technology, "Information Technology Vocational-9", "Sumita Arora"]
+    - [Science, "Science Textbook for Class 9", NCERT]
+    - [Science, "Together with Lab Manual", "Rachna Sagar Publication"]
+    - [Sanskrit, "शेमुषी", NCERT]
+- class: X
+  books:
+    - [English, "Footprints without Feet", NCERT]
+    - [English, "First Flight", NCERT]
+    - [Maths, "Textbook of Mathematics", NCERT]
+    - [Hindi, "स्पर्श, भाग-2 (कोर्स बी)", NCERT]
+    - [Hindi, "संचयन, भाग-2 (कोर्स बी)", NCERT]
+    - [Social Science, "History: India and the Contemporary World-II", NCERT]
+    - [Social Science, "Geography: Contemporary India-II", NCERT]
+    - [Social Science, "Civics: Democratic Politics-II (New Edition)", NCERT]
+    - [Social Science, "Economics: Understanding Economic Development-II", NCERT]
+    - [Information Technology, "Information Technology Vocational-10", "Sumita Arora"]
+    - [Science, "Science Textbook for Class 10", NCERT]
+    - [Science, "Together with Lab Manual", "Rachna Sagar Publication"]
+    - [Sanskrit, "शेमुषी", NCERT]
+- class: XI (Maths & Biology)
+  books:
+    - [English, "Hornbill", NCERT]
+    - [English, "Snapshots", NCERT]
+    - [Physical Education, "Health and Physical Education", "Saraswati Publication"]
+    - [Physical Education, "Lab Manual", "Rohit Publication"]
+    - [Physics, "Textbook of Physics (Part I)", NCERT]
+    - [Physics, "Textbook of Physics (Part II)", NCERT]
+    - [Physics, "Comprehensive Laboratory Manual in Physics", "Laxmi Publication"]
+    - [Biology, "Textbook of Biology", NCERT]
+    - [Biology, "Together with Manual in Biology", "Rachna Sagar Publication"]
+    - [Chemistry, "Textbook of Chemistry (Part I)", NCERT]
+    - [Chemistry, "Textbook of Chemistry (Part II)", NCERT]
+    - [Chemistry, "Comprehensive Practical Chemistry", "Laxmi Publication"]
+    - [Mathematics, "Textbook of Mathematics", NCERT]
+    - [Informatics Practices, "Informatics Practices by Sumita Arora", "Dhanpat Rai Publication"]
+    - [Psychology, "Textbook of Psychology", NCERT]
+- class: XI (Humanities)
+  books:
+    - [English, "Hornbill", NCERT]
+    - [English, "Snapshots", NCERT]
+    - [Physical Education, "Health and Physical Education", "Saraswati Publication"]
+    - [Physical Education, "Lab Manual", "Rohit Publication"]
+    - [Political Science, "Indian Constitution at Work", NCERT]
+    - [Political Science, "Political Theory", NCERT]
+    - [Political Science, "Reference Book", "V.K. Global Publication"]
+    - [Geography, "Fundamentals of Physical Geography", NCERT]
+    - [Geography, "India: Physical Environment", NCERT]
+    - [Geography, "Practical Book", NCERT]
+    - [Economics, "Introductory Microeconomics", NCERT]
+    - [Economics, "Statistics for Economics", NCERT]
+    - [Informatics Practices, "Informatics Practices by Sumita Arora", "Dhanpat Rai Publication"]
+    - [Legal Studies, "Legal Studies", NCERT]
+- class: XI (Commerce)
+  books:
+    - [English, "Hornbill", NCERT]
+    - [English, "Snapshots", NCERT]
+    - [Physical Education, "Health and Physical Education", "Saraswati Publication"]
+    - [Physical Education, "Lab Manual", "Rohit Publication"]
+    - [Accountancy, "Textbook of Accountancy-I", NCERT]
+    - [Accountancy, "Textbook of Accountancy-II", NCERT]
+    - [Business Studies, "Textbook of Business Studies", NCERT]
+    - [Business Studies, "Book by Sandeep Garg", "Dhanpat Rai Publication"]
+    - [Economics, "Introductory Microeconomics", NCERT]
+    - [Economics, "Statistics for Economics", NCERT]
+    - [Informatics Practices, "Informatics Practices by Sumita Arora", "Dhanpat Rai Publication"]
+    - [Legal Studies, "Legal Studies", NCERT]
+- class: XII (Commerce)
+  books:
+    - [English, "Flamingo", NCERT]
+    - [English, "Vistas", NCERT]
+    - [Physical Education, "Health and Physical Education", "Saraswati Publication"]
+    - [Physical Education, "Lab Manual", "Rohit Publication"]
+    - [Accountancy, "Textbook of Accountancy I", NCERT]
+    - [Accountancy, "Textbook of Accountancy II", NCERT]
+    - [Business Studies, "Textbook of Business Studies I", NCERT]
+    - [Business Studies, "Textbook of Business Studies II", NCERT]
+    - [Economics, "Introductory Microeconomics", NCERT]
+    - [Economics, "Textbook of Indian Economic Development", NCERT]
+    - [Legal Studies, "Legal Studies", NCERT]
+- class: XII (Science)
+  note: "List partly migrated. Please copy the remaining Class XII Science (and Humanities) books from the old site before launch."
+  books:
+    - [English, "Flamingo", NCERT]
+    - [English, "Vistas", NCERT]
+    - [Physical Education, "Health and Physical Education", "Saraswati Publication"]
+    - [Physical Education, "Lab Manual (Practical Note Book)", "Rohit Publication"]
+    - [Physics, "Textbook of Physics (Part I)", NCERT]
+    - [Physics, "Textbook of Physics (Part II)", NCERT]
+    - [Physics, "Comprehensive Laboratory Manual in Physics", "Laxmi Publication"]
+    - [Biology, "Textbook of Biology", NCERT]
+    - [Biology, "Together with Lab Manual", "Rachna Sagar Publication"]
+    - [Chemistry, "Textbook of Chemistry (Part I)", NCERT]
+    - [Chemistry, "Textbook of Chemistry (Part II)", NCERT]

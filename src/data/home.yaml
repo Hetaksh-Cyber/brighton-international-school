@@ -1,0 +1,69 @@
+# Home page. Text from the school's relaunched site (brightoninternational.in, home page, read Dec 2026).
+hero:
+  image: site/hero-kids
+  alt: A Brighton student with her hand raised in class
+  tagline: Meeting the education needs of TODAY with the traditional wisdom of YESTERDAY and the technology of TOMORROW.
+  facts:
+    - Nardaha, Baloda Bazar Road, Raipur
+    - Admissions open for Session 2027–28
+programmes:
+  - { name: Pre-Primary, classes: Nursery to KG II, href: /curriculum/, image: site/stage-pre-primary, alt: Two pre-primary girls in Brighton uniform working at a table, text: "A warm, nurturing start where children learn to speak up, share, and try again — curiosity and confidence as the first life skills." }
+  - { name: Primary, classes: Class 1 to 5, href: /curriculum/primary/, image: site/stage-primary, alt: A girl writing in a notebook, text: "Strong fundamentals built through hands-on learning, so reading, reasoning and listening become habits for life." }
+  - { name: Middle, classes: Class 6 to 8, href: /curriculum/middle/, image: site/stage-middle, alt: A girl in a light blue Brighton shirt building a stick-and-ball science model, text: "Independent thinking, teamwork and problem-solving — students design, build and explain their own work." }
+  - { name: Secondary, classes: Class 9 to 10, href: /curriculum/secondary/, image: site/stage-secondary, alt: Secondary students in light blue shirts studying at a table, text: "Board readiness paired with the skills that outlast an exam: research, time management and clear communication." }
+  - { name: Senior Secondary, classes: Class 11 to 12, href: /curriculum/senior-secondary/, image: site/stage-senior, alt: A student in a lab coat working with glassware, text: "Academic depth, career guidance and real-world readiness for Science, Commerce and Humanities streams." }
+difference:
+  image: site/assembly
+  alt: Morning assembly in the courtyard
+  items:
+    - { title: Students per Class, text: "Never more than 30 children in a section, so no one gets lost." }
+    - { title: Learning by doing, text: "No grammar books, no computer textbook. Children code in Scratch and Python and build with LEGO and Arduino." }
+    - { title: "Life skills, on the timetable", text: "Brighton Kindle builds confidence, speaking and character from the early years." }
+    - { title: Results that hold up, text: "100% pass in both Class X and Class XII board exams, year on year." }
+    - { title: Unique Pedagogy, text: "No two students write the same answers. Children grow into independent thinkers." }
+    - { title: Safe from gate to gate, text: "GPS-tracked buses with CCTV and lady attendants, and a nurse on a secure campus." }
+story:
+  - { title: Their own answers, text: "From KG I, nothing is dictated. Every answer is the child's own.", skill: Independent thinking, visual: answers }
+  - { title: No cursive. We type., text: "Since 2010. The world types, so our children learn to type.", skill: Skills for the world they will work in, visual: type }
+  - { title: Craft that sells, text: "Children make things that can be sold — pastries, candles and diyas — at their own stalls.", skill: "Making, pricing, selling", visual: craft }
+  - { title: "Computers, no textbooks", text: "The syllabus is rewritten every year. Today: Canva, coding and AI.", skill: Staying current, visual: syllabus }
+  - { title: Attendance that teaches, text: "A new theme each month. Each child answers roll call with their own item.", skill: General awareness, visual: attendance }
+  - { title: Celebrations with purpose, text: "Important days are never just a ceremony. A day becomes a week.", skill: Meaning over ritual, visual: week }
+tour:
+  - { image: site/school-entrance, title: The school building, alt: The Brighton school entrance }
+  - { image: site/classroom-screen, title: Interactive classrooms, alt: A teacher teaching from the interactive board }
+  - { image: site/robotics-lab-students, title: Atal Tinkering Lab, alt: Students building a robot in the tinkering lab }
+  - { image: site/library-reader, title: Library, alt: A student reading in the library }
+  - { image: site/gallery-music-studio, title: Music studio, alt: The music studio }
+  - { image: site/sport-football, title: Football ground, alt: The football ground }
+  - { image: site/gallery-playground, title: Play garden, alt: Slides and swings in the junior play garden }
+videos:
+  - { id: Q1YxmxqcyCg, title: "Brighton International School, CBSE School Raipur – Introduction" }
+  - { id: rTq3ELUNBC0, title: "Parents' feedback about Brighton International School" }
+behindTheScenes:
+  - { image: site/makers-fair, alt: Students at the makers fair with what they made, title: "Build. Brand. Sell at the Brighton Makers Fair", text: "Students design, build and sell real products — creativity, problem-solving and enterprise learnt by doing.", href: /about/#partners-in-progress, cta: How Partners in Progress works }
+  - { image: site/tinkering-lab, alt: Students building a model in the tinkering lab, title: They built THIS in the Tinkering Lab?, text: "From idea to working model — see what students put together through teamwork and stubborn curiosity.", href: /curriculum/robotics/, cta: See the robotics programme }
+  - { image: site/parents-year, alt: Parents talking about the school year, title: "What parents said about their child's year", text: "Honest reflections from Brighton parents on growth, confidence and everyday life skills.", href: /admissions/parents-speak/, cta: Watch Parents Speak }
+follow:
+  - { title: Rays, href: /blogs/, image: site/campus-aerial, alt: Aerial view of the Brighton campus, text: "Brighton's writing journal — the quarterly magazine of school happenings and student writing, since 2013." }
+  - { title: Robotics, href: /curriculum/robotics/, image: site/robotics-lab-students, alt: Students working with a robotics kit in the innovation lab, text: "Students build, program and test their own robots, then take that work to national and international competitions." }
+  - { title: Brighton Lecture Series, href: /lecture-series/, image: site/lecture-series, alt: A speaker addressing students in the auditorium, text: "Professionals and practitioners meet Secondary and Senior Secondary students for career guidance and real-world conversations." }
+# The school's home page lists these eight questions but its answers do not open. These answers are written
+# only from facts published elsewhere on the school's own site.
+faq:
+  - q: What curriculum does Brighton International School follow?
+    a: "The CBSE curriculum, based on NCERT and taught in English. Brighton is affiliated to CBSE as a Senior Secondary school (Affiliation No. 3330153), and every lesson is planned the Brighton Way, with activity, assignment, classwork and personality development built in."
+  - q: Which classes does the school offer admission to?
+    a: "Nursery to Class XII: Pre-Primary (Nursery to KG II), Primary (Classes 1 to 5), Middle (6 to 8), Secondary (9 and 10) and Senior Secondary (11 and 12), with Science, Commerce and Humanities streams in Class XI."
+  - q: "What makes Brighton's approach different?"
+    a: "No class has more than 30 children. Nothing is dictated: from KG I every answer is the child's own. There are no grammar books and no computer textbook; children code, build and type, and life skills are on the timetable through Brighton Kindle."
+  - q: Where is the campus and how big is it?
+    a: "At 12th KM, Zero Point, near Vidhan Sabha, off Baloda Bazar Road, Village Nardaha, Raipur 493111. The school's public disclosure gives the campus as 20,748.6 square metres (about 5 acres) with 76 classrooms and 8 labs."
+  - q: Does the school have a science and innovation lab?
+    a: "Yes. There are physics, chemistry, biology and computer labs, an Atal Tinkering Lab and a robotics lab, where students build, program and test their own robots."
+  - q: What sports and activities are available?
+    a: "Cricket (with a cricket academy), football, basketball, volleyball, boxing and multi-play courts, with music, dance, art and craft studios, the Lecture Series, Mindspark and the Rays magazine."
+  - q: Is transport available?
+    a: "Yes. The school runs its own fleet of 50+ buses with GPS tracking, CCTV and lady attendants. Bus fees depend on the distance band; see the fee page."
+  - q: How do I apply for admission?
+    a: "Register your interest online or call the admissions office on +91 99934 66111. After counselling and a campus visit, families come to the Open House, and children joining Class I or above sit BEST, the entrance test. The admissions page lists every step and the documents needed."

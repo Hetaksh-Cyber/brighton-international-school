@@ -3,7 +3,7 @@ dist/
 dist-demo/
 dist-pages/
 .astro/
-data/
+/data/
 .env
 .env.*
 !.env.example

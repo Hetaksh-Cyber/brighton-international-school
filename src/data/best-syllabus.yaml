@@ -1,0 +1,121 @@
+# BEST syllabus, class by class. From brightoninternational.in/admissions ("BEST syllabus, class by class"),
+# read 6 Dec 2026. Spelling and wording as the school publishes it.
+- class: Class I
+  subjects:
+    - name: English
+      topics: ["Three and four letter words", "Identify the pictures and name them", "Fill in the blanks using the help box", "Frame sentences", "Opposites", "One and Many (Singular, plural)", "Use of – He/She, This/That"]
+    - name: Hindi
+      topics: ["दो, तीन और चार अक्षर वाले शब्द", "आ और इ की मात्रा", "फलों के नाम, सब्जियों के नाम"]
+    - name: Mathematics
+      topics: ["Number concept (1-50)", "Counting forward", "Counting backward", "Missing numbers", "What comes after, before and between?", "Comparison of numbers (>, <, =)", "Circle the smaller/smallest number", "Circle the greater/greatest number", "Ascending and descending order", "Number names", "Table of 2 and 3", "Addition (single digit)"]
+    - name: EVS
+      topics: ["Wild Animals", "Domestic Animals", "Water Animals", "Community Helpers"]
+- class: Class II
+  subjects:
+    - name: English
+      topics: ["Use of – Is/Am/Are", "A/An", "This/That/These/Those", "Pronouns (He/She)", "Nouns (Naming words)", "Verbs", "Punctuation (capital letter and full stop)", "Reading Comprehension", "Picture Composition", "Creative Writing"]
+    - name: Hindi
+      topics: ["व्याकरण – संज्ञा", "लिंग", "वचन", "विलोम शब्द", "रचनात्मक लेखन – अपठित गद्यांश", "चित्र वर्णन"]
+    - name: Mathematics
+      topics: ["Number concept up to 200 (Counting numbers-forward and backward, number name, ascending and descending order, comparison of numbers-before after and between, even & odd numbers)", "Addition (Double-digit without regrouping) with word problems", "Subtraction (Double-digit without regrouping) with word problems", "Shapes and patterns (Solid shapes 2D & 3D)", "Tables 2 to 10"]
+    - name: EVS
+      topics: ["All About Myself (parts of the body, sense organs, uses of body parts)", "Food and Clothes (healthy and unhealthy food, types of food, types of clothes)", "Our Home (parts of a house, different rooms in our home)", "Water in Our Life (uses of water, measures to save water)"]
+- class: Class III
+  subjects:
+    - name: English
+      topics:
+        - Reading Comprehension
+        - { group: Grammar, items: ["Nouns – Common and Proper noun", "Pronouns", "Use of has/have", "Use of is/am/are"] }
+        - { group: Creative Writing, items: ["Picture Composition", "Paragraph Writing"] }
+    - name: Hindi
+      topics:
+        - अपठित गद्यांश
+        - { group: व्याकरण, items: ["संज्ञा", "लिंग", "वचन", "विलोम", "वर्तनी शुद्धि"] }
+        - { group: रचनात्मक लेखन, items: ["चित्र वर्णन"] }
+    - name: Mathematics
+      topics:
+        - { group: Number Concept Upto One Thousand, items: ["Number name", "Ascending and Descending order", "Place value", "Expanded form"] }
+        - { group: Addition of Numbers, items: ["3 digit numbers with carry and word problems"] }
+        - { group: Subtraction of Numbers, items: ["2 digit numbers with borrow and word problems"] }
+        - { group: Multiplication of Numbers, items: ["2 digit numbers without carry"] }
+        - { group: Geometrical Figures, items: ["Plane and Solid figures"] }
+        - "Dodge the table – 2 to 12"
+    - name: EVS
+      topics:
+        - { group: Me And My Body, items: ["Different parts of our body", "Taking care of our body", "Healthy habits", "Labelling of body parts"] }
+        - { group: Food And Clothes, items: ["Sources of food", "Food from plants", "Spices", "Food from animals", "Healthy eating habits", "Types of clothes"] }
+        - { group: Houses We Live In, items: ["Types of houses", "Different materials required to build a house"] }
+        - { group: People And Places Around Us, items: ["Neighbourhood", "Landmarks", "People who help us"] }
+- class: Class IV
+  subjects:
+    - name: English
+      topics:
+        - Unseen passage
+        - { group: Grammar, items: ["Tenses – Simple Present tense, Present continuous tense, Past tense, and Past continuous tense", "Nouns – Common, Proper, and Collective nouns", "Articles", "Types of sentences – Assertive, Exclamatory, Interrogative, and Imperative sentences"] }
+        - Picture composition and short paragraph writing
+    - name: Hindi
+      topics:
+        - अपठित गद्यांश
+        - { group: व्याकरण, items: ["संज्ञा", "सर्वनाम", "लिंग", "क्रिया", "विराम चिह्न", "पर्यायवाची शब्द"] }
+        - { group: रचनात्मक लेखन, items: ["चित्र वर्णन"] }
+    - name: Mathematics
+      topics: ["Numbers Beyond One Thousand (place, place value, successor, predecessor, ascending order, descending order, expanded form)", "Addition of Numbers (Addition of 3 and 4 digit numbers with/without carry, word problem)", "Subtraction of Numbers (Subtraction of 3 and 4 digit numbers with/without borrow, word problem)", "Multiplication of Numbers (Multiplication of 3-digit number by 1 digit number)", "Tables 2-15", "Time (am and pm, half past, quarter past)"]
+    - name: EVS
+      topics: ["My Body (internal and external organs, sense organs, ways to stay healthy, different body parts and their functions)", "People At Work (different occupations, different workers and child labour)", "Family (family relations, different types of families, and braille language)", "Food For Us (types of food, balanced diet, junk foods, importance of eating food, nutrients and nutrition)", "Houses and Homes (different types of houses and ways to keep the house clean)"]
+- class: Class V
+  subjects: &class5
+    - name: English
+      topics:
+        - { group: Grammar, items: ["Nouns – Proper Noun, Common Noun and Collective Noun", "Pronouns", "Subject and Predicate", "Articles", "Tenses – Simple Present Tense, Simple Past Tense, Present Continuous Tense and Past Continuous Tense", "Adjectives", "Rearrange the sentence using punctuation"] }
+        - { group: Writing, items: ["Paragraph Writing", "Picture Composition"] }
+    - name: Hindi
+      topics:
+        - अपठित गद्यांश
+        - { group: व्याकरण, items: ["संज्ञा", "सर्वनाम", "लिंग", "वचन", "विलोम", "पर्यायवाची", "क्रिया", "काल", "विशेषण"] }
+        - { group: रचनात्मक लेखन, items: ["चित्र वर्णन"] }
+    - name: Mathematics
+      topics:
+        - { group: Numbering System, items: ["Indian system", "International system", "Expanded form", "Face value", "Place value"] }
+        - { group: Four operations and Unitary Method, items: ["Word problems related to addition, subtraction, multiplication, division"] }
+        - { group: Factors and multiples, items: ["Even numbers and odd numbers", "Factors", "Multiples", "Prime numbers and Composite numbers"] }
+        - { group: Fractions, items: ["Proper", "Improper", "Mixed", "Equivalent"] }
+        - { group: Decimal, items: ["Express in words", "Express in numerals", "Expressing expanded form of decimal in short form"] }
+    - name: EVS
+      topics:
+        - { group: How Food Reaches Us, items: ["Steps involved in growing crops", "Types of food"] }
+        - { group: World of Plants, items: ["Parts of a plant", "Structure of a leaf"] }
+        - { group: Organ Systems of Our Body, items: ["Digestive System – Organs and their functions", "Respiratory System – Organs and their functions"] }
+        - { group: Our Sense Organs, items: ["Functions"] }
+        - { group: Different Occupations, items: ["Essential services"] }
+        - { group: Air and Water Pollution, items: ["Causes", "Conservation"] }
+# The school publishes the same syllabus for Class VI as for Class V.
+- class: Class VI
+  subjects: *class5
+- class: Class VII
+  subjects:
+    - name: English
+      topics:
+        - { group: Grammar, items: ["Subject verb agreement", "Types of sentences", "Prepositions", "Conjunctions", "Adverbs"] }
+        - { group: Writing Skills, items: ["Letter Writing", "Notice Writing"] }
+    - name: Hindi
+      topics: ["वर्ण", "पर्यायवाची शब्द", "क्रिया", "संज्ञा", "सर्वनाम", "चित्र लेखन अथवा पत्र लेखन"]
+    - name: Mathematics
+      topics: ["Knowing our Numbers", "Whole Numbers", "Playing with Numbers", "Integers", "Fractions", "Decimals"]
+    - name: Science
+      topics: ["Components of food", "Sorting materials into groups", "Getting to know plants", "Body movements", "Fun with Magnets"]
+- class: Class VIII
+  subjects: &class8
+    - name: English
+      topics:
+        - { group: Reading, items: ["Unseen Passage"] }
+        - { group: Grammar, items: ["Tenses", "Voice", "Speech", "Spelling"] }
+        - { group: Writing Skills, items: ["Paragraph Writing", "Letter Writing"] }
+    - name: Hindi
+      topics: ["अपठित गद्यांश", "पर्यायवाची शब्द", "प्रत्यय", "क्रिया विशेषण", "संज्ञा", "विज्ञापन लेखन", "चित्र वर्णन"]
+    - name: Mathematics
+      topics: ["Integers", "Fractions and Decimals", "Simple Equations", "Comparing Quantities", "Perimeter and Area"]
+    - name: Science
+      topics: ["Nutrition in Plants", "Nutrition in Animals", "Fiber to Fabric", "Acids, Bases and Salts", "Motion and Time"]
+# The school publishes the same syllabus for Class IX as for Class VIII.
+- class: Class IX
+  subjects: *class8

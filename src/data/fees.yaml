@@ -1,0 +1,60 @@
+# Fee structure, session 2027-28. Source: https://brightoninternational.in/admissions/fee (checked in a browser, 6 Dec 2026).
+session: "2027-28"
+oneTime:
+  - { head: Admission Fee, amount: 35000, note: "Payable once at admission; non-refundable" }
+  - { head: Caution Money, amount: 10000, note: "Refundable, subject to dues and deductions" }
+schoolFee:
+  - [Nursery, 68500]
+  - [KG I, 70600]
+  - [KG II, 74000]
+  - [Class I, 75500]
+  - [Class II, 77500]
+  - [Class III, 79500]
+  - [Class IV, 80500]
+  - [Class V, 82000]
+  - [Class VI, 88100]
+  - [Class VII, 90020]
+  - [Class VIII, 91500]
+  - [Class IX, 96500]
+  - [Class X, 99000]
+  - [Class XI, 100840]
+  - [Class XII, 103580]
+# The school's page gives the bands as 0-2, 3-5, 6-10, 11-20 and 20+ km, which leaves gaps (for example 2.5 km).
+# Kept as published; busNote tells parents the office confirms the band. TO CONFIRM with the school (HANDOVER.md).
+bus:   # [distance, nonAC, AC], same for all classes; varies with pick-up point
+  - ["0 to 2 km", 20500, 22000]
+  - ["3 to 5 km", 32000, 34500]
+  - ["6 to 10 km", 36000, 38500]
+  - ["11 to 20 km", 39500, 41500]
+  - ["Above 20 km", 42000, 43000]
+busNote: The fee depends on your pick-up point. For a point that falls between two bands, the school office confirms which band applies.
+terms:
+  - [Term I, April to June]
+  - [Term II, July to September]
+  - [Term III, October to December]
+  - [Term IV, January to March]
+withdrawal: >-
+  Parents who wish to cancel their ward's admission should submit a written application signed by both
+  parents, or a formal email to the Principal at info@brightoninternational.in. The same rules apply to every
+  request, with no deviation, and all requests are processed promptly in the interest of the student.
+notes:
+  - School fee can be paid annually, half-yearly or quarterly.
+  - Payment modes are cash, cheque and online digital payments.
+  - Fees do not include books, stationery, uniform and similar items.
+  - If a route has only AC or only non-AC buses, the fee for the available option applies.
+  - Admission is confirmed only after document verification and payment of fees, especially the admission fee.
+refunds:
+  - ["Prospectus, registration and admission fee", Not refunded under any circumstances.]
+  - [Tuition fee, "On withdrawal after a term begins, the full fee for that term is charged; fees paid in advance for later terms are refunded in full."]
+  - [Bus conveyance fee, "On withdrawal after a month begins, that month's fee is charged; fees paid in advance are refunded in full."]
+  - [Craft and Olympiad fees, Non-refundable once paid.]
+  - [Caution money (security deposit), "Refunded less deductions for dues, fines, unreturned ID cards, library fines or property damage."]
+refundTerms:
+  - Written notice of withdrawal received on or before 31 March means 100% of the upcoming session's fee is refunded.
+  - Refunds and the School Leaving Certificate are issued only once all dues are cleared; the UTR reference is shared with Administration after transfer.
+  - Caution money and the School Leaving Certificate are processed within 14 working days of the application or the last day attended (whichever is later), once dues are cleared.
+  - The school fee for the ongoing year must be cleared even if the student attended online. If the student attended at least one day in April or October, that term's fee is payable.
+  - Withdrawal requests must be made in writing (signed application) or by email to info@brightoninternational.in, or through the withdrawal form.
+  - Refunds for foreign and NRI students follow RBI and foreign exchange regulations.
+  - Disputes fall under the jurisdiction of the courts at Raipur, Chhattisgarh.
+  - The school reserves the right to amend these policies.

@@ -1,0 +1,52 @@
+# CBSE Mandatory Public Disclosure. Source: https://brightoninternational.in/about/disclosure (relaunched site, checked 6 Dec 2026).
+# The documents stay on the school's own server (links below). Before this site replaces the school's,
+# copy them into public/docs/disclosure/ and change the links (HANDOVER.md).
+general:
+  - [Name of the School, Brighton International School]
+  - [Affiliation No., "3330153"]
+  - [School Code, "15033"]
+  - [UDISE Code, "22112220913"]
+  - [ATL Code, "289517"]
+  - [Address, "12th KM, Zero Point, Near Vidhan Sabha, Off Baloda Bazar Road, Village Nardaha, Raipur 493111, Chhattisgarh"]
+  - [Principal, "Mrs Jayshree Nair (M.Com, MA, MBA, B.Ed)"]
+  - [Email, info@brightoninternational.in]
+  - [Phone, "+91 99934 66111"]
+  - [Managing Society, Pratistha Educational Society]
+# [title, category, type, address]. category: Recognition | Safety | School. type: PDF | JPG | Page.
+documents:
+  - [Website information (SARAS 5.0), Recognition, PDF, https://brightoninternational.in/files/2024/04/Mandatory-Disclosure-Details-SARAS-5.0.pdf]
+  - [Affiliation letter (extension 2027 to 2032), Recognition, PDF, https://brightoninternational.in/files/2026/05/Extension-of-Affiliation-Brighton-International-School-_-2027-2032.pdf]
+  - [Society registration, Recognition, JPG, https://brightoninternational.in/files/2021/04/AReg-Letter-of-Society-1.jpg]
+  - [No Objection Certificate, Recognition, PDF, https://brightoninternational.in/files/2021/04/NOC-Education_Brighton-Raipur.pdf]
+  - [State Board recognition, Recognition, PDF, https://brightoninternational.in/files/2026/04/State-Board-Affiliation-Brighton-International-School-Raipur.pdf]
+  - [Building safety certificate 2025-26, Safety, PDF, https://brightoninternational.in/files/2026/02/Builing-Safety-Certificate-25-26_compressed-2.pdf]
+  - [Fire safety certificate, Safety, PDF, https://brightoninternational.in/files/2026/02/Fire-safety-certificate-Brighton-International-School-Raipur_compressed.pdf]
+  - [Water & sanitation certificate 2025-26, Safety, PDF, https://brightoninternational.in/files/2026/02/Water-And-Sanitary-Certificate-25-26_compressed.pdf]
+  - [Fee structure, School, Page, /admissions/fee/]
+  - [Annual academic calendar (SKED), School, PDF, https://brightoninternational.in/files/2025/06/Download-Merged_SKED_2024_2026.pdf]
+  - [School Management Committee, School, Page, /about/management/#smc]
+  - [Board exam results, School, Page, /curriculum/board-results/]
+  - [Information about staff members, School, PDF, https://brightoninternational.in/files/2025/06/Staff-Details.pdf]
+  - [Declaration on textbooks, School, PDF, https://brightoninternational.in/wp-content/uploads/2025/07/Declaration-Textbooks.pdf]
+  - [PoSH handbook, Safety, PDF, https://brightoninternational.in/wp-content/uploads/2023/06/Handbook-on-Sexual-Harassment-of-Women-at-Workplace.pdf]
+# The school's own page links "Parent Teacher Association" to a SKED calendar, not to PTA details.
+# Until the school sends the PTA details, the row says where to ask (TO CONFIRM, HANDOVER.md).
+pta: Details of the Parent Teacher Association are available from the school office.
+staff:
+  - [Teachers to section ratio, "1.67"]
+  - [Counsellor & wellness teacher, "Dr Sharmila Palai (BHMS, CHW, BSc, MA Psychology)"]
+  - [Special educator, "Mrs Chavvi Singh (B.Ed Special Education)"]
+infrastructure:
+  - [Total area, "20,748.6 sq m (5 acres)"]
+  - [Classrooms, "76 (22 ft x 18 ft, 22 ft x 24 ft and 25 ft x 20 ft)"]
+  - [Laboratories, "8 (600 sq ft each)"]
+  - [Internet, "Leased line, 50 Mbps"]
+  - [Girls' toilets, "54"]
+  - [Boys' toilets, "90"]
+# Internal Complaints Committee (PoSH Act, 2013). The school's page publishes the external member's
+# personal email; this site lists the role and routes contact through the school instead.
+icc:
+  - [Presiding Officer, Mrs Jayshree Nair, Principal, principal@brightoninternational.in]
+  - [Employee Member, Mrs Neha Sethi, Vice Principal, mentor@brightoninternational.in]
+  - [Employee Member, Mrs Asha Sharma, Head Mistress, asha@brightoninternational.in]
+  - [External Member, Mrs Samiksha Singh Gidronia, Independent Advocate, ""]

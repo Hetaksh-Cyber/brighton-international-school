@@ -1,0 +1,26 @@
+# Press coverage. From brightoninternational.in/admissions/media (relaunched site, captured 6 Dec 2026).
+# The site's "Achievements" clippings are left out: several print students' names and photos, and this build
+# carries no student names. TO CONFIRM with the school whether it wants them back (HANDOVER.md).
+- title: Education World India School Rankings 2024
+  caption: Ranked No. 1 co-educational school in Chhattisgarh.
+  images:
+    - { src: site/media-2024-1, alt: "Press clipping 1 of 2 on Brighton's Education World ranking, 2024" }
+    - { src: site/media-2024-2, alt: "Press clipping 2 of 2 on Brighton's Education World ranking, 2024" }
+- title: Education World India School Rankings 2023
+  caption: Ranked No. 1 co-educational school in Chhattisgarh.
+  images:
+    - { src: site/media-2023-1, alt: "Press clipping 1 of 7 on Brighton's Education World ranking, 2023" }
+    - { src: site/media-2023-2, alt: "Press clipping 2 of 7 on Brighton's Education World ranking, 2023" }
+    - { src: site/media-2023-3, alt: "Press clipping 3 of 7 on Brighton's Education World ranking, 2023" }
+    - { src: site/media-2023-4, alt: "Press clipping 4 of 7 on Brighton's Education World ranking, 2023" }
+    - { src: site/media-2023-5, alt: "Press clipping 5 of 7 on Brighton's Education World ranking, 2023" }
+    - { src: site/media-2023-6, alt: "Haribhoomi, 2023: Brighton International School named No. 1 day school in Chhattisgarh" }
+    - { src: site/media-2023-7, alt: "The Hitavada, 2023: Brighton International School ranked No. 1 day school in Chhattisgarh state" }
+- title: Education World India School Rankings 2018-19
+  caption: Ranked No. 1 co-ed boarding school in Chhattisgarh.
+  images:
+    - { src: site/media-2018-1, alt: "The Times of India, 2018: City school ranked first in EWISER survey" }
+    - { src: site/media-2018-2, alt: "Newspaper report, 2018: Brighton International is No. 1 co-ed boarding school of Chhattisgarh" }
+    - { src: site/media-2018-3, alt: "Haribhoomi, 2018: Brighton International wins the state's top co-ed boarding school award" }
+    - { src: site/media-2018-4, alt: "Bharatiya Digital News, 2018: report of Brighton's No. 1 ranking" }
+    - { src: site/media-2018-5, alt: "The Pioneer, Hindi edition, 2018: Brighton International declared No. 1 co-ed boarding school in Chhattisgarh" }

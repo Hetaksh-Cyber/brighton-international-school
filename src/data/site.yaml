@@ -1,0 +1,77 @@
+# Core school facts used across the site and by the AI assistant.
+# Source for each fact is noted. Edit here and the whole site updates.
+name: Brighton International School
+shortName: Brighton
+city: Raipur
+tagline: "Chhattisgarh's No. 1 CBSE Day School (Nursery to XII)"
+established: 2010
+board: CBSE
+affiliationNo: "3330153"          # CBSE SARAS + school site
+schoolCode: "15033"               # mandatory public disclosure
+udise: "22112220913"              # mandatory public disclosure
+atlCode: "289517"                 # mandatory public disclosure
+affiliationPeriod: "1 April 2027 to 31 March 2032"  # CBSE SARAS
+society: Pratistha Educational Society
+principal: Mrs Jayshree Nair
+# The AI assistant on every page. Change the name here and the chat window, its replies and the docs follow.
+assistant:
+  name: Prism
+  nameHi: प्रिज़्म
+  role: Brighton's school assistant
+  roleHi: ब्राइटन का स्कूल सहायक
+address:
+  line1: 12th KM, Zero Point, Near Vidhan Sabha
+  line2: Off Baloda Bazar Road, Village Nardaha
+  city: Raipur
+  state: Chhattisgarh
+  pin: "493111"
+  country: India
+mapUrl: https://g.page/BrightonRaipur?share
+geo: { lat: null, lng: null }     # TO CONFIRM: add exact campus coordinates for the map and SEO
+phones:
+  - { label: Admissions, number: "+91 99934 66111", tel: "+919993466111" }
+  - { label: Landline, number: "+91 97525 97535", tel: "+919752597535" }
+  - { label: Manager, number: "+91 94255 08894", tel: "+919425508894" }
+whatsapp: "919993466111"
+emails:
+  - { label: General & admissions, address: info@brightoninternational.in }
+  - { label: Manager, address: manager@brightoninternational.in }
+  - { label: Accounts & fee payment, address: accounts@brightoninternational.in }
+  - { label: Careers, address: jobs@brightoninternational.in }
+# School's relaunched site, /contact (Dec 2026)
+officeHours:
+  - { days: "School office, weekdays", hours: "9 am to 3 pm" }
+  - { days: "Campus tours, Monday to Saturday", hours: "3:30 pm to 4:30 pm" }
+  - { days: "Campus tours, Sunday", hours: "10 am to 12 noon" }
+# School's relaunched site, curriculum stage pages (Dec 2026). Monday to Saturday.
+schoolHours:
+  - { group: Nursery to KG II, hours: "9:15 am to 12:50 pm" }
+  - { group: Class I to V, hours: "9:15 am to 3:00 pm" }
+  - { group: Class VI to XII, hours: "7:15 am to 1:00 pm" }
+social:
+  facebook: https://www.facebook.com/BrightonRaipur/
+  x: https://twitter.com/Brighton_Raipur
+  youtube: https://www.youtube.com/c/BrightonInternationalSchool
+  instagram: https://www.instagram.com/brighton_raipur/
+googleReview: https://g.page/r/CbjYCtQqmGT5EB0/review
+videos:
+  tour: Q1YxmxqcyCg
+  parents: rTq3ELUNBC0
+links:
+  feePortal: https://brightonraipur.myclassboard.com
+  admissionEnquiryForm: https://forms.gle/YaNBSUGm13XN6ssb7
+  withdrawalForm: https://docs.google.com/forms/d/e/1FAIpQLSfRqJEaOXVxtKLekgvolgemCsXj-EyKZ9bffPYM70cU-iiwKA/viewform?usp=sf_link
+  bestPayment: https://pgpay.icici.bank.in/pg/portal/pay/initiatePayOrder?merchantID=100000000543884
+  preschool: https://bubbles.kids/preschool/
+  franchise: http://brightonschools.in
+  alumni: http://alumni.brightoninternational.in
+  atlProjects: https://atlbrighton.netlify.app
+  brochure: https://brightoninternational.in/brighton-information-brochure.pdf
+stats:
+  - { value: "8 acres", label: Campus }          # /infrastructure; CBSE disclosure gives 20,748.6 sq m (5 acres) of built school land
+  - { value: "3,000+", label: Students }         # /about on the relaunched site
+  - { value: "200+", label: Teachers }           # /about on the relaunched site
+  - { value: "30", label: Max students per class } # curriculum page
+  - { value: "2010", label: Established }
+awards:
+  - Ranked No. 1 CBSE Day School in Chhattisgarh by Education World (2016, 2017, 2018, 2023, 2024, 2025, 2026)

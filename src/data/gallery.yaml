@@ -1,0 +1,61 @@
+# Campus photo gallery. Migrated from https://brightoninternational.in/gallery/ ("A Visual Tour").
+# file = optimised image in public/images/gallery/ ; legacy = original URL on the old site.
+- { title: Academic Block, legacy: 2023/11/Screenshot-2023-11-15-at-11.46.16-PM.png, tag: Campus }
+- { title: School at a glance, legacy: "2024/01/campus-aerial-map.jpg", tag: Campus }
+- { title: Front of the Academic Block, legacy: 2022/11/6.jpg, tag: Campus }
+- { title: Juniors' Academic Block, legacy: 2022/11/7.jpg, tag: Campus }
+- { title: Sports Facilities, legacy: 2017/11/IMG_4902.jpg, tag: Sports }
+- { title: Football Ground, legacy: 2022/11/5.jpg, tag: Sports }
+- { title: Front Lawn, legacy: 2022/11/3.jpg, tag: Campus }
+- { title: Children's Play Area, legacy: 2022/11/4.jpg, tag: Junior Wing }
+- { title: Classrooms with Interactive Panels, legacy: 2022/11/22.jpg, tag: Classrooms }
+- { title: Juniors' AC Classroom, legacy: 2022/11/28.jpg, tag: Classrooms }
+- { title: AC Digital Classrooms, legacy: 2022/11/24.jpg, tag: Classrooms }
+- { title: Assembly Stage, legacy: 2022/11/59.jpg, tag: Campus }
+- { title: Music Studio, legacy: 2022/11/60.jpg, tag: Arts }
+- { title: Juniors' Play Zone, legacy: 2022/11/45.jpg, tag: Junior Wing }
+- { title: "Briscafe, the School Canteen", legacy: 2022/11/46.jpg, tag: Campus }
+- { title: Art Studio, legacy: 2022/11/47.jpg, tag: Arts }
+- { title: Robotics Lab, legacy: 2022/11/48.jpg, tag: Labs }
+- { title: Indoor Play Area, legacy: 2022/11/14.jpg, tag: Junior Wing }
+- { title: Robotics Lab, legacy: 2022/11/49.jpg, tag: Labs }
+- { title: Chemistry Lab, legacy: 2022/11/50.jpg, tag: Labs }
+- { title: Physics Lab, legacy: 2022/11/51.jpg, tag: Labs }
+- { title: Biology Lab, legacy: 2022/11/52.jpg, tag: Labs }
+- { title: Football Facilities, legacy: 2022/11/53.jpg, tag: Sports }
+- { title: Football Facilities, legacy: 2022/11/54.jpg, tag: Sports }
+- { title: Cricket Practice Nets, legacy: 2022/11/55.jpg, tag: Sports }
+- { title: Cricket Practice Nets, legacy: 2022/11/56.jpg, tag: Sports }
+- { title: Boxing Ring, legacy: 2022/11/57.jpg, tag: Sports }
+- { title: Boxing Ring, legacy: 2022/11/58.jpg, tag: Sports }
+- { title: Juniors' Fun Zone, legacy: 2022/11/27.jpg, tag: Junior Wing }
+- { title: AC Digital Classrooms, legacy: 2022/11/25.jpg, tag: Classrooms }
+- { title: AC Digital Classrooms, legacy: 2022/11/26.jpg, tag: Classrooms }
+- { title: Adventure Zone, legacy: 2022/11/13.jpg, tag: Sports }
+- { title: Juniors' Indoor Play Area, legacy: 2022/11/29.jpg, tag: Junior Wing }
+- { title: Dance Studio, legacy: 2022/11/30.jpg, tag: Arts }
+- { title: Juniors' Block, legacy: 2022/11/31.jpg, tag: Junior Wing }
+- { title: Academic Block, Inside, legacy: 2022/11/32.jpg, tag: Campus }
+- { title: School Gallery, legacy: 2022/11/33.jpg, tag: Campus }
+- { title: Activity Area, legacy: 2022/11/34.jpg, tag: Campus }
+- { title: Assembly Area, legacy: 2022/11/35.jpg, tag: Campus }
+- { title: Music Studio, legacy: 2022/11/41.jpg, tag: Arts }
+- { title: Coding Classes, legacy: 2022/11/36.jpg, tag: Labs }
+- { title: Computer Lab, legacy: 2022/11/37.jpg, tag: Labs }
+- { title: Library, legacy: 2022/11/40.jpg, tag: Campus }
+- { title: Art Studio, legacy: 2022/11/43.jpg, tag: Arts }
+- { title: Wellness Room / Sick Bay, legacy: 2022/11/44.jpg, tag: Campus }
+- { title: Lawn Tennis Clay Court, legacy: 2022/11/15.jpg, tag: Sports }
+- { title: Juniors' Play Area, legacy: 2022/11/16.jpg, tag: Junior Wing }
+- { title: Football Ground, legacy: 2022/11/17.jpg, tag: Sports }
+- { title: Playground, legacy: 2022/11/18.jpg, tag: Sports }
+- { title: Volleyball Courts, legacy: 2022/11/19.jpg, tag: Sports }
+- { title: Volleyball Courts, legacy: 2022/11/20.jpg, tag: Sports }
+- { title: Safe & Secure Bus Conveyance, legacy: 2022/11/21.jpg, tag: Campus }
+- { title: Auditorium, legacy: 2022/11/8.jpg, tag: Campus }
+- { title: Auditorium, legacy: 2022/11/9.jpg, tag: Campus }
+- { title: Landscaped Garden, legacy: 2022/11/10.jpg, tag: Campus }
+- { title: Cricket Ground, legacy: 2022/11/11.jpg, tag: Sports }
+- { title: Basketball Court, legacy: 2025/09/Basketball-Court.jpg, tag: Sports }
+- { title: Library, legacy: 2025/01/25.jpg, tag: Campus }
+- { title: Robotics, legacy: 2024/12/10.jpg, tag: Labs }

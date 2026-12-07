@@ -1,0 +1,23 @@
+# SKED, Brighton's class-wise year calendar. From brightoninternational.in/curriculum/sked (relaunched site, Dec 2026).
+# The school publishes the 2025-26 calendars for Nursery to Class VIII only. Replace the files and the session
+# here when the school publishes 2026-27 (listed in HANDOVER under "to confirm").
+session: "2025-26"
+legacyBase: https://brightoninternational.in/wp-content/uploads/2025/06/
+stages:
+  - name: Pre-Primary
+    classes:
+      - { class: Nursery, file: SKED-2025-26-Nursery.pdf }
+      - { class: KG I, file: SKED-2025-26-KG-I.pdf }
+      - { class: KG II, file: SKED-2025-26-KG-II.pdf }
+  - name: Primary
+    classes:
+      - { class: Class I, file: SKED-2025-26-I.pdf }
+      - { class: Class II, file: SKED-2025-26-II.pdf }
+      - { class: Class III, file: SKED-2025-26-III.pdf }
+      - { class: Class IV, file: SKED-2025-26-IV.pdf }
+      - { class: Class V, file: SKED-2025-26-V.pdf }
+  - name: Middle
+    classes:
+      - { class: Class VI, file: SKED-2025-26-VI.pdf }
+      - { class: Class VII, file: SKED-2025-26-VII.pdf }
+      - { class: Class VIII, file: SKED-2025-26-VIII.pdf }
