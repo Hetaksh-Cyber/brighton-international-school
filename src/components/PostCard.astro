@@ -1,0 +1,27 @@
+---
+import Photo from './Photo.astro';
+import { formatDate, type NewsItem, type Notice } from '~/lib/posts';
+interface Props {
+  post: NewsItem | Notice;
+  kind: 'news' | 'notices';
+}
+const { post, kind } = Astro.props;
+---
+
+<a class="card card--link" href={`/${kind}/${post.id}/`}>
+  {post.data.image && (
+    <Photo
+      src={post.data.image}
+      alt={post.data.imageAlt ?? ''}
+      widths={[400, 700]}
+      sizes="(min-width: 960px) 33vw, 100vw"
+    />
+  )}
+  <div class="card__body">
+    <time class="small muted" datetime={post.data.date.toISOString()}>
+      {formatDate(post.data.date)}
+    </time>
+    <h3>{post.data.title}</h3>
+    <p class="muted">{post.data.summary}</p>
+  </div>
+</a>

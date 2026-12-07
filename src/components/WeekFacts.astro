@@ -1,0 +1,74 @@
+---
+/**
+ * "A Week at Brighton" for a stage: the published school hours, days, periods and class size.
+ * The school's own site shows a "timetable will be added here" placeholder under these facts; this site
+ * shows only what is confirmed and tells parents where to get the full timetable instead.
+ */
+import { site } from '~/lib/data';
+
+interface Props {
+  heading: string;
+  intro: string;
+  facts: [label: string, value: string][];
+  id?: string;
+}
+const { heading, intro, facts, id = 'week' } = Astro.props;
+const office = site.phones[0]!;
+---
+
+<section class="section section--paper2 week" id={id} aria-labelledby={`${id}-h`}>
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id={`${id}-h`}>{heading}</h2>
+      <p class="lead">{intro}</p>
+    </div>
+    <dl class="week__facts">
+      {facts.map(([label, value]) => (
+        <div>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="week__note">
+      For the full Monday to Saturday timetable of your child's class, call the admissions office on
+      <a href={`tel:${office.tel}`}>{office.number}</a> or write to
+      <a href={`mailto:${site.emails[0]!.address}`}>{site.emails[0]!.address}</a>.
+    </p>
+  </div>
+</section>
+
+<style>
+  .week__facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 1px;
+    margin: 0;
+    background: var(--c-line);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .week__facts > div {
+    background: var(--c-card);
+    padding: 1.25rem 1.4rem;
+  }
+  .week__facts dt {
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--c-ink-2);
+    font-weight: 600;
+  }
+  .week__facts dd {
+    margin: 0.3rem 0 0;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--c-navy-deep);
+    line-height: 1.35;
+  }
+  .week__note {
+    margin-top: 1.25rem;
+    color: var(--c-ink-2);
+  }
+</style>

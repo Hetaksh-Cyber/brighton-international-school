@@ -1,0 +1,124 @@
+---
+import Page from '~/layouts/Page.astro';
+import { site } from '~/lib/data';
+const email = site.emails[0]!.address;
+/**
+ * Replaces the school's privacy page, a generic template (purchase history, advertising cookies, forums) that said
+ * nothing about children, the enquiry form, WhatsApp, YouTube or maps. TO CONFIRM with the school before launch:
+ * retention periods and the policy date (HANDOVER.md).
+ */
+const updated = '6 December 2026';
+---
+
+<Page
+  title="Privacy Policy"
+  heading="Privacy"
+  accent="policy"
+  eyebrow="Your data"
+  description={`How ${site.name}, ${site.city} collects, uses and protects personal data on this website, including the admission enquiry form and the school assistant.`}
+  lead={`How this website handles personal data. Last updated ${updated}.`}
+>
+  <section class="section">
+    <div class="wrap wrap--narrow prose">
+      <p>
+        This policy explains what personal data {site.name} ("the school", run by {site.society}) collects through this
+        website, why, and the choices you have. It follows India's Digital Personal Data Protection Act, 2023 (DPDP
+        Act). It covers this website only. Student records held by the school office are covered by the school's own
+        records policy.
+      </p>
+
+      <h2>What we collect</h2>
+      <ul>
+        <li>
+          <strong>Admission enquiries.</strong> The parent or guardian's name, mobile number, optional email, the class
+          and session sought, and any question you type. We do not ask for a child's name, date of birth or documents
+          through this website.
+        </li>
+        <li>
+          <strong>School assistant chats.</strong> The questions you type into the assistant, so it can answer them. See
+          below.
+        </li>
+        <li>
+          <strong>Technical data.</strong> Our web server briefly keeps standard request logs (IP address, browser type,
+          time and page requested) to keep the site secure and working. We use no advertising or tracking cookies.
+        </li>
+        <li>
+          <strong>Videos and maps.</strong> YouTube videos and the Google map load only when you press play or ask for
+          the map. Until then nothing is sent to Google. Videos use YouTube's privacy-enhanced mode. Once loaded,
+          Google's own privacy policy applies to that video or map.
+        </li>
+        <li>
+          <strong>WhatsApp, phone and email.</strong> When you tap a WhatsApp, call or email link, your app opens and
+          the conversation happens there, under that service's terms.
+        </li>
+      </ul>
+
+      <h2>Why we use it</h2>
+      <ul>
+        <li>To reply to your admission enquiry and guide you through the admission process.</li>
+        <li>To answer questions about the school through the assistant.</li>
+        <li>To protect the website from misuse, such as spam and attacks.</li>
+      </ul>
+      <p>
+        We rely on your consent, which you give by ticking the box on the enquiry form. We never sell your data or use
+        it for advertising.
+      </p>
+
+      <h2>The school assistant</h2>
+      <p>
+        The assistant answers from information the school has published on this website. Your message is sent to the
+        assistant service only to produce the answer. The school does not keep a record of the conversation, and the
+        conversation is cleared when you close or reload the page. If the school uses an outside AI service, that
+        service may process your message under its own terms, which do not allow it to use the message for advertising.
+      </p>
+      <p>
+        Please do not type personal details such as Aadhaar numbers, bank details or passwords into the assistant. It is
+        not a counselling or emergency service. If you or someone you know needs help, call 112 in an emergency,
+        Childline on 1098, or the Tele-MANAS mental health helpline on 14416.
+      </p>
+
+      <h2>Children</h2>
+      <p>
+        The enquiry form is for parents and guardians. Students may use the assistant to read general school
+        information, and the assistant is built to stay on school topics and not to collect personal data from them.
+      </p>
+
+      <h2>Who can see your data</h2>
+      <p>
+        Only the school's admissions and office staff who need it. If the school uses a hosting provider or an email or
+        form service to run this website, they process data on the school's behalf and only as instructed.
+      </p>
+
+      <h2>How long we keep it</h2>
+      <p>
+        Admission enquiries are kept until the end of the admission session they relate to, and then deleted, unless you
+        become part of the school, when the data moves into the school's records. Server logs are kept for no more than
+        30 days.
+      </p>
+
+      <h2>Your rights</h2>
+      <p>
+        Under the DPDP Act you can ask to see the personal data we hold about you, correct it, have it erased, or
+        withdraw your consent at any time. Withdrawing consent does not affect anything done before. To use these
+        rights, or to raise a concern, write to the Principal at <a href={`mailto:${email}`}>{email}</a> with the
+        subject "Privacy request". We aim to reply within 30 days. If you are not satisfied with our reply, you may
+        complain to the Data Protection Board of India.
+      </p>
+
+      <h2>Security</h2>
+      <p>
+        The website uses encrypted connections (HTTPS), enquiry records are stored with restricted access, and the
+        export of enquiries is protected by a secret key held by the school office.
+      </p>
+
+      <h2>Changes</h2>
+      <p>If this policy changes, the new version will be posted on this page with a new date.</p>
+
+      <h2>Contact</h2>
+      <p>
+        {site.name}, {site.address.line1}, {site.address.line2}, {site.address.city}, {site.address.state}{' '}
+        {site.address.pin}. Phone <a href={`tel:${site.phones[0]!.tel}`}>{site.phones[0]!.number}</a>.
+      </p>
+    </div>
+  </section>
+</Page>

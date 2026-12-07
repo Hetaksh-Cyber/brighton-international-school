@@ -1,0 +1,92 @@
+---
+/**
+ * Questions and answers as native <details> (works without JavaScript, announced correctly by screen
+ * readers), plus FAQPage structured data for search engines.
+ */
+interface Props {
+  items: [question: string, answer: string][];
+  heading?: string;
+  id?: string;
+  /** Adds FAQPage structured data. Use once per page. */
+  schema?: boolean;
+}
+const { items, heading = 'Frequently asked questions', id = 'faq', schema = true } = Astro.props;
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+---
+
+<section class="section faq" id={id} aria-labelledby={`${id}-h`}>
+  <div class="wrap wrap--narrow">
+    <h2 id={`${id}-h`}>{heading}</h2>
+    <div class="faq__list">
+      {items.map(([q, a]) => (
+        <details class="faq__item">
+          <summary>{q}</summary>
+          <div class="faq__a">
+            <p>{a}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+  {schema && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
+</section>
+
+<style>
+  .faq__list {
+    border-top: 1px solid var(--c-line);
+  }
+  .faq__item {
+    border-bottom: 1px solid var(--c-line);
+  }
+  .faq__item summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.05rem 0.25rem;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--c-navy-deep);
+  }
+  .faq__item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq__item summary::after {
+    content: '';
+    flex: none;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg) translateY(-3px);
+    transition: transform 0.25s var(--ease-out);
+  }
+  .faq__item[open] summary::after {
+    transform: rotate(225deg) translateY(-2px);
+  }
+  .faq__a {
+    padding: 0 0.25rem 1.1rem;
+    color: var(--c-ink-2);
+  }
+  .faq__a p {
+    margin: 0;
+    max-width: 62ch;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .faq__item[open] .faq__a {
+      animation: faq-open 0.3s var(--ease-out);
+    }
+  }
+  @keyframes faq-open {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+</style>

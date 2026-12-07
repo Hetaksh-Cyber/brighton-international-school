@@ -1,0 +1,94 @@
+---
+/** Parent FAQs: every topic, with the number of questions in each. */
+import { getCollection } from 'astro:content';
+import Page from '~/layouts/Page.astro';
+import Related from '~/components/Related.astro';
+import { faqPairs } from '~/lib/faq';
+import { site } from '~/lib/data';
+
+const faqs = (await getCollection('faq')).sort((a, b) => a.data.order - b.data.order);
+const total = faqs.reduce((n, f) => n + faqPairs(f.body).length, 0);
+const office = site.phones[0]!;
+---
+
+<Page
+  title="Parent FAQs"
+  heading="Questions"
+  accent="parents ask"
+  eyebrow="For parents"
+  description="Answers for Brighton parents on attendance, transport, lunch, exams, communication, discipline, mobile phones and more."
+  lead={`${total} answers on ${faqs.length} topics, from bus routes and tiffin to exams and phones.`}
+  image="site/parents-year"
+  imageAlt="Brighton parents and students at a school event"
+>
+  <section class="section" aria-labelledby="topics-h">
+    <div class="wrap">
+      <h2 id="topics-h" class="visually-hidden">
+        Topics
+      </h2>
+      <ul class="pf-topics" role="list">
+        {faqs.map((f) => (
+          <li>
+            <a class="pf-topic" href={`/parents/faq/${f.id}/`}>
+              <strong>{f.data.title}</strong>
+              <span>{faqPairs(f.body).length} questions</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="callout pf-ask">
+        <p>
+          <strong>Can’t find your answer?</strong> Ask {site.assistant.name}, the school assistant, with the chat
+          button, or call the school office on <a href={`tel:${office.tel}`}>{office.number}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+  <Related
+    links={[
+      { label: 'Google Classroom', href: '/parents/google-classroom/' },
+      { label: 'Book list', href: '/curriculum/book-list/' },
+      { label: 'Notices', href: '/notices/' },
+      { label: 'Fee payment', href: '/admissions/fee-payment/' },
+    ]}
+  />
+</Page>
+
+<style>
+  .pf-topics {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  }
+  .pf-topic {
+    display: grid;
+    gap: 0.2rem;
+    height: 100%;
+    padding: 1.1rem 1.25rem;
+    background: var(--c-card);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+    text-decoration: none;
+    transition: border-color 0.2s;
+  }
+  .pf-topic:hover,
+  .pf-topic:focus-visible {
+    border-color: var(--c-navy);
+  }
+  .pf-topic strong {
+    color: var(--c-navy-deep);
+  }
+  .pf-topic span {
+    font-size: 0.88rem;
+    color: var(--c-ink-2);
+  }
+  .pf-ask {
+    margin-top: 2rem;
+  }
+  .pf-ask p {
+    margin: 0;
+  }
+</style>

@@ -1,0 +1,143 @@
+---
+/**
+ * Alumni. The school's page (captured 6 Dec 2026) is a heading, three one-word steps and a Register link to its
+ * alumni portal over plain http. The portal address is kept as the school gives it and flagged in HANDOVER.md;
+ * the link is marked as leaving this site.
+ */
+import Page from '~/layouts/Page.astro';
+import Related from '~/components/Related.astro';
+import { site } from '~/lib/data';
+
+const steps = [
+  {
+    n: '01',
+    h: 'Connect',
+    p: 'Register on the Brighton alumni portal so your batch, your teachers and the school can find you.',
+  },
+  {
+    n: '02',
+    h: 'Contribute',
+    p: 'Come back and talk to students about your course, your college or your work. Write to the school to offer a session.',
+  },
+  {
+    n: '03',
+    h: 'Grow',
+    p: 'Keep in touch with classmates from Nursery to XII as you move through university and your career.',
+  },
+];
+const alumniMail = `mailto:${site.emails[0]!.address}?subject=${encodeURIComponent('Alumni connect')}`;
+---
+
+<Page
+  title="Brighton Alumni"
+  heading="Brighton"
+  accent="alumni"
+  eyebrow="Alumni"
+  description="Former students of Brighton International School, Raipur: register on the alumni portal and stay in touch with the school."
+  lead="Once a Brightonian, always one. Register, stay in touch and come back to talk to the students who follow you."
+  image="site/campus-aerial"
+  imageAlt="Aerial view of the Brighton International School campus"
+  variant="overlay"
+>
+  <Fragment slot="hero">
+    <div class="btn-row">
+      <a class="btn btn--amber" href={site.links.alumni} rel="noopener" target="_blank" data-magnetic>
+        Register on the alumni portal<span class="visually-hidden"> (opens in a new tab)</span>
+      </a>
+    </div>
+  </Fragment>
+
+  <section class="section section--navy al-sky" data-fx="constellation" aria-labelledby="al-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Three ways to stay close</p>
+        <h2 id="al-h">Connect, contribute, grow</h2>
+      </div>
+      <ol class="al-steps" role="list">
+        {steps.map((s) => (
+          <li>
+            <span class="al-n" aria-hidden="true">
+              {s.n}
+            </span>
+            <h3>{s.h}</h3>
+            <p>{s.p}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="al-touch-h">
+    <div class="wrap split split--top">
+      <div>
+        <p class="eyebrow">Get in touch</p>
+        <h2 id="al-touch-h">Write to the school</h2>
+        <p>
+          To offer a talk, help at a career fair or update your details, email the school office. Mention your name, the
+          year you left Brighton and how to reach you.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn--amber" href={alumniMail}>
+            Email the school
+          </a>
+          <a class="btn btn--ghost" href="/lecture-series/">
+            The Brighton Lecture Series
+          </a>
+        </div>
+      </div>
+      <div class="panel">
+        <p class="card__kicker">Alumni portal</p>
+        <p>
+          The portal is run by the school at <strong>alumni.brightoninternational.in</strong>. It opens in a new tab.
+        </p>
+        <a class="link-arrow" href={site.links.alumni} rel="noopener" target="_blank">
+          Open the alumni portal<span class="visually-hidden"> (opens in a new tab)</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Related
+    links={[
+      { label: 'Lecture Series', href: '/lecture-series/' },
+      { label: 'Board results', href: '/curriculum/board-results/' },
+      { label: 'Events', href: '/events/' },
+      { label: 'Contact', href: '/contact/' },
+    ]}
+  />
+</Page>
+
+<style>
+  .al-sky {
+    overflow: hidden;
+  }
+  .al-steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  }
+  .al-steps li {
+    padding: 1.5rem;
+    border: 1px solid rgb(255 255 255 / 0.16);
+    border-radius: var(--radius-lg);
+    background: rgb(255 255 255 / 0.04);
+    backdrop-filter: blur(2px);
+  }
+  .al-n {
+    display: block;
+    font: 600 2.4rem/1 var(--font-display);
+    color: var(--c-amber);
+    margin-bottom: 0.75rem;
+  }
+  .al-steps h3 {
+    margin: 0 0 0.4rem;
+    color: #fff;
+  }
+  .al-steps p {
+    margin: 0;
+    color: rgb(255 255 255 / 0.82);
+  }
+</style>

@@ -1,0 +1,51 @@
+---
+/** Brighton in the News. Clippings from brightoninternational.in/admissions/media (relaunched site, Dec 2026).
+ * Fix: the school's clippings all carry the alt text "press clipping N"; here each one is described. */
+import Page from '~/layouts/Page.astro';
+import PhotoGrid from '~/components/PhotoGrid.astro';
+import Related from '~/components/Related.astro';
+import { media } from '~/lib/data';
+const slug = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+---
+
+<Page
+  title="Brighton in the News"
+  heading="Brighton in the"
+  accent="news"
+  eyebrow="Media"
+  description="Press coverage of Brighton International School, Raipur: Education World India School Rankings in 2018, 2023 and 2024."
+  lead="What the papers have said about Brighton, most recent first. Tap a clipping to read it full size."
+  image="site/award-2024"
+  imageAlt="Brighton receiving an Education World India School Rankings award"
+  jump={media.map((m) => ({
+    label: m.title.replace('Education World India School Rankings', 'Rankings'),
+    href: `#${slug(m.title)}`,
+  }))}
+>
+  {media.map((m, i) => (
+    <section
+      class:list={['section', { 'section--paper2': i % 2 === 1 }]}
+      id={slug(m.title)}
+      aria-labelledby={`${slug(m.title)}-h`}
+    >
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id={`${slug(m.title)}-h`}>{m.title}</h2>
+          <p class="lead">{m.caption}</p>
+        </div>
+        <PhotoGrid items={m.images.map((im) => ({ src: im.src, title: im.alt }))} columns={4} />
+      </div>
+    </section>
+  ))}
+  <Related
+    links={[
+      { label: 'The School', href: '/about/' },
+      { label: 'Board results', href: '/curriculum/board-results/' },
+      { label: 'Events', href: '/events/' },
+    ]}
+  />
+</Page>

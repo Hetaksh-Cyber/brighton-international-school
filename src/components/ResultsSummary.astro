@@ -1,0 +1,86 @@
+---
+/** The latest CBSE result for Class X or Class XII, as large figures, with a link to every year.
+ * Students' names are left out on purpose: they are minors, and the figures need no names. */
+import { boardResults } from '~/lib/data';
+
+interface Props {
+  level: 'X' | 'XII';
+}
+const { level } = Astro.props;
+const latest = level === 'X' ? boardResults.classX[0]! : boardResults.classXII[0]!;
+const figures: [string, string][] = [
+  ['Appeared', String(latest.appeared)],
+  ['Passed', latest.pass],
+];
+if ('above90' in latest && latest.above90 !== undefined) figures.push(['Scored above 90%', String(latest.above90)]);
+if (typeof latest.top === 'number') figures.push(['Highest score', `${latest.top}%`]);
+const streams = typeof latest.top === 'object' && latest.top ? Object.entries(latest.top) : [];
+const id = `results-${level.toLowerCase()}`;
+---
+
+<section class="section section--navy results" id={id} aria-labelledby={`${id}-h`}>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">CBSE board results · {latest.year}</p>
+      <h2 id={`${id}-h`}>Class {level} results</h2>
+    </div>
+    <dl class="results__figs">
+      {figures.map(([label, value]) => (
+        <div>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+    {streams.length > 0 && (
+      <>
+        <h3 class="results__sub">Highest score in each stream</h3>
+        <dl class="results__figs results__figs--small">
+          {streams.map(([stream, score]) => (
+            <div>
+              <dt>{stream === 'HSBA' ? 'Business Administration (HSBA)' : stream}</dt>
+              <dd>{score}%</dd>
+            </div>
+          ))}
+        </dl>
+      </>
+    )}
+    <p class="results__more">
+      <a class="link-arrow" href={`/curriculum/board-results/#class-${level.toLowerCase()}`}>
+        Every year's results
+      </a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .results__figs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 1.5rem;
+    margin: 0;
+  }
+  .results__figs dt {
+    color: #c9d6ee;
+    font-size: 0.9rem;
+  }
+  .results__figs dd {
+    margin: 0.2rem 0 0;
+    font-family: var(--font-display, inherit);
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.1;
+  }
+  .results__figs--small dd {
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    color: var(--c-amber);
+  }
+  .results__sub {
+    margin: 2.5rem 0 1rem;
+    font-size: 1.1rem;
+  }
+  .results__more {
+    margin: 2rem 0 0;
+  }
+</style>

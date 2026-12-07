@@ -1,0 +1,161 @@
+---
+/** SKED, the class-wise year calendars. From brightoninternational.in/curriculum/sked (relaunched site, Dec 2026).
+ * The school publishes the 2025-26 calendars for Nursery to Class VIII only; this page says so plainly instead of
+ * leaving parents of older classes to look for one. The Activity of the Month posters sit here too. */
+import Page from '~/layouts/Page.astro';
+import PhotoGrid from '~/components/PhotoGrid.astro';
+import Related from '~/components/Related.astro';
+import { sked, site } from '~/lib/data';
+import { docHref } from '~/lib/legacy-docs.mjs';
+
+const months = [
+  '2025-04',
+  '2025-05',
+  '2025-06',
+  '2025-07',
+  '2025-08',
+  '2025-09',
+  '2025-10',
+  '2025-11',
+  '2025-12',
+  '2026-01',
+  '2026-02',
+  '2026-03',
+];
+const aotm = months.map((m) => {
+  const label = new Date(`${m}-01T00:00:00Z`).toLocaleDateString('en-IN', {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+  return { src: `site/aotm-${m}`, title: `Activity of the Month calendar, ${label}` };
+});
+const office = site.phones[0]!;
+---
+
+<Page
+  title="SKED · Year calendars"
+  heading="SKED"
+  accent="the year, planned"
+  eyebrow="A systematic calendar"
+  description="SKED, the class-wise year calendars of Brighton International School, Raipur: syllabus and activities for the whole year, Nursery to Class VIII, and the Activity of the Month posters."
+  lead="Brighton's year-long calendar for every class: the syllabus and the activities of the year, with values such as empathy, teamwork, courage and conservation woven through."
+  image="site/aotm-2025-07"
+  imageAlt="An Activity of the Month calendar poster from the 2025–26 SKED"
+  jump={[
+    ...sked.stages.map((s) => ({ label: s.name, href: `#${s.name.toLowerCase().replace(/[^a-z]+/g, '-')}` })),
+    { label: 'Activity of the Month', href: '#aotm' },
+  ]}
+>
+  <section class="section" aria-labelledby="sked-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Session {sked.session} · PDF calendars</p>
+        <h2 id="sked-h">Choose your child's class</h2>
+        <p class="lead">
+          With the year planned this way, academic work and co-curricular learning stay in balance, and children can see
+          the road ahead. Each calendar opens as a PDF from the school's website.
+        </p>
+      </div>
+      {sked.stages.map((stage) => (
+        <div class="sked-stage" id={stage.name.toLowerCase().replace(/[^a-z]+/g, '-')}>
+          <h3>{stage.name}</h3>
+          <ul class="sked" role="list">
+            {stage.classes.map((c) => (
+              <li>
+                <a class="sked__link" href={docHref(sked.legacyBase + c.file)} target="_blank" rel="noopener">
+                  <span class="sked__class">{c.class}</span>
+                  <span class="sked__meta">
+                    SKED {sked.session}, PDF<span class="visually-hidden"> (opens in a new tab)</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <p class="callout">
+        The school publishes SKED for Nursery to Class VIII. For Classes IX to XII, ask the school office on
+        <a href={`tel:${office.tel}`}>{office.number}</a> or write to
+        <a href={`mailto:${site.emails[0]!.address}`}>{site.emails[0]!.address}</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--paper2" id="aotm" aria-labelledby="aotm-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Activity of the Month · 2025–26</p>
+        <h2 id="aotm-h">Twelve months of activities</h2>
+        <p class="lead">
+          Each month's poster shows the activities planned across the school. Tap a poster to see it full size.
+        </p>
+      </div>
+      <PhotoGrid items={aotm} columns={4} />
+    </div>
+  </section>
+
+  <Related
+    links={[
+      { label: 'Across Brighton: Activity and Academic Sked', href: '/curriculum/across-brighton/' },
+      { label: 'Book list', href: '/curriculum/book-list/' },
+      { label: 'Notices', href: '/notices/' },
+      { label: 'Events', href: '/events/' },
+    ]}
+  />
+</Page>
+
+<style>
+  .sked-stage + .sked-stage {
+    margin-top: 2rem;
+  }
+  .sked-stage h3 {
+    margin: 0 0 0.75rem;
+  }
+  .sked {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
+  }
+  .sked__link {
+    display: grid;
+    gap: 0.2rem;
+    padding: 1rem 1.2rem;
+    background: var(--c-card);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+    text-decoration: none;
+    transition:
+      border-color 0.2s,
+      transform 0.2s;
+  }
+  .sked__link:hover,
+  .sked__link:focus-visible {
+    border-color: var(--c-navy);
+    transform: translateY(-2px);
+  }
+  .sked__class {
+    font-weight: 650;
+    color: var(--c-navy-deep);
+    font-size: 1.1rem;
+  }
+  .sked__meta {
+    font-size: 0.85rem;
+    color: var(--c-ink-2);
+  }
+  .callout {
+    margin-top: 2rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sked__link {
+      transition: none;
+    }
+    .sked__link:hover,
+    .sked__link:focus-visible {
+      transform: none;
+    }
+  }
+</style>

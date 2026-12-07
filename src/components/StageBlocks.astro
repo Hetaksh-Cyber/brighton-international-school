@@ -1,0 +1,243 @@
+---
+/** The content sections of a curriculum stage page, laid out by kind (see StagePage.astro). */
+import Photo from '~/components/Photo.astro';
+import LiteYouTube from '~/components/LiteYouTube.astro';
+import type { StageBlock } from '~/lib/stages';
+
+interface Props {
+  blocks: StageBlock[];
+}
+const { blocks } = Astro.props;
+const tone = (b: StageBlock) => (b.tone ? `section section--${b.tone}` : 'section');
+---
+
+{blocks.map((b) => (
+  <section class:list={[tone(b), `stage-${b.kind}`]} id={b.id} aria-labelledby={`${b.id}-h`}>
+    <div class="wrap">
+      {b.kind === 'split' ? (
+        <div class:list={['split', { 'split--flip': b.flip }]}>
+          {b.image && (
+            <figure class="stage-photo">
+              <Photo src={b.image} alt={b.imageAlt ?? ''} sizes="(min-width: 960px) 45vw, 100vw" />
+            </figure>
+          )}
+          <div>
+            {b.eyebrow && <p class="eyebrow">{b.eyebrow}</p>}
+            <h2 id={`${b.id}-h`}>{b.heading}</h2>
+            {b.lead && <p class="lead">{b.lead}</p>}
+            {b.text?.map((t) => (
+              <p>{t}</p>
+            ))}
+            {b.list && (
+              <ul class="ruled">
+                {b.list.map((l) => (
+                  <li>{l}</li>
+                ))}
+              </ul>
+            )}
+            {b.items && (
+              <dl class="stage-dl">
+                {b.items.map((i) => (
+                  <div>
+                    <dt>{i.title}</dt>
+                    <dd>
+                      {i.text}
+                      {i.list && (
+                        <ul>
+                          {i.list.map((l) => (
+                            <li>{l}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </div>
+        </div>
+      ) : (
+        <>
+          <div class="section-head">
+            {b.eyebrow && <p class="eyebrow">{b.eyebrow}</p>}
+            <h2 id={`${b.id}-h`}>{b.heading}</h2>
+            {b.lead && <p class="lead">{b.lead}</p>}
+            {b.text?.map((t) => (
+              <p>{t}</p>
+            ))}
+          </div>
+          {b.kind === 'cards' && b.items && (
+            <ul class="stage-grid" role="list" data-fx="genie">
+              {b.items.map((i) => (
+                <li class="stage-card" data-genie>
+                  {i.kicker && <p class="card__kicker">{i.kicker}</p>}
+                  <h3>{i.title}</h3>
+                  <p>{i.text}</p>
+                  {i.list && (
+                    <ul>
+                      {i.list.map((l) => (
+                        <li>{l}</li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+          {b.kind === 'steps' && b.items && (
+            <div data-fx="path">
+              <ol class="steps" role="list">
+                {b.items.map((i, n) => (
+                  <li data-path-step>
+                    <span class="steps__dot" data-path-dot aria-hidden="true">
+                      {n + 1}
+                    </span>
+                    <div>
+                      <h3>{i.title}</h3>
+                      <p>{i.text}</p>
+                      {i.list && (
+                        <ul class="stage-chips" role="list">
+                          {i.list.map((l) => (
+                            <li>{l}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+          {b.kind === 'panel' && (b.chips || b.list) && (
+            <>
+              {b.list && (
+                <ul class="ruled stage-panel-list">
+                  {b.list.map((l) => (
+                    <li>{l}</li>
+                  ))}
+                </ul>
+              )}
+              {b.chips && (
+                <ul class="stage-chips stage-chips--dark" role="list">
+                  {b.chips.map((c) => (
+                    <li>{c}</li>
+                  ))}
+                </ul>
+              )}
+            </>
+          )}
+          {b.kind === 'videos' && b.videos && (
+            <ul class="stage-videos" role="list">
+              {b.videos.map((v) => (
+                <li>
+                  <LiteYouTube id={v.id} title={v.title} />
+                  <p class="small">{v.title}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </>
+      )}
+    </div>
+  </section>
+))}
+
+<style>
+  .stage-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  }
+  .stage-card {
+    background: var(--c-card);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-lg);
+    padding: 1.4rem 1.5rem;
+  }
+  .stage-card h3 {
+    margin: 0 0 0.5rem;
+    color: var(--c-navy);
+  }
+  .stage-card p {
+    margin: 0;
+    color: var(--c-ink-2);
+  }
+  .stage-card ul {
+    margin: 0.75rem 0 0;
+    padding-left: 1.1rem;
+    color: var(--c-ink-2);
+  }
+  .stage-card .card__kicker {
+    margin-bottom: 0.3rem;
+  }
+  .stage-dl {
+    margin: 1.25rem 0 0;
+    display: grid;
+    gap: 1rem;
+  }
+  .stage-dl dt {
+    font-weight: 650;
+    color: var(--c-navy-deep);
+  }
+  .stage-dl dd {
+    margin: 0.2rem 0 0;
+    color: var(--c-ink-2);
+  }
+  .stage-dl dd ul {
+    margin: 0.5rem 0 0;
+    padding-left: 1.1rem;
+  }
+  .stage-photo {
+    margin: 0;
+  }
+  .stage-photo :global(img) {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+    display: block;
+  }
+  .stage-chips {
+    list-style: none;
+    padding: 0;
+    margin: 0.75rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .stage-chips li {
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background: var(--c-paper-2);
+    border: 1px solid var(--c-line);
+    font-size: 0.9rem;
+    font-weight: 550;
+    color: var(--c-navy);
+  }
+  .stage-chips--dark li {
+    background: rgb(255 255 255 / 0.08);
+    border-color: rgb(255 255 255 / 0.25);
+    color: #fff;
+  }
+  .stage-panel-list {
+    max-width: 52rem;
+  }
+  .stage-videos {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  }
+  .stage-videos p {
+    margin: 0.5rem 0 0;
+  }
+  @media (min-width: 960px) {
+    .split--flip > .stage-photo {
+      order: 2;
+    }
+  }
+</style>

@@ -1,0 +1,196 @@
+---
+/** Secondary (Classes 9 and 10). From brightoninternational.in/curriculum/secondary on the relaunched site (Dec 2026).
+ * Fixed from the school's page: the timetable placeholder is gone; the "Future Choices" jump link pointed at the
+ * school-week section (#day) and now goes to the choices; the two lab videos had the same accessible name and the
+ * playlist link was broken (truncated id); results show figures only, without students' names. */
+import StagePage from '~/components/StagePage.astro';
+import type { StageBlock } from '~/lib/stages';
+import ResultsSummary from '~/components/ResultsSummary.astro';
+import { futureSkills } from '~/lib/stages';
+import { site } from '~/lib/data';
+
+const hours = site.schoolHours.find((h) => h.group.startsWith('Class VI'))!.hours;
+
+const blocks: StageBlock[] = [
+  {
+    kind: 'cards',
+    id: 'curriculum',
+    eyebrow: 'Our curriculum',
+    heading: 'Depth across the core disciplines',
+    lead: 'Academic study combined with practical experience, technology and preparation for the decisions that follow Class 10.',
+    items: [
+      {
+        title: 'Languages',
+        kicker: 'English, Hindi and Sanskrit',
+        text: 'English and Hindi continue, and Sanskrit carries on through Classes 9 and 10.',
+      },
+      {
+        title: 'Mathematics',
+        kicker: 'Practice and guidance',
+        text: 'Classroom activities, regular assessment and extra guidance whenever a student needs more practice or explanation.',
+      },
+      {
+        title: 'Science',
+        kicker: 'Weekly lab access',
+        text: 'A combined subject through Class 10, with weekly time in the Physics, Chemistry and Biology laboratories.',
+      },
+      {
+        title: 'Social Science',
+        kicker: 'Discussion and case studies',
+        text: 'A single subject, taught through discussion, presentations and case-study learning.',
+      },
+      {
+        title: 'Computing & Technology',
+        kicker: 'Computer Science or IT, and AI',
+        text: 'Computer Science or IT, Artificial Intelligence, robotics and coding continue.',
+      },
+      {
+        title: 'Financial & Life Skills',
+        kicker: 'Business from Class 9',
+        text: 'Financial literacy joins value education, life skills and yoga, with a business or entrepreneurship programme from Class 9.',
+      },
+    ],
+  },
+  {
+    kind: 'videos',
+    id: 'lab',
+    tone: 'paper2',
+    eyebrow: 'Testing an idea in the lab',
+    heading: 'Where a lesson becomes something you build',
+    lead: 'Enquiry stays at the centre of the week, now beside the Physics, Chemistry and Biology laboratories. In the Curiosity Lab and the Robotics Lab, students build and test what they learn.',
+    videos: [
+      { id: 'mk1c5llStdk', title: 'Newton’s third law of motion' },
+      { id: 'dMxrv1M3qTk', title: 'The magnetic effect of electric current' },
+      { id: '66ihIq_4nnE', title: 'Generating electricity from salt water' },
+      { id: '75pzQOjA4lI', title: 'A simple electric circuit' },
+    ],
+  },
+  {
+    kind: 'split',
+    id: 'academic',
+    eyebrow: 'Academic preparation',
+    heading: 'Understanding through study and application',
+    image: 'site/gallery-physics-lab',
+    imageAlt: 'The Physics laboratory at Brighton',
+    items: [
+      {
+        title: 'Case-based discussion',
+        text: 'Weekly case studies to analyse situations, weigh evidence and discuss different readings.',
+      },
+      {
+        title: 'Practical science',
+        text: 'The Curiosity Lab and Robotics Lab sit beside the Physics, Chemistry and Biology laboratories. Lessons stay activity-led.',
+      },
+      {
+        title: 'Presenting ideas',
+        text: 'Monthly presentations and weekly group work build communication and collaboration.',
+      },
+    ],
+  },
+  {
+    kind: 'steps',
+    id: 'class-10',
+    tone: 'paper2',
+    eyebrow: 'Steady preparation for Class 10',
+    heading: 'Progress reviewed all year',
+    items: [
+      {
+        title: 'Learning reviewed regularly',
+        text: 'Small classroom assessments and four examinations a year review understanding throughout the session.',
+      },
+      {
+        title: 'Pre-board examinations',
+        text: 'Class 10 students take pre-board examinations twice a year before the CBSE board examinations.',
+      },
+      {
+        title: 'Help when needed',
+        text: 'Extra help classes and after-school doubt clearing, according to each student’s needs.',
+      },
+    ],
+  },
+  {
+    kind: 'steps',
+    id: 'choices',
+    eyebrow: 'Future choices',
+    heading: 'Preparing to make informed choices',
+    lead: 'Career guidance and wider experiences help students decide the direction their education will take.',
+    items: [
+      {
+        title: 'Career conversations',
+        text: 'Career counselling begins in Class 9, helping students explore their interests and the options ahead.',
+      },
+      {
+        title: 'Choosing a stream',
+        text: 'Guidance on choosing a stream after Class 10, and an annual career fair.',
+      },
+      {
+        title: 'Broader participation',
+        text: 'Two field visits a year, educational tours, Model United Nations and clubs continue alongside study.',
+      },
+    ],
+  },
+  { ...futureSkills, tone: 'paper2' },
+];
+
+const faq: [string, string][] = [
+  [
+    'Are Science subjects taught separately in Classes 9 and 10?',
+    'No. Science stays one combined subject through Class 10, with weekly access to separate Physics, Chemistry and Biology laboratories.',
+  ],
+  ['Does Sanskrit continue in Secondary school?', 'Yes, through Classes 9 and 10.'],
+  [
+    'Do both classes take pre-board examinations?',
+    'Pre-board examinations, twice a year, are for Class 10. Both classes have regular assessments and four examinations a year.',
+  ],
+  [
+    'When does career counselling begin?',
+    'In Class 9. Students also get guidance on choosing a stream after Class 10.',
+  ],
+  ['What are the school timings?', `${hours}, Monday to Saturday.`],
+  [
+    'What support is available outside regular lessons?',
+    'Extra help classes and after-school doubt clearing, according to students’ needs.',
+  ],
+];
+---
+
+<StagePage
+  title="Secondary · Classes 9 and 10"
+  heading="Academic depth"
+  accent="and clear direction"
+  eyebrow="Secondary · Classes 9 and 10"
+  description="Secondary at Brighton International School, Raipur: Classes 9 and 10, CBSE subjects, weekly lab work, pre-boards, career counselling, future-ready skills and Class X results."
+  lead="Subject study, laboratory experience and career guidance carry students through to the Class 10 board examinations."
+  image="site/stage-secondary"
+  imageAlt="Secondary students in light blue shirts studying together at a table"
+  jump={[
+    { label: 'Our curriculum', href: '#curriculum' },
+    { label: 'Academic preparation', href: '#academic' },
+    { label: 'Future choices', href: '#choices' },
+    { label: 'Class X results', href: '#results-x' },
+  ]}
+  blocks={blocks}
+  enquiry={{
+    heading: 'Discuss your child’s next academic step',
+    lead: 'Our admissions team can explain the Secondary programme and its entry requirements, including the BEST entrance test.',
+  }}
+  week={{
+    heading: 'A week at Brighton: Secondary',
+    intro: 'Subject lessons, practical sessions and wider school activities across the week.',
+    facts: [
+      ['School hours', hours],
+      ['School days', 'Monday to Saturday'],
+      ['Daily periods', 'Seven periods of 40 minutes'],
+      ['Class size', 'At most 30 students'],
+    ],
+  }}
+  faq={faq}
+  related={[
+    { label: 'Middle · Classes 6 to 8', href: '/curriculum/middle/' },
+    { label: 'Senior Secondary · Classes 11 and 12', href: '/curriculum/senior-secondary/' },
+    { label: 'Board exam results', href: '/curriculum/board-results/' },
+    { label: 'Brighton Lecture Series', href: '/lecture-series/' },
+  ]}
+>
+  <ResultsSummary level="X" />
+</StagePage>

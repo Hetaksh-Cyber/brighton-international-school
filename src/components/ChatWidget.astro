@@ -1,0 +1,442 @@
+---
+/**
+ * Prism, the school assistant: a floating chat button and panel on every page.
+ * Answers come from /api/chat (see src/lib/ai/). Works in English and Hindi.
+ * Its name and role come from src/data/site.yaml (assistant), so a rename is a one-line change there.
+ */
+import EnquiryForm from './EnquiryForm.astro';
+import PrismMark from './PrismMark.astro';
+import { site } from '~/lib/data';
+const phone = site.phones[0]!;
+const { assistant } = site;
+---
+
+<div
+  class="chat"
+  data-chat
+  data-phone={phone.tel}
+  data-phone-label={phone.number}
+  data-name={assistant.name}
+  data-name-hi={assistant.nameHi}
+  data-role={assistant.role}
+  data-role-hi={assistant.roleHi}
+>
+  <button class="chat-launcher" type="button" aria-expanded="false" aria-controls="chat-panel" data-chat-open>
+    <PrismMark size={26} />
+    <span data-i18n="launch">Ask {assistant.name}</span>
+  </button>
+
+  <section class="chat-panel" id="chat-panel" role="dialog" aria-modal="false" aria-labelledby="chat-title" hidden>
+    <header class="chat-head">
+      <span class="chat-avatar">
+        <PrismMark size={26} />
+      </span>
+      <div>
+        <h2 id="chat-title" data-i18n="title">
+          {assistant.name}
+        </h2>
+        <p class="chat-sub" data-i18n="sub">
+          {assistant.role}, answering from the school website
+        </p>
+      </div>
+      <div class="chat-lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">
+          EN
+        </button>
+        <button type="button" data-lang="hi" aria-pressed="false" lang="hi">
+          हिंदी
+        </button>
+      </div>
+      <button
+        class="chat-close"
+        type="button"
+        data-chat-close
+        aria-label={`Close ${assistant.name}`}
+        data-i18n-label="close"
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
+          <path
+            fill="currentColor"
+            d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z"
+          />
+        </svg>
+      </button>
+    </header>
+
+    <div class="chat-log" role="log" aria-live="polite" aria-relevant="additions" data-chat-log>
+      <div class="msg msg--bot">
+        <p data-i18n="hello">
+          Hello! I'm {assistant.name}. Ask me about admissions, fees, buses, timings or anything else about the school.
+        </p>
+      </div>
+      <div class="chips" data-chips>
+        <button type="button" data-q="admission">
+          How do admissions work?
+        </button>
+        <button type="button" data-q="fees">
+          What are the fees?
+        </button>
+        <button type="button" data-q="timings">
+          What are the school timings?
+        </button>
+        <button type="button" data-q="bus">
+          Is there a school bus?
+        </button>
+      </div>
+    </div>
+
+    <p class="chat-typing" data-chat-typing hidden>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span class="sr-only" data-i18n="typing">
+        {assistant.name} is typing
+      </span>
+    </p>
+
+    <form class="chat-form" data-chat-form>
+      <label class="sr-only" for="chat-input" data-i18n="label">
+        Your question
+      </label>
+      <textarea
+        id="chat-input"
+        name="message"
+        rows="1"
+        maxlength="500"
+        required
+        autocomplete="off"
+        placeholder="Type your question"
+        data-i18n-placeholder="placeholder"
+      ></textarea>
+      <button class="chat-send" type="submit" aria-label="Send">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
+          <path fill="currentColor" d="M3 20.5V3.5L22 12 3 20.5Zm2-3.1L16.9 12 5 6.6v4l6 1.4-6 1.4v4Z" />
+        </svg>
+      </button>
+    </form>
+    <p class="chat-note">
+      <span data-i18n="note">
+        Please don't share personal details. {assistant.name} can make mistakes, so check important details with the
+        office.
+      </span>{' '}
+      <a href="/privacy/" data-i18n="privacy">
+        Privacy
+      </a>
+    </p>
+  </section>
+
+  <template data-enquiry-template>
+    <div class="msg msg--bot msg--form">
+      <p data-i18n="formIntro">Leave your number and the admissions office will contact you.</p>
+      <EnquiryForm id="chat-enquiry" compact />
+    </div>
+  </template>
+</div>
+
+<style>
+  .chat {
+    --chat-w: min(24rem, calc(100vw - 1.5rem));
+    font-size: 0.95rem;
+  }
+  .chat-launcher {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 60;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.1rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--c-brand);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    box-shadow: var(--shadow-lg);
+    cursor: pointer;
+  }
+  .chat-launcher:hover {
+    background: var(--c-brand-dark);
+  }
+  .chat-launcher[aria-expanded='true'] {
+    display: none;
+  }
+  .chat-panel {
+    position: fixed;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    z-index: 61;
+    width: var(--chat-w);
+    height: min(38rem, calc(100dvh - 1.5rem));
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    border: 1px solid var(--c-line);
+  }
+  .chat-panel[hidden] {
+    display: none;
+  }
+  .chat-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 0.75rem 0.75rem 1rem;
+    background: var(--c-brand);
+    color: #fff;
+  }
+  .chat-head > div {
+    flex: 1;
+    min-width: 0;
+  }
+  .chat-avatar {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex: none;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.14);
+  }
+  .chat-head h2 {
+    color: #fff;
+    font-family: var(--font-sans);
+    font-size: 1.1rem;
+    letter-spacing: 0.01em;
+    margin: 0;
+  }
+  .chat-sub {
+    margin: 0;
+    font-size: 0.8rem;
+    opacity: 0.85;
+  }
+  .chat-lang {
+    display: inline-flex;
+    border: 1px solid rgb(255 255 255 / 0.6);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .chat-lang button {
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    font-size: 0.8rem;
+    padding: 0.3rem 0.6rem;
+    cursor: pointer;
+  }
+  .chat-lang button[aria-pressed='true'] {
+    background: #fff;
+    color: var(--c-brand);
+    font-weight: 700;
+  }
+  .chat-close {
+    border: 0;
+    background: transparent;
+    color: #fff;
+    padding: 0.35rem;
+    border-radius: 6px;
+    cursor: pointer;
+    display: grid;
+  }
+  .chat-log {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    background: var(--c-bg-2);
+    overscroll-behavior: contain;
+  }
+  .msg {
+    max-width: 88%;
+    padding: 0.65rem 0.85rem;
+    border-radius: 14px;
+    line-height: 1.5;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+  .msg p {
+    margin: 0;
+  }
+  .msg--bot {
+    background: #fff;
+    border: 1px solid var(--c-line);
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+  }
+  .msg--user {
+    background: var(--c-brand);
+    color: #fff;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+  }
+  .msg--form {
+    max-width: 100%;
+    white-space: normal;
+  }
+  .msg--form :global(.btn) {
+    width: 100%;
+    justify-content: center;
+  }
+  .msg--error {
+    background: var(--c-red-tint);
+    border-color: #f3c3bf;
+  }
+  .sources {
+    margin: 0.5rem 0 0;
+    padding: 0.5rem 0 0;
+    border-top: 1px solid var(--c-line);
+    font-size: 0.82rem;
+    white-space: normal;
+  }
+  .sources a {
+    margin-right: 0.6rem;
+  }
+  .msg-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.6rem;
+    white-space: normal;
+  }
+  .msg-actions a,
+  .msg-actions button {
+    font: inherit;
+    font-size: 0.85rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--c-brand);
+    background: #fff;
+    color: var(--c-brand);
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .chips button {
+    font: inherit;
+    font-size: 0.85rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid #bfd3e6;
+    background: #fff;
+    color: var(--c-brand-dark);
+    cursor: pointer;
+  }
+  .chips button:hover {
+    border-color: var(--c-brand);
+  }
+  .chat-typing {
+    margin: 0;
+    padding: 0.4rem 1rem;
+    display: flex;
+    gap: 0.3rem;
+    background: var(--c-bg-2);
+  }
+  .chat-typing[hidden] {
+    display: none;
+  }
+  .chat-typing > span:not(.sr-only) {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--c-ink-2);
+    opacity: 0.4;
+    animation: blink 1.2s infinite;
+  }
+  .chat-typing > span:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+  .chat-typing > span:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+  @keyframes blink {
+    50% {
+      opacity: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .chat-typing > span {
+      animation: none;
+    }
+  }
+  .chat-form {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.65rem;
+    border-top: 1px solid var(--c-line);
+    background: #fff;
+  }
+  .chat-form textarea {
+    flex: 1;
+    resize: none;
+    font: inherit;
+    padding: 0.6rem 0.75rem;
+    border: 1.5px solid #b8c4d1;
+    border-radius: 10px;
+    max-height: 7rem;
+  }
+  .chat-form textarea:focus {
+    outline: 3px solid rgb(0 87 158 / 0.2);
+    border-color: var(--c-brand);
+  }
+  .chat-send {
+    border: 0;
+    border-radius: 10px;
+    background: var(--c-red);
+    color: #fff;
+    padding: 0 0.85rem;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  .chat-send[disabled] {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .chat-note {
+    margin: 0;
+    padding: 0 0.75rem 0.6rem;
+    font-size: 0.75rem;
+    color: var(--c-ink-2);
+    background: #fff;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  @media (max-width: 30rem) {
+    .chat-panel {
+      right: 0;
+      bottom: 0;
+      width: 100vw;
+      height: 100dvh;
+      border-radius: 0;
+    }
+    .chat-launcher span {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { initChat } from '~/scripts/chat';
+  const root = document.querySelector<HTMLElement>('[data-chat]');
+  if (root) initChat(root);
+</script>

@@ -1,0 +1,314 @@
+---
+/** Senior Secondary (Classes 11 and 12). From brightoninternational.in/curriculum/senior-secondary on the relaunched
+ * site (Dec 2026). Fixed from the school's page: the timetable placeholder is gone; "Information Practice" is
+ * spelled "Informatics Practices" as elsewhere; the stream tabs said "100% results in Class XII year on year",
+ * which the school's own results table contradicts (95% in 2022-23, 98% in 2021-22), so the claim is stated as
+ * the results show it; HSBA is explained; results show figures only, without students' names. */
+import StagePage from '~/components/StagePage.astro';
+import type { StageBlock } from '~/lib/stages';
+import ResultsSummary from '~/components/ResultsSummary.astro';
+import StageBlocks from '~/components/StageBlocks.astro';
+import { futureSkills } from '~/lib/stages';
+import { boardResults, site } from '~/lib/data';
+
+const hours = site.schoolHours.find((h) => h.group.startsWith('Class VI'))!.hours;
+// Consecutive latest years with a 100% Class XII pass, from the results data, so the claim stays true.
+const fullPass = boardResults.classXII.findIndex((r) => r.pass !== '100%');
+const fullPassYears = fullPass === -1 ? boardResults.classXII.length : fullPass;
+const passLine =
+  fullPassYears >= 2
+    ? `Every Brighton student passed Class XII in each of the last ${fullPassYears} years.`
+    : `Class XII pass rate in ${boardResults.classXII[0]!.year}: ${boardResults.classXII[0]!.pass}.`;
+
+const blocks: StageBlock[] = [
+  {
+    kind: 'cards',
+    id: 'curriculum',
+    eyebrow: 'Subject pathways',
+    heading: 'Choose your academic direction',
+    lead: 'Science with Mathematics or Biology, Commerce and Humanities, each a focused course of study.',
+    items: [
+      {
+        title: 'Science with Mathematics',
+        text: 'Centred on the physical sciences and mathematics, with practical work in the science laboratories.',
+        list: ['English', 'Physics', 'Chemistry', 'Mathematics'],
+      },
+      {
+        title: 'Science with Biology',
+        text: 'Biology with Physics and Chemistry, with laboratory work behind every concept.',
+        list: ['English', 'Physics', 'Chemistry', 'Biology'],
+      },
+      {
+        title: 'Commerce',
+        text: 'Accounting, business and economics, with room to explore entrepreneurship and financial literacy.',
+        list: ['English', 'Accountancy', 'Business Studies', 'Economics'],
+      },
+      {
+        title: 'Humanities',
+        text: 'For students interested in society, human behaviour, law and the world around them.',
+        list: ['English', 'Political Science', 'Geography', 'Legal Studies', 'Psychology', 'Physical Education'],
+      },
+    ],
+  },
+  {
+    kind: 'panel',
+    id: 'options',
+    tone: 'navy',
+    eyebrow: 'Further subject options',
+    heading: 'More subjects to combine',
+    lead: 'Speak with the admissions team about the combinations available in your chosen stream. Business Administration is offered as the HSBA stream.',
+    chips: [
+      'Computer Science',
+      'Informatics Practices',
+      'Financial Markets Management',
+      'Entrepreneurship',
+      'Applied Mathematics',
+      'Business Administration',
+      'Marketing',
+    ],
+  },
+];
+
+const afterStreams: StageBlock[] = [
+  {
+    kind: 'steps',
+    id: 'beyond',
+    eyebrow: 'Beyond school',
+    heading: 'A clearer view of what comes next',
+    lead: 'Career conversations and experiences outside school put students’ interests in a wider context.',
+    items: [
+      {
+        title: 'Career guidance',
+        text: 'Career counselling and the annual career fair, where around 60 universities have taken part recently.',
+      },
+      {
+        title: 'Internships',
+        text: 'Internships in Classes 11 and 12 give students a first look at work beyond school.',
+      },
+      {
+        title: 'Field experiences',
+        text: 'Selected groups in Classes 11 and 12 make around eight field visits a year, and educational tours are offered.',
+      },
+    ],
+  },
+  {
+    kind: 'videos',
+    id: 'career-fair',
+    tone: 'paper2',
+    eyebrow: 'Career Fair 2025',
+    heading: 'Universities on campus',
+    videos: [{ id: 'YEVLZgb9hzw', title: 'Career Fair 2025 at Brighton International School' }],
+  },
+  futureSkills,
+  {
+    kind: 'split',
+    id: 'experience',
+    tone: 'paper2',
+    eyebrow: 'Academic experience',
+    heading: 'Subject knowledge with a practical perspective',
+    image: 'site/gallery-chemistry-lab',
+    imageAlt: 'The Chemistry laboratory at Brighton',
+    items: [
+      {
+        title: 'Case studies and presentations',
+        text: 'Weekly case studies and monthly presentations to analyse situations and explain understanding.',
+      },
+      {
+        title: 'Specialist learning spaces',
+        text: 'Physics, Chemistry and Biology laboratories, and a dedicated Geography laboratory twice a week.',
+      },
+      {
+        title: 'Brighton Lecture Series',
+        text: 'Senior students meet invited speakers from outside the school, as availability allows.',
+      },
+    ],
+  },
+  {
+    kind: 'steps',
+    id: 'preparation',
+    eyebrow: 'Preparation with consistent support',
+    heading: 'Ready for the Class 12 boards',
+    items: [
+      {
+        title: 'Class 12 pre-boards',
+        text: 'Two rounds of pre-board examinations each year.',
+      },
+      {
+        title: 'Additional guidance',
+        text: 'Extra help classes and after-school doubt clearing, according to need.',
+      },
+      {
+        title: 'Progress conversations',
+        text: 'Four parent–teacher meetings across the year to discuss progress and what needs attention.',
+      },
+    ],
+  },
+];
+
+const careers = {
+  biology: {
+    intro: 'Medicine, and careers beyond MBBS, many with great scope for research.',
+    subjects:
+      'English, Biology, Physics and Chemistry, plus one of Physical Education, Informatics Practices or Psychology.',
+    list: [
+      'Biotechnology',
+      'Environmental science',
+      'Agriculture',
+      'Microbiology',
+      'Nutrition and dietetics',
+      'Forensics',
+      'Biochemistry',
+      'Genetics',
+      'Alternative medicine (Ayurveda, naturopathy)',
+      'Audiology',
+      'Bioinformatics',
+      'Marine science and marine biology',
+      'Food technology',
+      'Botany and zoology',
+      'Nursing',
+      'Veterinary sciences',
+      'Pharmacy',
+    ],
+  },
+  maths: {
+    intro: 'For students who enjoy logic and problem-solving, from IIT JEE to finance.',
+    subjects:
+      'English, Mathematics, Physics and Chemistry, plus one of Physical Education, Informatics Practices or Psychology.',
+    list: [
+      'Engineering: computer, mechanical, electrical, aerospace, civil',
+      'Actuarial science: evaluating risk in finance and insurance',
+      'Data science: making sense of large data sets',
+      'Computer science: machine learning, AI, cryptography',
+      'Finance, including risk management',
+      'Teaching and academic research',
+      'Operations research',
+      'Economics: data analysis and model building',
+      'Statistics: government, healthcare and research',
+      'Architecture',
+    ],
+  },
+};
+
+const faq: [string, string][] = [
+  [
+    'Which streams are offered?',
+    'Science with Mathematics, Science with Biology, Commerce and Humanities, with Business Administration (HSBA). The admissions team can explain the subject combinations.',
+  ],
+  ['Are internships offered?', 'Yes, to students in Classes 11 and 12.'],
+  [
+    'Do all students go on eight field visits a year?',
+    'No. Around eight visits a year are planned for selected groups in Classes 11 and 12, and the programme varies by group.',
+  ],
+  [
+    'How is Class 12 board preparation supported?',
+    'Two rounds of pre-board examinations a year, with extra help and doubt clearing according to need.',
+  ],
+  ['Is career guidance available?', 'Yes: career counselling and the annual career fair.'],
+  ['What are the school timings?', `${hours}, Monday to Saturday.`],
+];
+---
+
+<StagePage
+  title="Senior Secondary · Classes 11 and 12"
+  heading="Study with purpose,"
+  accent="aim with direction"
+  eyebrow="Senior Secondary · Classes 11 and 12"
+  description="Senior Secondary at Brighton International School, Raipur: Science, Commerce, Humanities and Business Administration streams, career guidance, internships, pre-boards and Class XII results."
+  lead="Science, Commerce and Humanities pathways, supported by career guidance, internships and learning beyond school."
+  image="site/stage-senior"
+  imageAlt="A student in a lab coat working with glassware"
+  jump={[
+    { label: 'Subject pathways', href: '#curriculum' },
+    { label: 'Where streams lead', href: '#streams' },
+    { label: 'Beyond school', href: '#beyond' },
+    { label: 'Class XII results', href: '#results-xii' },
+  ]}
+  blocks={blocks}
+  enquiry={{
+    heading: 'Find the right direction at Brighton',
+    lead: 'Discuss subject combinations, programme details and admission requirements with our admissions team.',
+  }}
+  week={{
+    heading: 'A week at Brighton: Senior Secondary',
+    intro: 'Subject lessons, practical sessions and wider learning across the week.',
+    facts: [
+      ['School hours', hours],
+      ['School days', 'Monday to Saturday'],
+      ['Daily periods', 'Seven periods of 40 minutes'],
+      ['Class size', 'At most 30 students'],
+    ],
+  }}
+  faq={faq}
+  related={[
+    { label: 'Class XI subjects and streams', href: '/admissions/#class-xi' },
+    { label: 'Board exam results', href: '/curriculum/board-results/' },
+    { label: 'Robotics', href: '/curriculum/robotics/' },
+    { label: 'Fee structure', href: '/admissions/fee/' },
+  ]}
+>
+  <section class="section section--paper2" id="streams" aria-labelledby="streams-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Subject choices and career opportunities</p>
+        <h2 id="streams-h">Pick a stream, see where it leads</h2>
+        <p class="lead">{passLine}</p>
+      </div>
+      <div data-tabs>
+        <div class="tabs__list" data-tabs-list hidden>
+          <button type="button" role="tab">
+            Science with Biology
+          </button>
+          <button type="button" role="tab">
+            Science with Mathematics
+          </button>
+        </div>
+        {[
+          ['Science with Biology', careers.biology],
+          ['Science with Mathematics', careers.maths],
+        ].map(([name, c]) => {
+          const s = c as typeof careers.biology;
+          return (
+            <div class="tabs__panel stream" data-tab-panel>
+              <h3 class="tabs__panel-h">{name as string}</h3>
+              <p class="stream__intro">{s.intro}</p>
+              <p>
+                <strong>Subjects:</strong> {s.subjects}
+              </p>
+              <h4>A few career options</h4>
+              <ul class="stream__list">
+                {s.list.map((l) => (
+                  <li>{l}</li>
+                ))}
+              </ul>
+              <p class="small muted">This list is a guide, not a complete one.</p>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <StageBlocks blocks={afterStreams} />
+
+  <ResultsSummary level="XII" />
+</StagePage>
+
+<script>
+  import '~/scripts/tabs';
+</script>
+
+<style>
+  .stream__intro {
+    font-size: 1.15rem;
+    color: var(--c-navy-deep);
+    font-weight: 550;
+  }
+  .stream__list {
+    columns: 2 16rem;
+    column-gap: 2rem;
+    padding-left: 1.1rem;
+  }
+  .stream h4 {
+    margin: 1.5rem 0 0.5rem;
+  }
+</style>

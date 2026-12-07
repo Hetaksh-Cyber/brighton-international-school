@@ -1,0 +1,113 @@
+---
+/** Class-wise textbook list, Nursery to Class XII (session 2025-26 list as published on the school's old site; the
+ * relaunched site links to it from the parents' pages). Class and stream sit in a jump list so a parent reaches
+ * their child's list in one tap. */
+import Page from '~/layouts/Page.astro';
+import Related from '~/components/Related.astro';
+import { bookList } from '~/lib/data';
+
+const label = (c: { class: string; stream?: string | undefined }) =>
+  (/^[IVX]+(\s|$)/.test(c.class) ? `Class ${c.class}` : c.class) + (c.stream ? ` · ${c.stream}` : '');
+const slug = (c: { class: string; stream?: string | undefined }) =>
+  'class-' +
+  label(c)
+    .toLowerCase()
+    .replace(/^class\s+/, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/-$/, '');
+---
+
+<Page
+  title="Book List"
+  heading="Book"
+  accent="list"
+  eyebrow="Nursery to Class XII"
+  description="Class-wise textbook list for Brighton International School, Raipur, Nursery to Class XII, with publishers."
+  lead="Textbooks for each class, with publishers. This is the 2025-26 list as published by the school; check notices for changes in the new session."
+  image="site/gallery-library"
+  imageAlt="The Brighton library"
+>
+  <section class="section" aria-labelledby="books-h">
+    <div class="wrap">
+      <h2 id="books-h" class="visually-hidden">
+        Books by class
+      </h2>
+      <nav class="jump" aria-label="Jump to a class">
+        <ul role="list">
+          {bookList.map((c) => (
+            <li>
+              <a href={`#${slug(c)}`}>{label(c)}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      {bookList.map((c) => (
+        <section class="bl" id={slug(c)} aria-labelledby={`${slug(c)}-h`}>
+          <h3 id={`${slug(c)}-h`}>{label(c)}</h3>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Subject</th>
+                  <th scope="col">Book</th>
+                  <th scope="col">Publisher</th>
+                </tr>
+              </thead>
+              <tbody>
+                {c.books.map(([s, b, p]) => (
+                  <tr>
+                    <td>{s}</td>
+                    <td>{b}</td>
+                    <td>{p}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <Related
+    links={[
+      { label: 'School uniform', href: '/about/uniform/' },
+      { label: 'SKED calendars', href: '/curriculum/sked/' },
+      { label: 'Notices', href: '/notices/' },
+      { label: 'Parent FAQs', href: '/parents/' },
+    ]}
+  />
+</Page>
+
+<style>
+  .jump ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem;
+  }
+  .jump a {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--c-line);
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 0.92rem;
+    background: var(--c-card);
+  }
+  .jump a:hover,
+  .jump a:focus-visible {
+    border-color: var(--c-navy);
+  }
+  .bl {
+    scroll-margin-top: 6rem;
+  }
+  .bl + .bl {
+    margin-top: 2.5rem;
+  }
+  .bl h3 {
+    margin: 0 0 0.75rem;
+  }
+</style>

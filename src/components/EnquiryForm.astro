@@ -1,0 +1,172 @@
+---
+import { CLASSES, HONEYPOT_FIELD, admissionSessions } from '~/lib/enquiry';
+interface Props {
+  id?: string;
+  compact?: boolean;
+  /** Label for the free-text box, e.g. a preferred tour date. */
+  messageLabel?: string;
+}
+const { id = 'enquiry', compact = false, messageLabel = 'Your question' } = Astro.props;
+const sessions = admissionSessions();
+const f = (name: string) => `${id}-${name}`;
+---
+
+<form
+  class:list={['enquiry-form', { 'enquiry-form--compact': compact }]}
+  id={id}
+  method="post"
+  action="/api/enquiry/"
+  novalidate
+  data-enquiry-form
+>
+  <p class="form-status" role="status" aria-live="polite" hidden></p>
+  <div class="form-grid">
+    <div class="field">
+      <label for={f('parentName')}>Parent or guardian name</label>
+      <input
+        id={f('parentName')}
+        name="parentName"
+        autocomplete="name"
+        required
+        minlength="2"
+        maxlength="80"
+        aria-describedby={f('parentName-err')}
+      />
+      <span class="field__error" id={f('parentName-err')}></span>
+    </div>
+    <div class="field">
+      <label for={f('phone')}>Mobile number</label>
+      <input
+        id={f('phone')}
+        name="phone"
+        type="tel"
+        inputmode="tel"
+        autocomplete="tel"
+        required
+        pattern="^(\+?91|0)?[\s-]*[6-9](\s?-?\d){9}$"
+        aria-describedby={`${f('phone')}-hint ${f('phone-err')}`}
+      />
+      <span class="field__hint" id={`${f('phone')}-hint`}>
+        10-digit Indian mobile. The admissions office will call or WhatsApp you.
+      </span>
+      <span class="field__error" id={f('phone-err')}></span>
+    </div>
+    <div class="field">
+      <label for={f('email')}>
+        Email <span class="optional">(optional)</span>
+      </label>
+      <input
+        id={f('email')}
+        name="email"
+        type="email"
+        autocomplete="email"
+        maxlength="120"
+        aria-describedby={f('email-err')}
+      />
+      <span class="field__error" id={f('email-err')}></span>
+    </div>
+    <div class="field">
+      <label for={f('classSought')}>Class sought</label>
+      <select id={f('classSought')} name="classSought" required aria-describedby={f('classSought-err')}>
+        <option value="">Choose a class</option>
+        {CLASSES.map((c) => (
+          <option>{c}</option>
+        ))}
+      </select>
+      <span class="field__error" id={f('classSought-err')}></span>
+    </div>
+    <div class="field">
+      <label for={f('session')}>Session</label>
+      <select id={f('session')} name="session" required aria-describedby={f('session-err')}>
+        {sessions.map((s) => (
+          <option>{s}</option>
+        ))}
+      </select>
+      <span class="field__error" id={f('session-err')}></span>
+    </div>
+    {!compact && (
+      <div class="field field--full">
+        <label for={f('message')}>
+          {messageLabel} <span class="optional">(optional)</span>
+        </label>
+        <textarea
+          id={f('message')}
+          name="message"
+          rows="4"
+          maxlength="1000"
+          aria-describedby={f('message-err')}
+        ></textarea>
+        <span class="field__error" id={f('message-err')}></span>
+      </div>
+    )}
+  </div>
+  <div class="hp" aria-hidden="true">
+    <label for={f(HONEYPOT_FIELD)}>Leave this empty</label>
+    <input id={f(HONEYPOT_FIELD)} name={HONEYPOT_FIELD} tabindex="-1" autocomplete="off" />
+  </div>
+  <input type="hidden" name="startedAt" value="" />
+  <input type="hidden" name="source" value={compact ? 'assistant' : 'website'} />
+  <div class="field">
+    <label class="check">
+      <input type="checkbox" name="consent" required aria-describedby={f('consent-err')} />
+      <span>
+        I agree that Brighton International School may contact me about admissions using these details, as set out in
+        the <a href="/privacy/">privacy policy</a>.
+      </span>
+    </label>
+    <span class="field__error" id={f('consent-err')}></span>
+  </div>
+  <button class="btn btn--red" type="submit">
+    Send enquiry
+  </button>
+</form>
+
+<style>
+  .form-grid {
+    display: grid;
+    gap: 1rem 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    margin-bottom: 1rem;
+  }
+  .enquiry-form--compact .form-grid {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+  .field--full {
+    grid-column: 1 / -1;
+  }
+  .optional {
+    font-weight: 400;
+    color: var(--c-ink-2);
+  }
+  .hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .form-status {
+    padding: 0.8rem 1rem;
+    border-radius: var(--radius-sm);
+    background: var(--c-sky-tint);
+    margin-bottom: 1rem;
+  }
+  .form-status[data-tone='error'] {
+    background: #fde8e8;
+    color: #8a1111;
+  }
+  .form-status[data-tone='ok'] {
+    background: #e5f6ea;
+    color: #0f5a2a;
+  }
+  button[disabled] {
+    opacity: 0.7;
+    cursor: progress;
+  }
+</style>
+
+<script>
+  import { enhanceEnquiryForm } from '~/scripts/enquiry-form';
+  document.querySelectorAll<HTMLFormElement>('form[data-enquiry-form]').forEach(enhanceEnquiryForm);
+</script>

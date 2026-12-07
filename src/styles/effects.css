@@ -1,0 +1,502 @@
+/* Styles for the 10+ interactive section effects (src/effects/) and custom magnetic cursor.
+   Every rule is keyed to a class added when the script activates, so without JS, with reduced
+   motion, or if WebGL is unavailable, every page renders cleanly in semantic HTML. */
+
+/* Custom magnetic cursor follower (fine pointers only) */
+.fx-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 130;
+  pointer-events: none;
+  transform: translate3d(var(--cx, -100px), var(--cy, -100px), 0);
+  opacity: 0;
+  transition: opacity 0.25s var(--ease-out);
+  mix-blend-mode: normal;
+}
+.fx-cursor.is-visible {
+  opacity: 1;
+}
+.fx-cursor__dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: var(--c-amber);
+  box-shadow: 0 0 12px rgb(245 165 36 / 0.8);
+  transition: transform 0.2s var(--ease-out);
+}
+.fx-cursor__ring {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border-radius: 50%;
+  border: 1.5px solid rgb(245 165 36 / 0.72);
+  background: rgb(7 18 38 / 0.14);
+  backdrop-filter: blur(2px);
+  display: grid;
+  place-items: center;
+  transition:
+    width 0.28s var(--ease-spring),
+    height 0.28s var(--ease-spring),
+    margin 0.28s var(--ease-spring),
+    border-color 0.2s,
+    background 0.2s;
+}
+.fx-cursor__label {
+  font: 700 0.62rem/1 var(--font-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+  white-space: nowrap;
+  opacity: 0;
+  transform: scale(0.8);
+  transition:
+    opacity 0.2s,
+    transform 0.2s var(--ease-spring);
+}
+.fx-cursor.is-hover .fx-cursor__ring {
+  width: 52px;
+  height: 52px;
+  margin: -26px 0 0 -26px;
+  border-color: var(--c-sky-bright);
+  background: rgb(56 189 248 / 0.12);
+}
+.fx-cursor.has-label .fx-cursor__ring {
+  width: 78px;
+  height: 78px;
+  margin: -39px 0 0 -39px;
+  background: rgb(7 18 38 / 0.78);
+  border-color: var(--c-amber);
+}
+.fx-cursor.has-label .fx-cursor__dot {
+  transform: scale(0);
+}
+.fx-cursor.has-label .fx-cursor__label {
+  opacity: 1;
+  transform: scale(1);
+}
+.fx-cursor.is-down .fx-cursor__ring {
+  transform: scale(0.84);
+}
+
+/* 1. Clip-path thin-line to fullscreen reveal */
+.fx-clip-on {
+  position: relative;
+}
+.fx-clip-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  background: var(--c-obsidian);
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+}
+.fx-clip-slit {
+  width: min(88vw, 960px);
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--c-sky-bright), var(--c-amber), transparent);
+  box-shadow: 0 0 28px rgb(245 165 36 / 0.8);
+  transform-origin: center;
+}
+
+/* 2. Liquid cursor reveal (continuous GPU fluid simulation revealing hidden second image) */
+.fx-ink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+[data-fx-reveal] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 3. 3D page fly-through: tilted 3D perspective corridor + floor grid */
+.fx-fly [data-fly-track] {
+  height: calc(var(--fly-n) * 62svh + 100svh);
+}
+.fx-fly [data-fly-stage] {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  max-width: none;
+  height: 100svh;
+  display: block;
+  perspective: 1150px;
+  perspective-origin: 50% 44%;
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
+.fx-fly-grid {
+  position: absolute;
+  left: -30%;
+  right: -30%;
+  bottom: -18%;
+  height: 62%;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgb(56 189 248 / 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(56 189 248 / 0.16) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform-origin: 50% 100%;
+  transform: perspective(600px) rotateX(68deg) translateY(var(--fly-grid-y, 0px));
+  mask-image: linear-gradient(to top, rgb(0 0 0 / 0.7) 10%, transparent 90%);
+  -webkit-mask-image: linear-gradient(to top, rgb(0 0 0 / 0.7) 10%, transparent 90%);
+}
+.fx-fly [data-fly-item] {
+  position: absolute;
+  left: 50%;
+  top: 49%;
+  width: min(35rem, 88vw);
+  margin: 0;
+  translate: -50% -50%;
+  will-change: transform, opacity;
+  box-shadow: var(--shadow-lg);
+}
+.fx-fly [data-fly-count] {
+  display: block;
+  position: absolute;
+  left: 50%;
+  bottom: 4.5rem;
+  translate: -50% 0;
+  z-index: 1020;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  color: var(--c-amber);
+}
+.fx-fly .fly-nav {
+  position: absolute;
+  left: 50%;
+  bottom: 1.25rem;
+  translate: -50% 0;
+  z-index: 1020;
+  width: min(94vw, 760px);
+  margin-top: 0;
+}
+[data-fly-count] {
+  display: none;
+}
+
+/* 4. Object click momentum physics arena */
+.fx-momentum-on {
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.fx-momentum-on [data-momentum-item] {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+  user-select: none;
+  cursor: pointer;
+  will-change: transform;
+  transition:
+    background-color 0.28s var(--ease-out),
+    color 0.28s var(--ease-out),
+    border-color 0.28s var(--ease-out);
+}
+.fx-momentum-on [data-momentum-item][data-skin='0'] {
+  background: rgb(255 255 255 / 0.08);
+  border-color: rgb(255 255 255 / 0.24);
+  color: #ffffff;
+}
+.fx-momentum-on [data-momentum-item][data-skin='1'] {
+  background: var(--c-amber);
+  border-color: #ffd166;
+  color: var(--c-obsidian);
+}
+.fx-momentum-on [data-momentum-item][data-skin='2'] {
+  background: var(--c-sky-bright);
+  border-color: #bae6fd;
+  color: var(--c-obsidian);
+}
+.fx-momentum-on [data-momentum-item][data-skin='3'] {
+  background: #1d4ed8;
+  border-color: #60a5fa;
+  color: #ffffff;
+}
+.fx-momentum-on [data-momentum-item][data-skin='4'] {
+  background: #10b981;
+  border-color: #6ee7b7;
+  color: var(--c-obsidian);
+}
+.fx-momentum-on [data-momentum-item][data-skin='5'] {
+  background: #f97316;
+  border-color: #fdba74;
+  color: var(--c-obsidian);
+}
+
+/* 5. Particle disintegration (150k GPU particles + cursor scatter + hidden image underneath) */
+.fx-dust-under {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 1 !important;
+  z-index: 0;
+}
+.fx-dust {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.fx-dust-on [data-fx-media] > picture {
+  visibility: hidden;
+}
+
+/* 6. Genie scroll: velocity-reactive Mac Genie pinch + spring snap-back */
+.fx-genie {
+  transform-origin: 50% 100%;
+  will-change: clip-path, transform;
+}
+
+/* 7. 3D Product/Emblem Flip + mid-turn label swap */
+.fx-flip3d-stage {
+  position: relative;
+  min-height: 400px;
+}
+.fx-flip3d-canvas {
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  display: block;
+}
+
+/* 8. Hyperspace tunnel of media assets */
+.fx-tunnel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* 9. 3D Tilted Cylinder Carousel */
+.fx-cyl-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(380px, 56vh, 540px);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.fx-cyl-stage:active {
+  cursor: grabbing;
+}
+.fx-cyl-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.fx-cyl-on .cyl-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+}
+.fx-cyl-on .cyl-thumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: auto;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+}
+.fx-cyl-on .cyl-thumb picture,
+.fx-cyl-on .cyl-thumb img {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 10. Scroll-driven Agentic cursor build */
+.fx-swarm-on {
+  position: relative;
+}
+.fx-swarm {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
+.fx-bot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 3px;
+  filter: drop-shadow(0 6px 14px rgb(5 11 24 / 0.55));
+}
+.fx-bot path {
+  fill: var(--c-amber);
+  stroke: var(--c-obsidian);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.fx-bot span {
+  margin-top: 15px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--c-obsidian);
+  border: 1px solid rgb(245 165 36 / 0.5);
+  color: #fff;
+  font: 650 0.68rem/1.2 var(--font-sans);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.fx-bot.is-click::before {
+  content: '';
+  position: absolute;
+  left: -14px;
+  top: -14px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--c-amber);
+  animation: fx-click 0.5s var(--ease-out) forwards;
+}
+@keyframes fx-click {
+  from {
+    transform: scale(0.2);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+.fx-swarm-on [data-build] {
+  transition:
+    opacity 0.45s var(--ease-out),
+    transform 0.55s var(--ease-spring),
+    border-color 0.35s,
+    box-shadow 0.35s;
+}
+.fx-swarm-on [data-build]:not(.is-built) {
+  opacity: 0.14;
+  transform: translateY(8px) scale(0.96);
+  border-style: dashed;
+  border-color: rgb(56 189 248 / 0.4);
+}
+.fx-swarm-on [data-build].is-built {
+  opacity: 1;
+  transform: none;
+  box-shadow: 0 10px 28px rgb(5 11 24 / 0.28);
+}
+
+/* Path reveal */
+.fx-path-on {
+  position: relative;
+}
+.fx-path {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 0;
+}
+.fx-path__track {
+  fill: none;
+  stroke: var(--c-line-2);
+  stroke-width: 2;
+  stroke-dasharray: 3 9;
+}
+.fx-path__line {
+  fill: none;
+  stroke: var(--c-amber);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.fx-path-on [data-path-step] {
+  position: relative;
+  z-index: 1;
+}
+.fx-path-on [data-path-dot] {
+  transition:
+    background-color 0.35s,
+    color 0.35s,
+    transform 0.45s var(--ease-spring),
+    box-shadow 0.35s;
+}
+.fx-path-on [data-path-step]:not(.is-lit) [data-path-dot] {
+  background: var(--c-card);
+  color: var(--c-navy);
+  transform: scale(0.86);
+  box-shadow: 0 0 0 1px var(--c-line-2);
+}
+
+/* Constellation (Alumni). */
+.fx-stars-on {
+  position: relative;
+  isolation: isolate;
+}
+.fx-stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Spotlight (Lecture series). */
+.fx-spot-on {
+  position: relative;
+}
+.fx-spot-on::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(
+    480px circle at var(--sx, -999px) var(--sy, -999px),
+    rgb(245 165 36 / 0.16),
+    transparent 65%
+  );
+}
+
+/* Route drawing (Contact). */
+.fx-route-on [data-route-line] {
+  stroke-dashoffset: var(--len);
+  transition: stroke-dashoffset 2.4s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.fx-route-on.is-drawn [data-route-line] {
+  stroke-dashoffset: 0;
+}
+.fx-route-on [data-route-stop] {
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 0.45s + 0.3s);
+}
+.fx-route-on.is-drawn [data-route-stop] {
+  opacity: 1;
+}
+
+/* Magnetic buttons. */
+[data-magnetic] {
+  transition: transform 0.25s var(--ease-out);
+}

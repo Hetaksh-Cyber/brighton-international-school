@@ -1,0 +1,103 @@
+---
+/** Fee Payment. From brightoninternational.in/admissions/fee-payment (relaunched site, Dec 2026).
+ * Fix: the school's page gives the accounts phone and email as plain text; here both are links. */
+import Page from '~/layouts/Page.astro';
+import Related from '~/components/Related.astro';
+import { site } from '~/lib/data';
+
+const phone = site.phones.find((p) => p.label === 'Admissions');
+const accounts = site.emails.find((e) => e.label === 'Accounts & fee payment')?.address;
+if (!phone || !accounts) throw new Error('Fee payment: site.yaml needs the Admissions phone and the accounts email.');
+const ways = [
+  [
+    'Pay online',
+    "Pay your ward's fee any time through the school's secure parent portal. Keep your child's name and class ready.",
+  ],
+  [
+    'Cards and net banking',
+    'Debit and credit cards, net banking and other payment networks, processed by the Atom Technologies payment gateway.',
+  ],
+  ['At the school office', 'Cash and cheque at the accounts counter during office hours.'],
+  ['Refunds', 'A refund goes back to the same account or card the payment came from.'],
+];
+const terms = [
+  [
+    'Fee amounts',
+    'Posted fees may change without notice. The fees in force at the start of the session, as told to parents, apply.',
+  ],
+  [
+    'Gateway charges',
+    'Posted fees do not include the gateway convenience fee. Any extra charges or taxes show on the final payment page.',
+  ],
+  ['Changes and cancellation', 'An online payment cannot be changed or cancelled once it is made.'],
+];
+---
+
+<Page
+  title="Fee Payment"
+  heading="Pay the fee"
+  accent="online"
+  eyebrow="Fee Payment"
+  description="Pay Brighton International School fees online through the MyClassboard parent portal, by card or net banking, or at the school office."
+  lead="Pay your ward's fee securely through the parent portal, or at the accounts counter on campus."
+  image="site/office-meeting"
+  imageAlt="The Brighton school office"
+>
+  <div class="btn-row" slot="hero">
+    <a class="btn btn--amber" href={site.links.feePortal} target="_blank" rel="noopener" data-magnetic>
+      Pay school fee<span class="visually-hidden"> (opens the MyClassboard parent portal in a new tab)</span>
+    </a>
+  </div>
+
+  <section class="section" aria-labelledby="ways-h">
+    <div class="wrap">
+      <h2 id="ways-h">Ways to pay</h2>
+      <div class="grid grid-4" data-fx="genie">
+        {ways.map(([title, text]) => (
+          <article class="card" data-genie>
+            <div class="card__body">
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper2" aria-labelledby="help-h">
+    <div class="wrap split split--top">
+      <div>
+        <h2 id="help-h">Trouble paying?</h2>
+        <p class="lead">The accounts team can help with a failed payment, a receipt or a question about your dues.</p>
+        <div class="btn-row">
+          <a class="btn" href={`tel:${phone.tel}`}>
+            Call {phone.number}
+          </a>
+          <a class="btn btn--ghost" href={`mailto:${accounts}`}>
+            {accounts}
+          </a>
+        </div>
+      </div>
+      <div>
+        <h2 id="terms-h">Terms of online payment</h2>
+        <dl class="facts">
+          {terms.map(([head, text]) => (
+            <div>
+              <dt>{head}</dt>
+              <dd>{text}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <Related
+    links={[
+      { label: 'Fee structure', href: '/admissions/fee/' },
+      { label: 'Code of conduct', href: '/admissions/code-of-conduct/' },
+      { label: 'Contact', href: '/contact/' },
+    ]}
+  />
+</Page>

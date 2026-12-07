@@ -1,0 +1,60 @@
+---
+/** Every inner page: the section's tab row, the page hero and the page's own sections. */
+import Base from './Base.astro';
+import PageHero from '~/components/PageHero.astro';
+import SubNav from '~/components/SubNav.astro';
+import { sectionFor } from '~/lib/nav';
+
+interface Props {
+  /** Browser-tab and search title. Defaults to the heading. */
+  title?: string | undefined;
+  heading: string;
+  accent?: string | undefined;
+  description: string;
+  eyebrow?: string | undefined;
+  lead?: string | undefined;
+  image?: string | undefined;
+  imageAlt?: string | undefined;
+  revealImage?: string | undefined;
+  revealAlt?: string | undefined;
+  cursorHint?: string | undefined;
+  variant?: 'split' | 'overlay' | 'dark';
+  fx?: string | undefined;
+  jump?: { label: string; href: string }[];
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>[];
+  /** Raises this page's sections a little in Prism's search (e.g. the fee page for fee questions). */
+  kbBoost?: number | undefined;
+}
+const { title, heading, accent, description, noindex = false, jsonLd = [], kbBoost, ...hero } = Astro.props;
+const section = sectionFor(Astro.url.pathname);
+const crumbs = [
+  { name: 'Home', href: '/' },
+  ...(section && section.href !== Astro.url.pathname ? [{ name: section.label, href: section.href }] : []),
+  { name: title ?? heading, href: Astro.url.pathname },
+];
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: crumbs.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.name,
+    item: new URL(c.href, Astro.site).href,
+  })),
+};
+---
+
+<Base
+  title={title ?? heading}
+  description={description}
+  noindex={noindex}
+  jsonLd={[breadcrumbLd, ...jsonLd]}
+  kbBoost={kbBoost}
+>
+  <SubNav />
+  <PageHero title={heading} accent={accent} {...hero}>
+    <slot name="hero" />
+  </PageHero>
+  <slot />
+</Base>

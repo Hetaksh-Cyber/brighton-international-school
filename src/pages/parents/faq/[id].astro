@@ -1,0 +1,41 @@
+---
+/** One topic of the parents' FAQs (from the school's "Beginnings" questions). Answers open in place and carry
+ * FAQPage structured data; the school's own site hid them behind a script that failed without JavaScript. */
+import { getCollection } from 'astro:content';
+import Page from '~/layouts/Page.astro';
+import Faq from '~/components/Faq.astro';
+import Related from '~/components/Related.astro';
+import { faqPairs } from '~/lib/faq';
+
+export async function getStaticPaths() {
+  const faqs = (await getCollection('faq')).sort((a, b) => a.data.order - b.data.order);
+  return faqs.map((entry, i) => ({
+    params: { id: entry.id },
+    props: { entry, others: faqs.filter((_, j) => j !== i).slice(0, 4) },
+  }));
+}
+const { entry, others } = Astro.props;
+const items = faqPairs(entry.body);
+---
+
+<Page
+  title={`${entry.data.title}: parents' questions`}
+  heading={entry.data.title}
+  eyebrow="Parent FAQs"
+  description={`Answers for Brighton International School parents about ${entry.data.title.toLowerCase()}: ${items.length} questions.`}
+  lead={`${items.length} questions parents ask about ${entry.data.title.toLowerCase()}, answered.`}
+>
+  <Faq items={items} heading={entry.data.title} />
+  <div class="wrap wrap--narrow pf-back">
+    <a class="link-arrow" href="/parents/">
+      All parent FAQs
+    </a>
+  </div>
+  <Related links={others.map((o) => ({ label: o.data.title, href: `/parents/faq/${o.id}/` }))} />
+</Page>
+
+<style>
+  .pf-back {
+    margin-bottom: 2rem;
+  }
+</style>

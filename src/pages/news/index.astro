@@ -1,0 +1,29 @@
+---
+import Page from '~/layouts/Page.astro';
+import PostCard from '~/components/PostCard.astro';
+import { getNews } from '~/lib/posts';
+const news = await getNews();
+---
+
+<Page
+  title="News"
+  heading="News"
+  accent="from Brighton"
+  eyebrow="Events"
+  description="News and achievements from Brighton International School, Raipur."
+  lead="Achievements, events and stories from Brighton."
+>
+  <section class="section">
+    <div class="wrap">
+      {news.length === 0 ? (
+        <p>No news yet.</p>
+      ) : (
+        <div class="grid grid-3">
+          {news.map((n) => (
+            <PostCard post={n} kind="news" />
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+</Page>

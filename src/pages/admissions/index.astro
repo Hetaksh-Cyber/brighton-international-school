@@ -1,0 +1,571 @@
+---
+/** Admission 2027-28. Text from brightoninternational.in/admissions (relaunched site, Dec 2026).
+ * Signature effect: the admission procedure as a path that lights up step by step.
+ * Fixes: the school's Transfer Certificate "Apply" button has no target (here it opens the withdrawal form),
+ * "Book a campus visit" pointed to the contact page (here the campus tour page), the BEST syllabus lost its
+ * nesting and had stray bullets, and there was no enquiry form on the page. */
+import Page from '~/layouts/Page.astro';
+import LiteYouTube from '~/components/LiteYouTube.astro';
+import Faq from '~/components/Faq.astro';
+import Related from '~/components/Related.astro';
+import { site, bestSyllabus } from '~/lib/data';
+
+const phone = site.phones.find((p) => p.label === 'Admissions');
+const info = site.emails.find((e) => e.label === 'General & admissions')?.address;
+if (!phone || !info) throw new Error('Admissions: site.yaml needs the Admissions phone and the general email.');
+
+const walksInto = [
+  ['Own words', 'No dictated answers, from KG I onwards.'],
+  ['Homework', 'Only occasional maths. The learning happens in school.'],
+  ['Two calendars', 'Academic and Co-curricular, so every family knows what is coming.'],
+  ['Partners in Progress', 'Our name for the parent–teacher meeting.'],
+  ['30 students', 'The most in any class.'],
+];
+
+const phases = [
+  {
+    name: 'Reach out',
+    note: 'Admissions open every 1 November',
+    steps: [
+      ['Register your interest', 'Register your ward for BEST, online or at the school office (Class I onwards).'],
+      [
+        'Counselling and information',
+        'Our counselling team tells you about the school, gives you the brochure and the BEST date.',
+      ],
+      ['Campus visit or enquiry', 'Visit the campus, call us or enquire on this website (Nursery to KG II).'],
+    ],
+  },
+  {
+    name: 'Open House and assessment',
+    note: 'Recommended for every family',
+    steps: [
+      [
+        'The Open House',
+        'On the same dates as BEST. Meet the school leaders, hear a short presentation and take a guided tour.',
+      ],
+      [
+        'BEST, the entrance assessment',
+        'Pencil and paper, at the campus, in two slots. Times are sent once the registration form is filled. No spot registration on the day.',
+      ],
+      [
+        'Results',
+        'For the 17 January 2027 test, by 4:00 pm on Tuesday, 19 January 2027, by phone, email and message. Pay the admission fee and caution money within six days to guarantee the seat.',
+      ],
+    ],
+  },
+  {
+    name: 'On-boarding',
+    note: 'Seats are first come, first admitted',
+    steps: [
+      [
+        'Admission on-boarding',
+        'Hand in the documents listed in the admission handbook, the code of conduct and the remaining forms.',
+      ],
+      ['Meet the Academic Head', 'If required.'],
+      ['Fee confirmation', 'Deposit the fee and the admission stands confirmed.'],
+      ['Student on-boarding', 'You receive the student on-boarding handbook and your child’s first day is set.'],
+    ],
+  },
+];
+let stepNo = 0;
+const numbered = phases.map((p) => ({ ...p, steps: p.steps.map(([title, text]) => ({ n: ++stepNo, title, text })) }));
+
+const assessed = [
+  ['Nursery to KG II', 'Oral: a friendly interaction with the child.'],
+  ['Class I onwards', 'BEST, pencil and paper, then an interview.'],
+  [
+    'Class XI',
+    'A written test and an interaction. After the Class X board results, selection is on the mark sheet; before them, a student may also take BEST.',
+  ],
+];
+
+const testDay = [
+  'A pencil-and-paper test, then an interaction with the student. One hour, 50 questions, a mix of objective and subjective.',
+  'Held on alternate Sundays at the campus. For 2027–28 the first date is Sunday, 17 January 2027; later dates depend on the seats left.',
+  'Two slots. Times are sent once the form is filled. Register in advance and arrive 30 minutes early.',
+  'Parents can take a guided campus tour while their child takes the test.',
+  'Results by 4:00 pm on Tuesday, 19 January 2027, by phone, email and message.',
+  'Pay the admission fee and caution money within six days to guarantee the seat, then visit the campus to sign the admission form and the code of conduct.',
+];
+
+const streams = [
+  [
+    'Science (Maths)',
+    'English, Mathematics, Physics, Chemistry',
+    'Physical Education, Informatics Practices or Psychology',
+  ],
+  [
+    'Science (Biology)',
+    'English, Biology, Physics, Chemistry',
+    'Physical Education, Informatics Practices or Psychology',
+  ],
+  ['Commerce', 'English, Accountancy, Business Studies, Economics', 'One of the electives offered that year'],
+  [
+    'Business Administration',
+    'English, Financial Market Management, and Business Studies or Business Administration',
+    'Entrepreneurship, Economics or Psychology; and one of Physical Education, Informatics Practices, Legal Studies, Applied Maths or Marketing',
+  ],
+  [
+    'Humanities',
+    'English, Political Science, Geography',
+    'Entrepreneurship, Economics or Psychology; and one of Physical Education, Applied Maths, Marketing or Legal Studies',
+  ],
+];
+
+const documents = [
+  'Report card or passing certificate of the last class attended (when changing schools)',
+  'Aadhaar card of the child',
+  'Birth certificate (for fresh admission to Nursery or KG I)',
+  'Transfer Certificate*',
+  'Migration Certificate, if required by law',
+];
+
+const faqs: [string, string][] = [
+  [
+    'How much is the BEST registration fee?',
+    'Rs 1,500 for Session 2027–28. Pay online, or in cash, by card or UPI at the campus.',
+  ],
+  ['Can my child sit BEST again?', 'No, unless the school considers special circumstances.'],
+  ['Is there parking on the test day?', 'Yes, inside and outside the campus. There is no valet.'],
+  [
+    'Are there dummy admissions for Class XI and XII?',
+    'No. Brighton does not offer dummy admissions to students preparing for competitive exams.',
+  ],
+  [
+    'When is the admissions office open?',
+    'All seven days, including Sundays. It closes only on major festivals and holidays. You can walk in to enquire.',
+  ],
+];
+const slug = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+---
+
+<Page
+  title="Admission 2027-28"
+  heading="Admission at"
+  accent="Brighton"
+  eyebrow="Admissions"
+  description="Admission to Brighton International School, Raipur, for Session 2027-28: the procedure, BEST entrance test on 17 January 2027, syllabus, age criteria, Class XI streams and documents."
+  lead="We welcome you to our campus and to the Brighton community."
+  image="site/admissions-drone"
+  imageAlt="The Brighton campus from the air"
+  variant="overlay"
+  kbBoost={1.4}
+  jump={[
+    { label: 'Apply', href: '#apply' },
+    { label: 'Procedure', href: '#procedure' },
+    { label: 'BEST', href: '#best' },
+    { label: 'Syllabus', href: '#syllabus' },
+    { label: 'Class XI', href: '#class-xi' },
+    { label: 'Documents', href: '#documents' },
+  ]}
+>
+  <Fragment slot="hero">
+    <ul class="adm-facts" role="list">
+      <li>Nursery to Class XII · Session 2027–28</li>
+      <li>Applications open every 1 November</li>
+      <li>Nardaha, Baloda Bazar Road, Raipur</li>
+    </ul>
+    <div class="btn-row">
+      <a class="btn btn--amber" href="#apply" data-magnetic>
+        Apply now
+      </a>
+      <a class="btn btn--ghost-light" href="/admissions/enquiry/">
+        Enquire
+      </a>
+    </div>
+  </Fragment>
+
+  <section class="section" aria-labelledby="walk-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Before you apply</p>
+        <h2 id="walk-h">What your child walks into</h2>
+      </div>
+      <ul class="walk" role="list" data-fx="genie">
+        {walksInto.map(([title, text]) => (
+          <li class="walk__tile" data-genie>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--navy" id="apply" aria-labelledby="apply-h">
+    <div class="wrap split split--top">
+      <div>
+        <p class="eyebrow">BEST · Session 2027–28 · 17 January 2027</p>
+        <h2 id="apply-h">Apply for admission</h2>
+        <p>
+          Students of Class I and above take the Brighton Entrance Scholastic Test (BEST) at the campus. It is an
+          offline, pencil-and-paper test. For Session 2027–28 the date is <strong>Sunday, 17 January 2027</strong>.
+        </p>
+        <p>
+          Register in advance: there is no spot registration on the day. The registration fee is Rs 1,500. Results are
+          released by 4:00 pm on Tuesday, 19 January 2027.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn--amber" href={site.links.bestPayment} target="_blank" rel="noopener" data-magnetic>
+            Register for BEST · ₹1,500
+            <span class="visually-hidden"> (opens the school's payment page in a new tab)</span>
+          </a>
+          <a class="btn btn--ghost-light" href="/admissions/enquiry/">
+            Nursery to KG II: enquire
+          </a>
+        </div>
+        <p class="small on-dark-muted">
+          Questions? Call <a href={`tel:${phone.tel}`}>{phone.number}</a> or write to
+          <a href={`mailto:${info}`}>{info}</a>.
+        </p>
+      </div>
+      <figure class="adm-video">
+        <LiteYouTube id="EeMwICND6So" title="Brighton parents on their experience" />
+        <figcaption>
+          Brighton families share their experience in their own words.
+          <a href="/admissions/parents-speak/">Hear more parents</a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="procedure" aria-labelledby="procedure-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The admission procedure</p>
+        <h2 id="procedure-h">From first enquiry to the first day</h2>
+        <p class="lead">
+          Online or offline, the steps are the same, and every one of them is about knowing your child better.
+          Admissions open on 1 November. Nursery to KG II admissions run at the same time as BEST.
+        </p>
+      </div>
+      <div class="procedure" data-fx="path">
+        {numbered.map((phase) => (
+          <div class="procedure__phase">
+            <h3 class="procedure__name">
+              {phase.name} <span>{phase.note}</span>
+            </h3>
+            <ol class="steps" role="list">
+              {phase.steps.map((s) => (
+                <li data-path-step>
+                  <span class="steps__dot" data-path-dot aria-hidden="true">
+                    {s.n}
+                  </span>
+                  <div>
+                    <h4>
+                      <span class="visually-hidden">Step {s.n}: </span>
+                      {s.title}
+                    </h4>
+                    <p>{s.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </div>
+      <div class="panel panel--navy welcome" data-kb="skip">
+        <h3>Welcome to Brighton International School</h3>
+        <p>
+          Learn today, lead tomorrow. Every step above exists to understand how your child thinks, not what they have
+          memorised.
+        </p>
+        <a class="btn btn--amber" href="#apply">
+          Start the process
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper2" id="open-house" aria-labelledby="oh-h">
+    <div class="wrap split split--top">
+      <div>
+        <p class="eyebrow">On the day of BEST</p>
+        <h2 id="oh-h">The Open House</h2>
+        <p>
+          An Open House invites parents and students to explore how the school learns. Meet the school leaders and
+          teachers, hear what the school offers in a short presentation, and take a guided tour of the facilities. It
+          happens on the same dates as BEST.
+        </p>
+      </div>
+      <div>
+        <h3>Age and eligibility</h3>
+        <p>
+          A child joining Nursery should be 3½ years old on 31 July of the year of admission. Every valid application,
+          one that meets the age criteria and is complete, is considered.
+        </p>
+        <h3>How students are assessed</h3>
+        <dl class="facts">
+          {assessed.map(([who, how]) => (
+            <div>
+              <dt>{who}</dt>
+              <dd>{how}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="best" aria-labelledby="best-h">
+    <div class="wrap split split--top">
+      <div>
+        <p class="eyebrow">BEST</p>
+        <h2 id="best-h">Test day, step by step</h2>
+        <ol class="numbered">
+          {testDay.map((t) => (
+            <li>{t}</li>
+          ))}
+        </ol>
+      </div>
+      <aside class="callout">
+        <p>
+          <strong>Nursery, KG I and KG II:</strong> BEST is a friendly, in-person interaction with the child.
+        </p>
+        <p>
+          <strong>Class XI:</strong> selection is on the Class X mark sheet. Students may also take BEST before the
+          board results.
+        </p>
+        <p>BEST results are listed here once they are out.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--paper2" id="syllabus" aria-labelledby="syl-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">BEST syllabus</p>
+        <h2 id="syl-h">Class by class</h2>
+        <p class="lead">The test covers what a child should know from the class they are leaving.</p>
+      </div>
+      <div class="tabs" data-tabs>
+        <div class="tabs__list" data-tabs-list aria-label="BEST syllabus by class" hidden>
+          {bestSyllabus.map((c) => (
+            <button type="button" role="tab" id={`syl-tab-${slug(c.class)}`} aria-selected="false">
+              {c.class}
+            </button>
+          ))}
+        </div>
+        {bestSyllabus.map((c) => (
+          <div class="tabs__panel" data-tab-panel id={`syl-${slug(c.class)}`}>
+            <h3 class="tabs__panel-h">{c.class}</h3>
+            <div class="syl">
+              {c.subjects.map((s) => (
+                <section class="syl__subject">
+                  <h4>{s.name}</h4>
+                  <ul>
+                    {s.topics.map((t) =>
+                      typeof t === 'string' ? (
+                        <li>{t}</li>
+                      ) : (
+                        <li>
+                          {t.group}
+                          <ul>
+                            {t.items.map((i) => (
+                              <li>{i}</li>
+                            ))}
+                          </ul>
+                        </li>
+                      ),
+                    )}
+                  </ul>
+                </section>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="class-xi" aria-labelledby="xi-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Class XI</p>
+        <h2 id="xi-h">Choose your stream</h2>
+        <p class="lead">
+          Heroes are made by the paths they choose, not the powers they are graced with. We are our choices: make the
+          right one.
+        </p>
+      </div>
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="xi-h">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Stream</th>
+              <th scope="col">Core subjects</th>
+              <th scope="col">Further subjects</th>
+            </tr>
+          </thead>
+          <tbody>
+            {streams.map(([name, core, more]) => (
+              <tr>
+                <th scope="row">{name}</th>
+                <td>{core}</td>
+                <td>{more}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper2" id="documents" aria-labelledby="docs-h">
+    <div class="wrap split split--top">
+      <div>
+        <p class="eyebrow">Paperwork</p>
+        <h2 id="docs-h">Documents required</h2>
+        <ol class="numbered">
+          {documents.map((d) => (
+            <li>{d}</li>
+          ))}
+        </ol>
+        <p class="small muted">*Not needed if your child is going to school for the first time.</p>
+      </div>
+      <div class="panel" id="transfer">
+        <h3>Transfer Certificate and fee refund</h3>
+        <p>Parents can apply for a transfer certificate and a fee refund using the school's withdrawal form.</p>
+        <a class="btn btn--red" href={site.links.withdrawalForm} target="_blank" rel="noopener">
+          Apply<span class="visually-hidden"> for a transfer certificate (opens the form in a new tab)</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faqs} heading="BEST and admissions: questions" />
+
+  <section class="section section--navy" aria-labelledby="talk-h">
+    <div class="wrap split">
+      <div>
+        <h2 id="talk-h">Talk to Admissions</h2>
+        <p>
+          The admission process opens on 1 November. Seats are filled first come, first served. Walk in any day, Sundays
+          included.
+        </p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--amber" href={`tel:${phone.tel}`}>
+          Call {phone.number}
+        </a>
+        <a class="btn btn--ghost-light" href={`mailto:${info}`}>
+          Email admissions
+        </a>
+        <a class="btn btn--ghost-light" href="/admissions/campus-tour/">
+          Book a campus visit
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Related
+    links={[
+      { label: 'Fee structure', href: '/admissions/fee/' },
+      { label: 'Campus tour', href: '/admissions/campus-tour/' },
+      { label: 'Starting at Brighton', href: '/admissions/beginnings/' },
+      { label: 'Board results', href: '/curriculum/board-results/' },
+    ]}
+  />
+</Page>
+
+<script>
+  import '~/scripts/tabs';
+</script>
+
+<style>
+  .adm-facts {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.4rem;
+    font-weight: 550;
+    color: #dfe7f6;
+  }
+  .walk {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  }
+  .walk__tile {
+    background: var(--c-card);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-lg);
+    padding: 1.4rem;
+  }
+  .walk__tile h3 {
+    margin: 0 0 0.4rem;
+    color: var(--c-navy);
+  }
+  .walk__tile p {
+    margin: 0;
+    color: var(--c-ink-2);
+  }
+  .on-dark-muted {
+    color: #c9d5ec;
+  }
+  .on-dark-muted a {
+    color: #fff;
+  }
+  .adm-video figcaption {
+    margin-top: 0.75rem;
+    color: #c9d5ec;
+  }
+  .adm-video figcaption a {
+    color: #fff;
+    margin-left: 0.3em;
+  }
+  .procedure {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .procedure__name {
+    margin: 0 0 1rem;
+    font-size: 1.25rem;
+  }
+  .procedure__name span {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--c-amber-deep);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 0.2rem;
+  }
+  .welcome {
+    margin-top: 3rem;
+  }
+  .syl {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  }
+  .syl__subject {
+    background: var(--c-card);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+    padding: 1.2rem 1.4rem;
+  }
+  .syl__subject h4 {
+    margin: 0 0 0.5rem;
+    color: var(--c-navy);
+  }
+  .syl__subject ul {
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+  .syl__subject ul ul {
+    margin-top: 0.2rem;
+  }
+  #transfer .btn {
+    margin-top: 0.5rem;
+  }
+</style>

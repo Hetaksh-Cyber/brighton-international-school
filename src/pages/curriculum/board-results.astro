@@ -1,0 +1,135 @@
+---
+/** CBSE board results, Class X and Class XII. From brightoninternational.in/curriculum/board-results (relaunched site,
+ * Dec 2026). Students' names are left out on purpose: they are minors, and the figures need no names.
+ * Years the school has not published (Class X 2019-20 and before 2017-18; Class XII before 2020-21) are listed in
+ * HANDOVER to confirm rather than guessed. */
+import Page from '~/layouts/Page.astro';
+import Related from '~/components/Related.astro';
+import { boardResults } from '~/lib/data';
+
+const x = boardResults.classX;
+const xii = boardResults.classXII;
+const streams = [...new Set(xii.flatMap((r) => Object.keys(r.top ?? {})))];
+const streamLabel = (s: string) => (s === 'HSBA' ? 'Business Admin. (HSBA)' : s);
+const latestX = x[0]!;
+const latestXii = xii[0]!;
+---
+
+<Page
+  title="CBSE Board Results"
+  heading="Board exam"
+  accent="results"
+  eyebrow="CBSE · Class X and Class XII"
+  description="CBSE Class X and Class XII board examination results of Brighton International School, Raipur, year by year: students appeared, pass rate, students above 90% and highest scores."
+  lead={`In ${latestX.year}, ${latestX.appeared} students sat Class X with a ${latestX.pass} pass rate, and ${latestXii.appeared} sat Class XII with a ${latestXii.pass} pass rate.`}
+  image="site/stage-senior"
+  imageAlt="A Brighton senior student working in the laboratory"
+  jump={[
+    { label: 'Class X', href: '#class-x' },
+    { label: 'Class XII', href: '#class-xii' },
+  ]}
+>
+  <section class="section" id="class-x" aria-labelledby="x-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">All India Secondary School Examination</p>
+        <h2 id="x-h">Class X</h2>
+        <p class="lead">
+          Brighton's first batch sat the Class X examination in 2013-14. Results published by the school are shown.
+        </p>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table">
+          <caption class="visually-hidden">Class X CBSE results by year</caption>
+          <thead>
+            <tr>
+              <th scope="col">Year</th>
+              <th scope="col" class="num">
+                Appeared
+              </th>
+              <th scope="col" class="num">
+                Passed
+              </th>
+              <th scope="col" class="num">
+                Above 90%
+              </th>
+              <th scope="col" class="num">
+                Highest score
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {x.map((r) => (
+              <tr>
+                <th scope="row">{r.year}</th>
+                <td class="num">{r.appeared}</td>
+                <td class="num">{r.pass}</td>
+                <td class="num">{r.above90 ?? <span aria-label="not published">–</span>}</td>
+                <td class="num">{r.top !== undefined ? `${r.top}%` : '–'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper2" id="class-xii" aria-labelledby="xii-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">All India Senior School Certificate Examination</p>
+        <h2 id="xii-h">Class XII</h2>
+        <p class="lead">
+          Brighton's first batch sat the Class XII examination in 2015-16. The highest score in each stream is shown.
+        </p>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table">
+          <caption class="visually-hidden">
+            Class XII CBSE results by year, with the highest score in each stream
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Year</th>
+              <th scope="col" class="num">
+                Appeared
+              </th>
+              <th scope="col" class="num">
+                Passed
+              </th>
+              {streams.map((s) => (
+                <th scope="col" class="num">
+                  {streamLabel(s)}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {xii.map((r) => (
+              <tr>
+                <th scope="row">{r.year}</th>
+                <td class="num">{r.appeared}</td>
+                <td class="num">{r.pass}</td>
+                {streams.map((s) => (
+                  <td class="num">{r.top?.[s] !== undefined ? `${r.top[s]}%` : '–'}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">
+        A dash means the figure was not published for that year. HSBA is the Business Administration stream.
+      </p>
+    </div>
+  </section>
+
+  <Related
+    links={[
+      { label: 'Secondary · Classes 9 and 10', href: '/curriculum/secondary/' },
+      { label: 'Senior Secondary · Classes 11 and 12', href: '/curriculum/senior-secondary/' },
+      { label: 'Class XI streams', href: '/admissions/#class-xi' },
+      { label: 'Media coverage', href: '/admissions/media/' },
+    ]}
+  />
+</Page>

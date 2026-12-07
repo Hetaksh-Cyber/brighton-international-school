@@ -1,0 +1,37 @@
+---
+/** Code of Conduct. From brightoninternational.in/admissions/code-of-conduct (relaunched site, Dec 2026); the
+ * text lives in src/content/pages/code-of-conduct.md. */
+import { getEntry, render } from 'astro:content';
+import Page from '~/layouts/Page.astro';
+import Related from '~/components/Related.astro';
+
+const entry = await getEntry('pages', 'code-of-conduct');
+if (!entry) throw new Error('Code of conduct: src/content/pages/code-of-conduct.md is missing.');
+const { Content, headings } = await render(entry);
+const jump = headings.filter((h) => h.depth === 2).map((h) => ({ label: h.text, href: `#${h.slug}` }));
+---
+
+<Page
+  title="Code of Conduct"
+  heading="Code of"
+  accent="Conduct"
+  eyebrow="Admissions"
+  description={entry.data.description}
+  lead="How we expect every Brighton student to behave, at school and whenever they represent it. Students and parents read and agree to it on joining."
+  image="site/assembly"
+  imageAlt="Morning assembly in the courtyard"
+  jump={jump}
+>
+  <section class="section">
+    <div class="wrap wrap--narrow prose">
+      <Content />
+    </div>
+  </section>
+  <Related
+    links={[
+      { label: 'School uniform', href: '/about/uniform/' },
+      { label: 'Admission 2027-28', href: '/admissions/' },
+      { label: 'Parent FAQs', href: '/parents/' },
+    ]}
+  />
+</Page>

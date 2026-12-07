@@ -1,0 +1,338 @@
+---
+/**
+ * Contact. Fixes from the school's own page (captured 6 Dec 2026): its hero invited visits "weekdays 9 am to 3 pm"
+ * while campus tours run at other times, so office hours and tour times are now listed apart; every phone number
+ * and email is a link; the Google map loads only when asked for, so the page no longer waits on it.
+ */
+import Page from '~/layouts/Page.astro';
+import EnquiryForm from '~/components/EnquiryForm.astro';
+import Related from '~/components/Related.astro';
+import { fullAddress, site } from '~/lib/data';
+
+const mapQuery = encodeURIComponent(`${site.name}, ${fullAddress}`);
+const embed = `https://www.google.com/maps?q=${mapQuery}&output=embed`;
+const directions = `https://www.google.com/maps/dir/?api=1&destination=${mapQuery}`;
+const admissions = site.phones[0]!;
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    name: `Contact ${site.name}`,
+    about: { '@id': new URL('/#school', Astro.site).href },
+  },
+];
+const stops = [
+  { x: 60, y: 150, label: 'Raipur city', sub: 'Start' },
+  { x: 250, y: 95, label: 'Baloda Bazar Road', sub: 'Head out of the city' },
+  { x: 450, y: 140, label: '12th km, Zero Point', sub: 'Near Vidhan Sabha' },
+  { x: 640, y: 80, label: 'Brighton campus', sub: 'Village Nardaha' },
+];
+---
+
+<Page
+  title="Contact Us"
+  heading="Come and see"
+  accent="the campus"
+  eyebrow="Contact us"
+  description={`Phone numbers, email addresses, office hours, tour times and directions for ${site.name}, ${site.city}.`}
+  lead="Call, write or visit. For a walk around the campus, call ahead and a coordinator will be ready for you."
+  image="site/school-entrance"
+  imageAlt="The entrance to Brighton International School, Raipur"
+  jsonLd={ld}
+>
+  <Fragment slot="hero">
+    <div class="btn-row">
+      <a class="btn btn--amber" href={`tel:${admissions.tel}`} data-magnetic>
+        Call admissions
+      </a>
+      <a class="btn btn--ghost" href="/admissions/campus-tour/">
+        Book a campus tour
+      </a>
+    </div>
+  </Fragment>
+
+  <section class="section" aria-labelledby="reach-h">
+    <div class="wrap">
+      <h2 id="reach-h" class="visually-hidden">
+        Ways to reach the school
+      </h2>
+      <div class="ct-grid">
+        <section class="card" aria-labelledby="call-h">
+          <p class="card__kicker">Call</p>
+          <h3 id="call-h">Phone</h3>
+          <ul class="ct-list" role="list">
+            {site.phones.map((p) => (
+              <li>
+                <span>{p.label}</span>
+                <a href={`tel:${p.tel}`}>{p.number}</a>
+              </li>
+            ))}
+          </ul>
+          <a class="link-arrow" href={`https://wa.me/${site.whatsapp}`} rel="noopener" target="_blank">
+            Message admissions on WhatsApp
+          </a>
+        </section>
+        <section class="card" aria-labelledby="write-h">
+          <p class="card__kicker">Write</p>
+          <h3 id="write-h">Email</h3>
+          <ul class="ct-list" role="list">
+            {site.emails.map((e) => (
+              <li>
+                <span>{e.label}</span>
+                <a href={`mailto:${e.address}`}>{e.address}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section class="card" aria-labelledby="visit-h">
+          <p class="card__kicker">Visit</p>
+          <h3 id="visit-h">Address and hours</h3>
+          <address>
+            {site.name}
+            <br />
+            {site.address.line1}
+            <br />
+            {site.address.line2}
+            <br />
+            {site.address.city}, {site.address.state} {site.address.pin}
+          </address>
+          <dl class="ct-hours">
+            {site.officeHours.map((h) => (
+              <div>
+                <dt>{h.days}</dt>
+                <dd>{h.hours}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper2" aria-labelledby="find-h">
+    <div class="wrap split split--top">
+      <div>
+        <p class="eyebrow">Find us</p>
+        <h2 id="find-h">The way to Nardaha</h2>
+        <p>
+          The campus is off Baloda Bazar Road at the 12th kilometre, near Vidhan Sabha. Call the admissions office
+          before you set out and they will guide you to the gate.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn--amber" href={directions} rel="noopener" target="_blank">
+            Get directions
+          </a>
+          <a class="btn btn--ghost" href={site.mapUrl} rel="noopener" target="_blank">
+            Open in Google Maps
+          </a>
+        </div>
+      </div>
+      <figure class="ct-route" data-fx="route">
+        <svg viewBox="0 0 700 220" role="img" aria-labelledby="route-t route-d">
+          <title id="route-t">Route from Raipur to the Brighton campus</title>
+          <desc id="route-d">
+            Raipur city, then Baloda Bazar Road, then Zero Point at the 12th kilometre near Vidhan Sabha, then the
+            campus at village Nardaha.
+          </desc>
+          <path class="ct-route__road" d="M60 150 C 140 150, 170 95, 250 95 S 380 140, 450 140 S 580 80, 640 80" />
+          <path
+            class="ct-route__line"
+            data-route-line
+            d="M60 150 C 140 150, 170 95, 250 95 S 380 140, 450 140 S 580 80, 640 80"
+          />
+          {stops.map((s, i) => (
+            <g class:list={['ct-route__stop', { 'is-end': i === stops.length - 1 }]} data-route-stop>
+              <circle cx={s.x} cy={s.y} r={i === stops.length - 1 ? 11 : 7} />
+              <text x={s.x} y={s.y > 120 ? s.y + 34 : s.y - 40} text-anchor="middle" class="ct-route__label">
+                {s.label}
+              </text>
+              <text x={s.x} y={s.y > 120 ? s.y + 52 : s.y - 22} text-anchor="middle" class="ct-route__sub">
+                {s.sub}
+              </text>
+            </g>
+          ))}
+        </svg>
+        <figcaption>Diagram, not to scale.</figcaption>
+      </figure>
+    </div>
+    <div class="wrap">
+      <div class="ct-map" data-map={embed}>
+        <p>The Google map loads only when you ask for it.</p>
+        <button class="btn btn--ghost" type="button" data-load-map>
+          Show the map
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="enq-h">
+    <div class="wrap split split--top">
+      <div>
+        <p class="eyebrow">Admissions</p>
+        <h2 id="enq-h">Ask the admissions office</h2>
+        <p>
+          Leave your number and the class you are looking at, and the office will call or WhatsApp you. For anything
+          other than admissions, email <a href={`mailto:${site.emails[0]!.address}`}>{site.emails[0]!.address}</a>.
+        </p>
+        <p>For anything urgent, please phone the school.</p>
+      </div>
+      <div class="panel">
+        <EnquiryForm id="contact-enquiry" />
+      </div>
+    </div>
+  </section>
+
+  <Related
+    links={[
+      { label: 'Campus tour', href: '/admissions/campus-tour/' },
+      { label: 'Admission 2027-28', href: '/admissions/' },
+      { label: 'Work at Brighton', href: '/about/careers/' },
+      { label: 'Alumni', href: '/alumni/' },
+    ]}
+  />
+</Page>
+
+<style>
+  .ct-grid {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  }
+  .ct-grid h3 {
+    margin: 0 0 1rem;
+  }
+  .ct-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.25rem;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .ct-list li {
+    display: grid;
+    gap: 0.1rem;
+  }
+  .ct-list span,
+  .ct-hours dt {
+    font-size: 0.85rem;
+    color: var(--c-ink-2);
+  }
+  .ct-list a {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  address {
+    font-style: normal;
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+  }
+  .ct-hours {
+    margin: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .ct-hours dd {
+    margin: 0;
+    font-weight: 600;
+  }
+  .ct-route {
+    margin: 0;
+  }
+  .ct-route svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .ct-route__road {
+    fill: none;
+    stroke: var(--c-line);
+    stroke-width: 14;
+    stroke-linecap: round;
+  }
+  .ct-route__line {
+    fill: none;
+    stroke: var(--c-navy);
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+  .ct-route__stop circle {
+    fill: var(--c-card);
+    stroke: var(--c-navy);
+    stroke-width: 4;
+  }
+  .ct-route__stop.is-end circle {
+    fill: var(--c-amber);
+    stroke: var(--c-navy-deep);
+  }
+  .ct-route__label {
+    font: 600 17px var(--font-display);
+    fill: var(--c-navy-deep);
+  }
+  .ct-route__sub {
+    font-size: 13px;
+    fill: var(--c-ink-2);
+  }
+  .ct-route__stop:nth-of-type(2) {
+    --i: 1;
+  }
+  .ct-route__stop:nth-of-type(3) {
+    --i: 2;
+  }
+  .ct-route__stop:nth-of-type(4) {
+    --i: 3;
+  }
+  .ct-route figcaption {
+    font-size: 0.8rem;
+    color: var(--c-ink-2);
+    text-align: right;
+  }
+  .ct-map {
+    margin-top: 2rem;
+    aspect-ratio: 16 / 7;
+    min-height: 16rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--c-line);
+    background: var(--c-card);
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.75rem;
+    text-align: center;
+    padding: 1.5rem;
+    overflow: hidden;
+  }
+  .ct-map p {
+    margin: 0;
+  }
+  .ct-map :global(iframe) {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .ct-map.is-loaded {
+    padding: 0;
+    display: block;
+  }
+  @media (max-width: 640px) {
+    .ct-map {
+      aspect-ratio: 4 / 5;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-load-map]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const box = button.closest<HTMLElement>('[data-map]');
+      if (!box) return;
+      const frame = document.createElement('iframe');
+      frame.src = box.dataset['map'] ?? '';
+      frame.title = 'Map showing where the school is';
+      frame.loading = 'lazy';
+      frame.referrerPolicy = 'no-referrer-when-downgrade';
+      box.replaceChildren(frame);
+      box.classList.add('is-loaded');
+      frame.focus();
+    });
+  });
+</script>

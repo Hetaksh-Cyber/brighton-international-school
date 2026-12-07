@@ -1,0 +1,67 @@
+---
+/** Loads YouTube only when the visitor presses play (faster pages, no tracking until then). */
+interface Props {
+  id: string;
+  title: string;
+}
+const { id, title } = Astro.props;
+---
+
+<div class="lyt" data-lyt={id}>
+  <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" />
+  <button type="button" class="lyt__play" data-title={title}>
+    <svg viewBox="0 0 68 48" width="68" height="48" aria-hidden="true">
+      <path
+        d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.4 34 .4 34 .4s-21.2 0-26.5 1.3a8.5 8.5 0 0 0-6 6C.2 13 .2 24 .2 24s0 11 1.3 16.3a8.5 8.5 0 0 0 6 6C12.8 47.6 34 47.6 34 47.6s21.2 0 26.5-1.3a8.5 8.5 0 0 0 6-6C67.8 35 67.8 24 67.8 24s0-11-1.3-16.3z"
+        fill="#e00"
+      />
+      <path d="M45 24 27 14v20" fill="#fff" />
+    </svg>
+    <span class="visually-hidden">Play video: {title}</span>
+  </button>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-lyt]').forEach((el) => {
+    el.querySelector('button')?.addEventListener('click', (e) => {
+      const title = (e.currentTarget as HTMLElement).dataset['title'] ?? 'Video';
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${el.dataset['lyt']}?autoplay=1`;
+      f.title = title;
+      f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+      f.allowFullscreen = true;
+      el.replaceChildren(f);
+      f.focus();
+    });
+  });
+</script>
+<style>
+  .lyt {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #000;
+    box-shadow: var(--shadow-lg);
+  }
+  .lyt img,
+  .lyt :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 0;
+  }
+  .lyt__play {
+    position: absolute;
+    inset: 0;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  .lyt__play:hover svg path:first-child {
+    fill: #f00;
+  }
+</style>

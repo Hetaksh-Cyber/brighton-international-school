@@ -1,0 +1,246 @@
+---
+/**
+ * Prism, the school assistant. The chat itself is on every page (ChatWidget); this page says what it does, how it
+ * answers and what happens to what you type, and lets visitors try a question with one tap.
+ * On the GitHub Pages and pen-drive copies Prism runs inside the browser and quotes the website (no AI service,
+ * no key); on the school's own server it can use an AI model as well (HANDOVER.md).
+ */
+import Page from '~/layouts/Page.astro';
+import Related from '~/components/Related.astro';
+import { site } from '~/lib/data';
+
+const name = site.assistant.name;
+const questions = [
+  'How do admissions work?',
+  'What are the fees for Class VI?',
+  'What are the school timings for Class I to V?',
+  'Is there a school bus?',
+  'What were the Class XII board results?',
+  'What is the school uniform?',
+  'Where is the school?',
+  'प्रवेश प्रक्रिया क्या है?',
+];
+const how = [
+  {
+    h: 'It reads the website',
+    p: `${name} answers only from what the school has published on this website: fees, admissions, timings, curriculum, notices and more.`,
+  },
+  {
+    h: 'It shows where the answer came from',
+    p: 'Every answer links to the page it came from, so you can check it and read more.',
+  },
+  {
+    h: 'It says when it does not know',
+    p: `If the website does not answer your question, ${name} says so and gives you the school office’s phone number instead of guessing.`,
+  },
+  {
+    h: 'It speaks Hindi and English',
+    p: 'Switch the language at the top of the chat, or simply ask in Hindi.',
+  },
+];
+---
+
+<Page
+  title={`${name}, the school assistant`}
+  heading={name}
+  accent="the school assistant"
+  eyebrow="Ask Brighton"
+  description={`${name} answers questions about ${site.name}, ${site.city}, from the school's own website: admissions, fees, timings, buses and more, in English and Hindi.`}
+  lead="Ask about admissions, fees, timings, buses or anything else about Brighton, any time, in English or Hindi."
+  variant="dark"
+>
+  <Fragment slot="hero">
+    <div class="btn-row">
+      <button class="btn btn--amber" type="button" data-ask="How do admissions work?" data-magnetic>
+        Ask {name} a question
+      </button>
+    </div>
+  </Fragment>
+
+  <section class="section section--navy pr-stage" data-fx="beam" aria-labelledby="pr-try-h">
+    <div class="wrap split">
+      <figure class="pr-figure" aria-hidden="true">
+        <svg viewBox="0 0 520 300" data-beam>
+          <defs>
+            <linearGradient id="pr-glass" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffffff" stop-opacity="0.32" />
+              <stop offset="1" stop-color="#ffffff" stop-opacity="0.06" />
+            </linearGradient>
+          </defs>
+          <g class="pr-beam">
+            <line x1="-40" y1="190" x2="205" y2="160" />
+          </g>
+          <g class="pr-fan">
+            <polygon class="pr-band pr-band--1" points="250,150 520,70 520,98" />
+            <polygon class="pr-band pr-band--2" points="250,152 520,98 520,126" />
+            <polygon class="pr-band pr-band--3" points="250,154 520,126 520,154" />
+            <polygon class="pr-band pr-band--4" points="250,156 520,154 520,182" />
+            <polygon class="pr-band pr-band--5" points="250,158 520,182 520,210" />
+            <polygon class="pr-band pr-band--6" points="250,160 520,210 520,238" />
+          </g>
+          <polygon class="pr-prism" points="230,40 330,230 130,230" fill="url(#pr-glass)" />
+        </svg>
+      </figure>
+      <div>
+        <p class="eyebrow">Try it</p>
+        <h2 id="pr-try-h">One question in, a clear answer out</h2>
+        <p>Tap a question to ask it, or open the chat with the button in the corner of any page.</p>
+        <ul class="pr-asks" role="list">
+          {questions.map((q) => (
+            <li>
+              <button type="button" class="pr-ask" data-ask={q} lang={/[ऀ-ॿ]/.test(q) ? 'hi' : undefined}>
+                {q}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="pr-how-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How {name} works</p>
+        <h2 id="pr-how-h">Answers you can check</h2>
+      </div>
+      <ul class="pr-how" role="list" data-fx="genie">
+        {how.map((x, i) => (
+          <li class="card" data-genie>
+            <p class="card__kicker">0{i + 1}</p>
+            <h3>{x.h}</h3>
+            <p>{x.p}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--paper2" aria-labelledby="pr-priv-h">
+    <div class="wrap split split--top">
+      <div>
+        <p class="eyebrow">Your privacy</p>
+        <h2 id="pr-priv-h">What happens to what you type</h2>
+      </div>
+      <div>
+        <p>
+          The conversation is cleared when you close or reload the page, and {name} never asks for personal details.
+          Please do not type Aadhaar numbers, bank details or passwords into the chat.
+        </p>
+        <p>
+          {name} is not a counselling or emergency service. In an emergency call 112; for a child in need of help, call
+          Childline on 1098.
+        </p>
+        <a class="link-arrow" href="/privacy/">
+          Read the privacy policy
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Related
+    links={[
+      { label: 'Parent FAQs', href: '/parents/' },
+      { label: 'Admission 2027-28', href: '/admissions/' },
+      { label: 'Fee structure', href: '/admissions/fee/' },
+      { label: 'Contact', href: '/contact/' },
+    ]}
+  />
+</Page>
+
+<style>
+  .pr-stage {
+    overflow: hidden;
+  }
+  .pr-figure {
+    margin: 0;
+  }
+  .pr-figure svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    --beam: 0deg;
+    --fan: 1;
+  }
+  .pr-beam {
+    transform-origin: 205px 160px;
+    transform: rotate(var(--beam));
+  }
+  .pr-beam line {
+    stroke: #fff;
+    stroke-width: 5;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 6px rgb(255 255 255 / 0.8));
+  }
+  .pr-fan {
+    transform-origin: 250px 155px;
+    transform: rotate(calc(var(--beam) * -0.6)) scaleY(var(--fan));
+    mix-blend-mode: screen;
+  }
+  .pr-band {
+    opacity: 0.85;
+  }
+  .pr-band--1 {
+    fill: #ff4d4d;
+  }
+  .pr-band--2 {
+    fill: #ff9f1c;
+  }
+  .pr-band--3 {
+    fill: #ffe14d;
+  }
+  .pr-band--4 {
+    fill: #3ddc84;
+  }
+  .pr-band--5 {
+    fill: #3aa0ff;
+  }
+  .pr-band--6 {
+    fill: #9b6bff;
+  }
+  .pr-prism {
+    stroke: rgb(255 255 255 / 0.7);
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+  .pr-asks {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .pr-ask {
+    font: inherit;
+    font-size: 0.95rem;
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    border: 1px solid rgb(255 255 255 / 0.3);
+    background: rgb(255 255 255 / 0.06);
+    color: #fff;
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      border-color 0.2s;
+  }
+  .pr-ask:hover,
+  .pr-ask:focus-visible {
+    background: rgb(245 165 36 / 0.18);
+    border-color: var(--c-amber);
+  }
+  .pr-how {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  }
+  .pr-how h3 {
+    margin: 0 0 0.5rem;
+  }
+  .pr-how p:last-child {
+    margin: 0;
+  }
+</style>

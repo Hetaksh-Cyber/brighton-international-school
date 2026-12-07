@@ -1,0 +1,74 @@
+---
+/** Starting at Brighton. From brightoninternational.in/admissions/beginnings (relaunched site, Dec 2026): the
+ * thirteen "School Curriculum" questions, then the other parents' FAQ topics. */
+import { getCollection, getEntry } from 'astro:content';
+import Page from '~/layouts/Page.astro';
+import Faq from '~/components/Faq.astro';
+import Related from '~/components/Related.astro';
+import { faqPairs } from '~/lib/faq';
+
+const curriculum = await getEntry('faq', 'faq-school-curriculum');
+if (!curriculum) throw new Error('Beginnings: src/content/faq/faq-school-curriculum.md is missing.');
+const items = faqPairs(curriculum.body);
+const topics = (await getCollection('faq'))
+  .filter((f) => f.id !== curriculum.id)
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<Page
+  title="Starting at Brighton"
+  heading="Starting at"
+  accent="Brighton"
+  eyebrow="Beginnings"
+  description="What parents ask before their child starts at Brighton International School, Raipur: curriculum, teaching, homework, assessment, support and class size."
+  lead="The questions parents ask most before their child's first day, answered plainly."
+  image="site/first-days"
+  imageAlt="Children on their first days at Brighton"
+>
+  <Faq items={items} heading="School curriculum" id="curriculum" />
+
+  <section class="section section--paper2" aria-labelledby="topics-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="topics-h">More questions from parents</h2>
+        <p class="lead">Attendance, transport, lunch, exams, communication and more.</p>
+      </div>
+      <ul class="topics" role="list">
+        {topics.map((t) => (
+          <li>
+            <a class="card card--link" href={`/parents/faq/${t.id}/`}>
+              <div class="card__body">
+                <strong>{t.data.title}</strong>
+                <span class="small muted">{faqPairs(t.body).length} questions</span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Related
+    links={[
+      { label: 'Book list', href: '/curriculum/book-list/' },
+      { label: 'School uniform', href: '/about/uniform/' },
+      { label: 'Fee structure', href: '/admissions/fee/' },
+      { label: 'Code of conduct', href: '/admissions/code-of-conduct/' },
+    ]}
+  />
+</Page>
+
+<style>
+  .topics {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  }
+  .topics .card__body {
+    display: grid;
+    gap: 0.25rem;
+  }
+</style>

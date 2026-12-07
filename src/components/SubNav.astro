@@ -1,0 +1,68 @@
+---
+/** Editorial section sub-navigation docked cleanly beneath the floating glass header. */
+import { currentTab, sectionFor } from '~/lib/nav';
+
+const section = sectionFor(Astro.url.pathname);
+const current = currentTab(section, Astro.url.pathname);
+const pages = section?.pages ?? [];
+---
+
+{pages.length > 1 && (
+  <nav class="subnav" aria-label={`${section!.label} pages`}>
+    <ul class="subnav__list wrap" role="list">
+      {pages.map((p) => (
+        <li>
+          <a href={p.href} aria-current={p.href === current ? 'page' : undefined}>
+            {p.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
+
+<style>
+  .subnav {
+    padding-top: calc(var(--header-h) + 0.9rem);
+    padding-bottom: 0.7rem;
+    background: var(--c-obsidian);
+    border-bottom: 1px solid rgb(255 255 255 / 0.1);
+  }
+  .subnav__list {
+    display: flex;
+    gap: 0.4rem;
+    margin: 0 auto;
+    padding: 0.2rem 0;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scroll-snap-type: x proximity;
+  }
+  .subnav li {
+    flex: none;
+    scroll-snap-align: start;
+  }
+  .subnav a {
+    display: block;
+    padding: 0.42rem 0.95rem;
+    border-radius: 999px;
+    text-decoration: none;
+    white-space: nowrap;
+    font-size: 0.88rem;
+    font-weight: 550;
+    color: #cbd5e1;
+    border: 1px solid transparent;
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      border-color 0.2s;
+  }
+  .subnav a:hover {
+    background: rgb(255 255 255 / 0.08);
+    color: #ffffff;
+  }
+  .subnav a[aria-current='page'] {
+    background: var(--c-amber);
+    color: var(--c-obsidian);
+    font-weight: 650;
+  }
+</style>

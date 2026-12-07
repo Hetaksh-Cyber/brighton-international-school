@@ -1,0 +1,111 @@
+---
+/** Google Classroom and the Brighton school app (MyClassBoard). From brightoninternational.in/googleclassroom/. */
+import Page from '~/layouts/Page.astro';
+import Related from '~/components/Related.astro';
+import { site } from '~/lib/data';
+
+const apps = [
+  {
+    kicker: 'Lessons and homework',
+    h: 'Google Classroom',
+    p: 'Teachers share lessons, assignments, worksheets and learning resources here, grade work online and track each student’s progress. It works with Google Docs, Sheets, Slides, Gmail and Calendar.',
+    links: [
+      {
+        label: 'Google Classroom on Google Play',
+        href: 'https://play.google.com/store/apps/details?id=com.google.android.apps.classroom',
+      },
+      { label: 'Google Classroom on the App Store', href: 'https://apps.apple.com/app/google-classroom/id924620788' },
+    ],
+  },
+  {
+    kicker: 'Attendance, bus, notices and fees',
+    h: 'Brighton International School app',
+    p: 'The school’s own app, run on MyClassBoard, shows attendance, tracks the school bus, carries notices and lets you pay fees.',
+    links: [
+      {
+        label: 'School app on Google Play',
+        href: 'https://play.google.com/store/apps/details?id=com.mcb.brightoninternational',
+      },
+      {
+        label: 'School app on the App Store',
+        href: 'https://apps.apple.com/us/app/brighton-international-school/id1629826941',
+      },
+    ],
+  },
+];
+---
+
+<Page
+  title="Google Classroom and the school app"
+  heading="Google Classroom"
+  accent="and the school app"
+  eyebrow="For parents"
+  description="How Brighton International School uses Google Classroom and its own school app for lessons, homework, attendance, bus tracking, notices and fees."
+  lead="Two apps keep you in step with school. Please install both on your phone."
+  image="site/classroom-screen"
+  imageAlt="A Brighton classroom with a digital screen"
+>
+  <section class="section" aria-labelledby="apps-h">
+    <div class="wrap">
+      <h2 id="apps-h" class="visually-hidden">
+        The two apps
+      </h2>
+      <div class="gc-grid" data-fx="genie">
+        {apps.map((a, i) => (
+          <section class="card" data-genie aria-labelledby={`gc-${i}`}>
+            <p class="card__kicker">{a.kicker}</p>
+            <h3 id={`gc-${i}`}>{a.h}</h3>
+            <p>{a.p}</p>
+            <ul class="gc-links" role="list">
+              {a.links.map((l) => (
+                <li>
+                  <a class="link-arrow" href={l.href} rel="noopener" target="_blank">
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+      <div class="callout gc-help">
+        <p>
+          <strong>Need your login?</strong> Class teachers share Google Classroom codes, and the school office can help
+          with the school app. Call <a href={`tel:${site.phones[0]!.tel}`}>{site.phones[0]!.number}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+  <Related
+    links={[
+      { label: 'Fee payment', href: '/admissions/fee-payment/' },
+      { label: 'Parent FAQs', href: '/parents/' },
+      { label: 'Across Brighton', href: '/curriculum/across-brighton/' },
+      { label: 'Notices', href: '/notices/' },
+    ]}
+  />
+</Page>
+
+<style>
+  .gc-grid {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  }
+  .gc-grid h3 {
+    margin: 0 0 0.5rem;
+  }
+  .gc-links {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: grid;
+    gap: 0.4rem;
+  }
+  .gc-help {
+    margin-top: 2rem;
+  }
+  .gc-help p {
+    margin: 0;
+  }
+</style>

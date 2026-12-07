@@ -1,0 +1,8 @@
+node_modules
+dist
+.astro
+data
+.env
+test-results
+playwright-report
+dist-demo

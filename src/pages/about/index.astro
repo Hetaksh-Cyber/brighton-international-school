@@ -1,0 +1,567 @@
+---
+/** The School. Text from brightoninternational.in/about (relaunched site, Dec 2026). Signature effect: the
+ * journey from 2010 to today as a 3D fly-through. */
+import Page from '~/layouts/Page.astro';
+import Photo from '~/components/Photo.astro';
+import LiteYouTube from '~/components/LiteYouTube.astro';
+import Related from '~/components/Related.astro';
+import { site } from '~/lib/data';
+
+const timeline = [
+  ['2010', 'The school opens', 'Brighton opens in the summer of 2010 with 110 students.'],
+  ['2012', 'Affiliated to CBSE', 'Affiliated to CBSE as a Senior Secondary school. Affiliation No. 3330153.'],
+  ['2014', 'First Mindspark', 'The first Mindspark, our inter-school festival of ideas and talent.'],
+  ['2016', 'No. 1 in Chhattisgarh', 'Education World ranks Brighton No. 1 in Chhattisgarh in 2016, 2017 and 2018.'],
+  ['2019', 'Shahdol', 'Brighton starts in Shahdol, Madhya Pradesh.'],
+  ['2023', 'No. 1 again', 'Education World: No. 1 in Chhattisgarh in 2023, 2024, 2025 and 2026.'],
+  ['2024', 'Bubbles', 'Bubbles Preschool and Activity Hub opens in Raipur.'],
+  ['Today', '3,000+ students', '3,000+ students and 200+ teachers, and a franchise school in Shahdol.'],
+];
+const way = [
+  'We will always teach in the best way possible and do whatever it takes for our students to learn.',
+  'We will always make ourselves available to students and parents, and address any concerns.',
+  'We will always protect the safety, interests and rights of everyone in the classroom.',
+];
+const lifeSkill = [
+  ['Cursive writing', false],
+  ['Craft that sells', true],
+  ['Old computer textbook', false],
+  ['Yearly new syllabus', true],
+  ['A day of ceremony', false],
+  ['A week with purpose', true],
+] as const;
+const celebrate = [
+  'An important day',
+  'Does it make sense? What will children learn?',
+  'A day becomes a week',
+  'Children take part, not just watch',
+];
+const weeks = [
+  {
+    name: 'Independence Week',
+    items: [
+      'Special assembly every day',
+      'Class activities',
+      'Fancy dress as freedom fighters',
+      'Learning their slogans',
+    ],
+  },
+  { name: 'Health Week', items: ['Races', 'Talks on food', 'Menstrual and sexual health', 'Medical check-up'] },
+];
+const awards = ['2016', '2023', '2024', '2025', '2026'];
+const pillars = [
+  [
+    'Holistic development',
+    'Academics are important, but so are sports, arts, values and life skills. Our NEP-aligned curriculum develops students intellectually, emotionally, socially and physically.',
+  ],
+  [
+    'Innovation in pedagogy',
+    'Our award-winning Robotics programme, comprehensive IT education and activity-based learning prepare students for a technology-driven future.',
+  ],
+  [
+    'Individual attention',
+    'An optimal student-teacher ratio and TRACK, our personalised attention system, make sure every child gets the support they need.',
+  ],
+  [
+    'Value-based education',
+    'Beyond textbooks and examinations, we build character, empathy and social responsibility.',
+  ],
+];
+---
+
+<Page
+  title="The School"
+  heading="Bright + Nation"
+  eyebrow="The School"
+  description="Brighton International School, Raipur: founded in 2010 with 110 students, now 3,000+ students and 200+ teachers. Our history, vision, the Brighton Way and how we teach."
+  lead="Brighton's name joins two words, Bright and Nation, and that order is our whole purpose. Life skills sit at the core of how we teach."
+  image="site/about-courtyard"
+  imageAlt="The Brighton courtyard"
+  revealImage="site/campus-assembly"
+  revealAlt=""
+  variant="overlay"
+  fx="ink"
+  cursorHint="REVEAL"
+  jump={[
+    { label: 'Our history', href: '#history' },
+    { label: 'Vision', href: '#vision' },
+    { label: 'Think · Prepare · Celebrate', href: '#think' },
+    { label: 'Partners in Progress', href: '#partners-in-progress' },
+    { label: '15 years', href: '#fifteen-years' },
+    { label: 'Weeks that mean something', href: '#weeks' },
+  ]}
+>
+  <section class="section" id="history" aria-labelledby="history-h">
+    <div class="wrap split split--top">
+      <div>
+        <p class="eyebrow">Since 2010</p>
+        <h2 id="history-h">Our history</h2>
+        <p>
+          Brighton opened in the summer of 2010, but its founder had been shaping the idea for decades: a school that
+          attracts the best teachers and students, who learn to respect each other and to become better people every
+          day, not only to pass lessons.
+        </p>
+        <p>
+          We began with 110 students. The school is affiliated with CBSE (No. {site.affiliationNo}). Today there are
+          3,000+ students and 200+ teachers, and a franchise school in Shahdol. The blue and the pen nibs in our emblem
+          stand for the lasting impact education has on a child's life.
+        </p>
+      </div>
+      <dl class="stats">
+        <div>
+          <dt>Founded</dt>
+          <dd>2010</dd>
+        </div>
+        <div>
+          <dt>Students</dt>
+          <dd>3,000+</dd>
+        </div>
+        <div>
+          <dt>Teachers</dt>
+          <dd>200+</dd>
+        </div>
+        <div>
+          <dt>CBSE affiliation</dt>
+          <dd>{site.affiliationNo}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section--obsidian journey" data-fx="flythrough" aria-labelledby="journey-h">
+    <div class="wrap section-head section-head--center">
+      <p class="eyebrow">Our journey</p>
+      <h2 id="journey-h">From 110 students to 3,000+</h2>
+    </div>
+    <div data-fly-track>
+      <ol class="fly-list wrap" data-fly-stage role="list">
+        {timeline.map(([year, title, text]) => (
+          <li class="fly-card" data-fly-item>
+            <p class="fly-card__year">{year}</p>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ol>
+      <p data-fly-count aria-hidden="true"></p>
+    </div>
+  </section>
+
+  <section class="section" id="vision" aria-labelledby="vision-h">
+    <div class="wrap wrap--narrow vision">
+      <p class="eyebrow">Our vision</p>
+      <h2 id="vision-h">
+        To build our nation and our children's future by meeting the needs of today with the wisdom of yesterday and the
+        technology of tomorrow.
+      </h2>
+      <p class="lead">
+        Tomorrow's world will be faster and harder. We want every Brighton student not just to survive it, but to
+        flourish.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--navy" aria-labelledby="way-h">
+    <div class="wrap split split--top">
+      <div>
+        <p class="eyebrow">The Brighton Way</p>
+        <h2 id="way-h">How we go about things</h2>
+        <ol class="numbered" role="list">
+          {way.map((w) => (
+            <li>
+              <p>{w}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="frame">
+        <Photo
+          src="site/faculty-group"
+          alt="Brighton faculty together on campus"
+          widths={[480, 800, 1100]}
+          sizes="(min-width: 900px) 45vw, 100vw"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Faculty and curriculum">
+    <div class="wrap grid grid-2">
+      <div class="panel">
+        <h2>Faculty</h2>
+        <p>
+          200+ teachers, one mission. They build each child's self-esteem, deepen their engagement with learning, and
+          remove whatever stands in the way. No class has more than 30 children.
+        </p>
+      </div>
+      <div class="panel">
+        <h2>The curriculum</h2>
+        <p>
+          Based on CBSE and NCERT, taught in English. Every lesson is planned the Brighton Way, with activity,
+          assignment, classwork and personality development built in, blending academics and co-curricular learning.
+        </p>
+        <a class="more-link" href="/curriculum/">
+          See the curriculum stage by stage →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper2" id="think" aria-labelledby="think-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How we think, prepare and celebrate</p>
+        <h2 id="think-h">Think · Prepare · Celebrate</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="card__body">
+            <p class="card__kicker">01 How we think</p>
+            <h3>Is it a life skill?</h3>
+            <p>Every activity is put to one question. What passes stays; the rest, we don't teach.</p>
+            <ul class="skill-test" role="list">
+              {lifeSkill.map(([name, kept]) => (
+                <li class:list={{ 'is-kept': kept }}>
+                  <span aria-hidden="true">{kept ? '✓' : '×'}</span>
+                  {name}
+                  <span class="visually-hidden">{kept ? '(kept)' : '(dropped)'}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card__body">
+            <p class="card__kicker">02 How we prepare</p>
+            <h3>Planned in advance, shared with everyone</h3>
+            <p>
+              An academic calendar and a co-curricular calendar are planned in advance and shared with teachers,
+              children and parents. All our schools work the same way.
+            </p>
+            <a class="more-link" href="/curriculum/sked/">
+              See SKED, the year's calendar →
+            </a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card__body">
+            <p class="card__kicker">03 How we celebrate</p>
+            <h3>A day becomes a week</h3>
+            <ol class="celebrate" role="list">
+              {celebrate.map((c) => (
+                <li>{c}</li>
+              ))}
+            </ol>
+          </div>
+        </article>
+      </div>
+      <div class="grid grid-2 weeks-list">
+        {weeks.map((w) => (
+          <div class="panel">
+            <h3>{w.name} at Brighton</h3>
+            <ul class="ruled" role="list">
+              {w.items.map((i) => (
+                <li>{i}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="attendance-h">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Small things, done differently</p>
+        <h2 id="attendance-h">Themed attendance</h2>
+        <p class="lead">
+          A new theme each month. Each child answers roll call with their own item, so a class of 30 learns 30 new
+          things a month.
+        </p>
+      </div>
+      <div class="panel panel--navy roll">
+        <p class="roll__label">Monthly themes</p>
+        <ul class="roll__themes" role="list">
+          {['Brands', 'Colours', 'Wonders', 'Monuments', 'Scientists'].map((t) => (
+            <li>{t}</li>
+          ))}
+        </ul>
+        <p class="roll__note">30 children · 30 new things a month</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper2" id="partners-in-progress" aria-labelledby="pip-h">
+    <div class="wrap split">
+      <div class="frame">
+        <Photo
+          src="site/makers-fair"
+          alt="Students at their stall with what they made"
+          widths={[480, 800, 1100]}
+          sizes="(min-width: 900px) 45vw, 100vw"
+        />
+      </div>
+      <div>
+        <p class="eyebrow">Small things, done differently</p>
+        <h2 id="pip-h">Partners in Progress</h2>
+        <p>
+          Partners in Progress is our parent–teacher meeting, held three to four times a year, to talk about progress,
+          not just marks. Students put up stalls at the meeting. They make, price and sell what they have made,
+          including pastries, candles and diyas.
+        </p>
+        <ol class="steps-inline" role="list">
+          <li>Make</li>
+          <li>Price</li>
+          <li>Sell</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="fifteen-years" aria-labelledby="fifteen-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Celebrating 15 years</p>
+        <h2 id="fifteen-h">From humble beginnings to educational leadership in Central India</h2>
+      </div>
+      <dl class="stats">
+        <div>
+          <dt>2010</dt>
+          <dd>110</dd>
+        </div>
+        <div>
+          <dt>Students today</dt>
+          <dd>3,000+</dd>
+        </div>
+        <div>
+          <dt>Children in a class, at most</dt>
+          <dd>30</dd>
+        </div>
+        <div>
+          <dt>Buses in the fleet</dt>
+          <dd>50+</dd>
+        </div>
+      </dl>
+      <p class="fifteen__more">
+        Beyond the flagship Nardaha campus, Brighton International School Shahdol in Madhya Pradesh carries the legacy
+        forward, and{' '}
+        <a href={site.links.preschool} rel="noopener" target="_blank">
+          Bubbles Preschool and Activity Hub<span class="visually-hidden"> (opens in a new tab)</span>
+        </a>{' '}
+        at Ashoka Ratna, Raipur gives the youngest learners their first foundation.
+      </p>
+
+      <h3 class="awards__h">
+        No. 1 CBSE Day School in Chhattisgarh, Education World: 2016, 2017, 2018, 2023, 2024, 2025 and 2026
+      </h3>
+      <ul class="awards" role="list">
+        {awards.map((y) => (
+          <li>
+            <figure>
+              <Photo
+                src={`site/award-${y}`}
+                alt={`Brighton receiving the Education World No. 1 award, ${y}`}
+                widths={[300, 500]}
+                sizes="(min-width: 960px) 18vw, 45vw"
+              />
+              <figcaption>No. 1 in {y}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+      <p class="awards__note">2017 and 2018 have no photograph here.</p>
+
+      <div class="grid grid-4 pillars">
+        {pillars.map(([t, d]) => (
+          <div class="pillar">
+            <h3>{t}</h3>
+            <p>{d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper2" id="weeks" aria-labelledby="weeks-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How we celebrate</p>
+        <h2 id="weeks-h">Weeks that mean something</h2>
+      </div>
+      <div class="grid grid-2">
+        <figure class="video">
+          <LiteYouTube
+            id="xG_9IxKZU9g"
+            title="Independence Week: an innovative way to engage students with the nation"
+          />
+          <figcaption>Independence Week</figcaption>
+        </figure>
+        <figure class="video">
+          <LiteYouTube id="SMEx8kVxjFg" title="Health Week at Brighton" />
+          <figcaption>Health Week</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <Related
+    links={[
+      { label: 'Management', href: '/about/management/', note: 'The people behind Brighton' },
+      {
+        label: 'Public Disclosure',
+        href: '/about/disclosure/',
+        note: 'Affiliation, safety certificates, fees and staff, as CBSE requires',
+      },
+      { label: 'Infrastructure', href: '/infrastructure/', note: 'Labs, studios, sport and transport' },
+    ]}
+  />
+</Page>
+
+<style>
+  .vision h2 {
+    font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+    line-height: 1.2;
+  }
+  .section--navy .numbered p {
+    color: #dfe7f6;
+    margin-top: 0.55rem;
+  }
+  .more-link {
+    font-weight: 650;
+  }
+  .skill-test {
+    list-style: none;
+    padding: 0;
+    margin: 0.4rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .skill-test li {
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--c-line);
+    color: var(--c-ink-2);
+    text-decoration: line-through;
+    font-size: 0.92rem;
+  }
+  .skill-test li.is-kept {
+    text-decoration: none;
+    background: var(--c-amber-tint);
+    border-color: var(--c-amber);
+    color: var(--c-ink);
+    font-weight: 600;
+  }
+  .celebrate {
+    margin: 0.3rem 0 0;
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.35rem;
+  }
+  .weeks-list {
+    margin-top: clamp(1rem, 2.2vw, 1.75rem);
+  }
+  .weeks-list h3 {
+    margin-top: 0;
+  }
+  .roll__label,
+  .roll__note {
+    margin: 0;
+    color: #9fb3d6;
+    font-size: 0.9rem;
+  }
+  .roll__themes {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .roll__themes li {
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    border: 1px solid rgb(255 255 255 / 0.25);
+    color: #fff;
+    font-weight: 600;
+  }
+  .roll__themes li:first-child {
+    background: var(--c-amber);
+    border-color: var(--c-amber);
+    color: var(--c-night);
+  }
+  .steps-inline {
+    list-style: none;
+    padding: 0;
+    margin: 1.2rem 0 0;
+    display: flex;
+    gap: 0.5rem;
+    counter-reset: s;
+  }
+  .steps-inline li {
+    counter-increment: s;
+    flex: 1;
+    text-align: center;
+    padding: 0.8rem 0.5rem;
+    border-radius: var(--radius);
+    background: var(--c-card);
+    border: 1px solid var(--c-line);
+    font-weight: 700;
+    color: var(--c-navy);
+  }
+  .steps-inline li::before {
+    content: counter(s) '. ';
+    color: var(--c-amber-deep);
+  }
+  .fifteen__more {
+    max-width: 70ch;
+    margin: 1.5rem 0 2.5rem;
+  }
+  .awards__h {
+    font-size: 1.15rem;
+  }
+  .awards {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  }
+  .awards figure {
+    margin: 0;
+  }
+  .awards :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+  .awards figcaption {
+    margin-top: 0.4rem;
+    font-weight: 650;
+    color: var(--c-navy);
+  }
+  .awards__note {
+    font-size: 0.9rem;
+    color: var(--c-ink-2);
+  }
+  .pillars {
+    margin-top: 2.5rem;
+  }
+  .pillar {
+    border-top: 3px solid var(--c-amber);
+    padding-top: 1rem;
+  }
+  .pillar h3 {
+    margin-top: 0;
+  }
+  .video {
+    margin: 0;
+  }
+  .video figcaption {
+    margin-top: 0.6rem;
+    font-weight: 600;
+  }
+</style>

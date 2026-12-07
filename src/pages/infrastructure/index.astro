@@ -1,0 +1,355 @@
+---
+/** Infrastructure. From brightoninternational.in/infrastructure (relaunched site, Dec 2026), with the gallery
+ * rebuilt from the new site's photos under its six tabs. Fixed from the school's page: the hero photo covered only
+ * the top of its frame at desktop widths. Signature effect: a hyperspace tunnel in the school's colours behind the
+ * hero, which speeds up while the visitor scrolls (Three.js, downloaded only for this page). */
+import Page from '~/layouts/Page.astro';
+import Photo from '~/components/Photo.astro';
+import PhotoGrid from '~/components/PhotoGrid.astro';
+import Related from '~/components/Related.astro';
+import { site } from '~/lib/data';
+
+const stats: [string, string][] = [
+  ['8', 'acres of campus'],
+  ['80+', 'classrooms'],
+  ['12+', 'labs'],
+  ['300+', 'trees'],
+];
+const facilities: [string, string][] = [
+  [
+    'Air-conditioned classrooms',
+    'Touch display boards and Teach Next digital learning, colourful furniture, and every room opening onto the central courtyard and greenery.',
+  ],
+  [
+    'Computer labs',
+    'Three labs with more than 70 desktops, one per student, on a Wi-Fi campus, with Brighton’s own project-based computer curriculum.',
+  ],
+  ['Robotics lab', 'Modern equipment and qualified staff, where students build their own solutions.'],
+  ['Kala-Kriti auditorium', 'A 300-seat indoor hall that hosts events all through the school year.'],
+  [
+    'The Junior Wing',
+    'Next to the school lawns, with an activity area, colourful furniture, a central aisle and play rooms for young learners.',
+  ],
+  [
+    'School buses',
+    'Buses with speed governors, CCTV and GPS cover a 35 km radius. Parents can track the bus on the school’s mobile app.',
+  ],
+];
+const sportsFacilities: [string, string][] = [
+  ['Cricket', 'A ground with two pitches and three practice nets with a coach'],
+  ['Football', 'A full ground with goal posts of different sizes'],
+  ['Basketball', 'An international-size court at the entrance'],
+  ['Volleyball', 'Two courts that host district and inter-school events'],
+  ['Tennis', 'A new clay court at the corner of the ground'],
+  ['Boxing', 'An international-size arena'],
+  ['Table tennis and indoor games', 'Time and space for every indoor game'],
+  ['Adventure zone', 'Tyres and ropes to test agility'],
+  ['Play garden', 'Almost an acre of green for the junior wing'],
+  ["Kids' play area", 'Slides, see-saws, swings and a merry-go-round'],
+  ['Courtyard', '10,000 sq ft for assembly, events and games'],
+];
+const g = (tag: string, list: [string, string][]) => list.map(([src, title]) => ({ src: `site/${src}`, title, tag }));
+const gallery = [
+  ...g('Campus', [
+    ['campus-aerial', 'The school at a glance'],
+    ['campus-academic-front', 'Front of the academic block'],
+    ['front-lawn', 'Front lawn'],
+    ['campus-assembly', 'Assembly area'],
+    ['gallery-wall', 'School gallery'],
+    ['canteen', 'Briscafe, the school canteen'],
+    ['campus-junior-block', 'Junior block'],
+    ['campus-senior-library', 'Senior library'],
+    ['campus-auditorium', 'Auditorium'],
+    ['sick-bay', 'Wellness room and sick bay'],
+  ]),
+  ...g('Classrooms', [
+    ['gallery-primary-classroom', 'A primary classroom'],
+    ['gallery-preprimary-classroom', 'A pre-primary classroom'],
+    ['gallery-preprimary-block', 'The pre-primary block'],
+    ['gallery-senior-classroom', 'A senior classroom'],
+    ['gallery-digital-classroom', 'A digital classroom'],
+    ['gallery-interactive-panels', 'Classrooms with interactive panels'],
+    ['gallery-ac-digital', 'Air-conditioned digital classrooms'],
+    ['gallery-junior-ac', 'A junior air-conditioned classroom'],
+    ['gallery-library', 'Library'],
+    ['gallery-coding', 'Coding class'],
+  ]),
+  ...g('Labs', [
+    ['gallery-robotics-lab', 'Robotics lab'],
+    ['gallery-chemistry-lab', 'Chemistry lab'],
+    ['gallery-biology-lab', 'Biology lab'],
+    ['gallery-physics-lab', 'Physics lab'],
+    ['gallery-curiosity-lab', 'Curiosity Lab'],
+    ['gallery-computer-lab', 'Computer lab'],
+  ]),
+  ...g('Studios', [
+    ['gallery-music-studio', 'Music studio'],
+    ['gallery-art-studio', 'Art studio'],
+    ['gallery-dance-studio', 'Dance studio'],
+    ['gallery-keyboard-studio', 'Keyboard studio'],
+    ['gallery-craft-studio', 'Craft studio'],
+  ]),
+  ...g('Sports', [
+    ['gallery-football-ground', 'Football ground'],
+    ['gallery-cricket-ground', 'Cricket ground'],
+    ['gallery-basketball', 'Basketball court'],
+    ['gallery-volleyball', 'Volleyball court'],
+    ['gallery-boxing-ring', 'Boxing ring'],
+    ['gallery-playground', 'Playground'],
+    ['gallery-multiplay', 'Multiplay area'],
+    ['gallery-indoor-play', 'Indoor play area'],
+  ]),
+  ...g('Facilities', [
+    ['gallery-buses', 'School buses'],
+    ['gallery-lift-courtyard', 'Lift'],
+    ['gallery-courtyard-aerial', 'CCTV-secured campus, seen from above'],
+  ]),
+];
+---
+
+<Page
+  title="Infrastructure"
+  heading="Eight acres"
+  accent="built for learning"
+  eyebrow="Infrastructure"
+  description="The Brighton International School campus in Raipur: 8 acres, 80+ classrooms, 12+ labs, a 300-seat auditorium, 4 acres for sport, a library and GPS-tracked buses, with a photo tour."
+  lead="Off Baloda Bazar Road, 1.5 km from the state Legislative Assembly: lush lawns, a modern academic block and courts and grounds for every sport."
+  image="site/infrastructure-hero"
+  imageAlt="The Brighton campus"
+  variant="dark"
+  fx="tunnel"
+  jump={[
+    { label: 'Facilities', href: '#facilities' },
+    { label: 'Library', href: '#library' },
+    { label: 'Sports', href: '#sports' },
+    { label: 'Photo tour', href: '#tour' },
+  ]}
+>
+  <section class="section section--tight" aria-label="The campus in numbers">
+    <div class="wrap">
+      <dl class="in-stats">
+        {stats.map(([n, l]) => (
+          <div>
+            <dt class="in-stats__l">{l}</dt>
+            <dd class="in-stats__n">{n}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="facilities" aria-labelledby="fac-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Facilities</p>
+        <h2 id="fac-h">Spaces for every kind of learning</h2>
+      </div>
+      <ul class="in-grid" role="list" data-fx="genie">
+        {facilities.map(([t, d]) => (
+          <li class="in-card" data-genie>
+            <h3>{t}</h3>
+            <p>{d}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--paper2" id="library" aria-labelledby="lib-h">
+    <div class="wrap split">
+      <figure class="in-photo">
+        <Photo
+          src="site/library-reader"
+          alt="Students reading together in the library"
+          sizes="(min-width: 960px) 45vw, 100vw"
+        />
+      </figure>
+      <div>
+        <p class="eyebrow">Library</p>
+        <h2 id="lib-h">More than a place to borrow books</h2>
+        <p>
+          Brighton’s library is a lively hub for readers of every class, built to grow independent thinkers and lifelong
+          learners. It holds more than five books per student, plus digital content and reference books.
+        </p>
+        <ul class="in-chips" role="list">
+          <li>Two library classes every week</li>
+          <li>A new library theme every month</li>
+          <li>The Reader’s Badge</li>
+        </ul>
+        <a class="btn btn--ghost" href="/infrastructure/library/">
+          Visit the library page
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--navy" id="sports" aria-labelledby="sports-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">4 acres of dedicated space</p>
+        <h2 id="sports-h">Sports</h2>
+      </div>
+      <dl class="in-sports">
+        {sportsFacilities.map(([t, d]) => (
+          <div>
+            <dt>{t}</dt>
+            <dd>{d}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="in-more">
+        <a class="link-arrow" href="/curriculum/sports/">
+          Sports, the Cricket Academy and the Summer Camp
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="story-h">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">The campus experience</p>
+        <h2 id="story-h">From 15 classrooms to more than 80</h2>
+        <p>
+          Brighton began with 15 classrooms and 110 students. Today it has more than 80 classrooms, 12 labs and more
+          than 300 trees, home to all kinds of plants and birds. Many visitors say the campus brings them a sense of
+          calm. Come and see for yourself.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn--amber" href="/admissions/campus-tour/" data-magnetic>
+            Book a campus tour
+          </a>
+          <a class="btn btn--ghost" href={`tel:${site.phones[0]!.tel}`}>
+            Call {site.phones[0]!.number}
+          </a>
+        </div>
+      </div>
+      <figure class="in-photo">
+        <Photo
+          src="site/classroom-screen"
+          alt="A classroom with an interactive board"
+          sizes="(min-width: 960px) 45vw, 100vw"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section--paper2" id="tour" aria-labelledby="tour-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">A visual tour</p>
+        <h2 id="tour-h">See the campus</h2>
+        <p class="lead">{gallery.length} photos in six groups. Tap a photo to see it full size.</p>
+      </div>
+      <PhotoGrid items={gallery} filter columns={4} />
+    </div>
+  </section>
+
+  <Related
+    links={[
+      { label: 'Book a campus tour', href: '/admissions/campus-tour/' },
+      { label: 'Sports', href: '/curriculum/sports/' },
+      { label: 'Robotics', href: '/curriculum/robotics/' },
+      { label: 'Library', href: '/infrastructure/library/' },
+    ]}
+  />
+</Page>
+
+<style>
+  .in-stats {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 1rem;
+  }
+  .in-stats > div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .in-stats dd {
+    margin: 0;
+  }
+  .in-stats__n {
+    font-size: clamp(2.6rem, 6vw, 4rem);
+    font-weight: 800;
+    line-height: 1;
+    color: var(--c-navy);
+  }
+  .in-stats__l {
+    color: var(--c-ink-2);
+    font-weight: 550;
+  }
+  .in-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  }
+  .in-card {
+    background: var(--c-card);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-lg);
+    padding: 1.4rem 1.5rem;
+  }
+  .in-card h3 {
+    margin: 0 0 0.4rem;
+    color: var(--c-navy);
+  }
+  .in-card p {
+    margin: 0;
+    color: var(--c-ink-2);
+  }
+  .in-photo {
+    margin: 0;
+  }
+  .in-photo :global(img) {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+    display: block;
+  }
+  .in-chips {
+    list-style: none;
+    padding: 0;
+    margin: 1.25rem 0 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .in-chips li {
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    background: var(--c-card);
+    border: 1px solid var(--c-line);
+    font-weight: 550;
+    color: var(--c-navy);
+    font-size: 0.92rem;
+  }
+  .in-sports {
+    margin: 0;
+    display: grid;
+    gap: 1px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    background: rgb(255 255 255 / 0.14);
+    border: 1px solid rgb(255 255 255 / 0.14);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .in-sports > div {
+    background: var(--c-navy-deep);
+    padding: 1.1rem 1.2rem;
+  }
+  .in-sports dt {
+    font-weight: 650;
+    color: var(--c-amber);
+  }
+  .in-sports dd {
+    margin: 0.25rem 0 0;
+    color: #d5def0;
+  }
+  .in-more {
+    margin: 1.5rem 0 0;
+  }
+</style>

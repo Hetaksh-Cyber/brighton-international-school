@@ -1,0 +1,33 @@
+---
+import Page from '~/layouts/Page.astro';
+import { site } from '~/lib/data';
+const phone = site.phones.find((p) => p.label === 'Admissions')!;
+---
+
+<Page
+  title="Thank You"
+  heading="Thank you."
+  accent="We'll be in touch."
+  eyebrow="Enquiry received"
+  description="Your admission enquiry has been received."
+  lead="Your enquiry has reached the admissions office. They will call or message you on the number you gave."
+  variant="dark"
+  noindex
+>
+  <section class="section">
+    <div class="wrap wrap--narrow">
+      <p>
+        If it is urgent, call <a href={`tel:${phone.tel}`}>{phone.number}</a>. The office is open every day, Sundays
+        included.
+      </p>
+      <div class="btn-row">
+        <a class="btn" href="/admissions/">
+          Back to admissions
+        </a>
+        <a class="btn btn--ghost" href="/admissions/campus-tour/">
+          Book a campus tour
+        </a>
+      </div>
+    </div>
+  </section>
+</Page>

@@ -1,0 +1,290 @@
+---
+/** Across Brighton: what runs through every class, Nursery to XII. From brightoninternational.in/curriculum/across-brighton
+ * (relaunched site, Dec 2026). Fixed from the school's page: the hero photo rendered as a thin strip over an empty
+ * gradient at desktop widths; the parent-teacher meeting count matches the stage pages (four a year). */
+import Page from '~/layouts/Page.astro';
+import Photo from '~/components/Photo.astro';
+import Related from '~/components/Related.astro';
+import { site } from '~/lib/data';
+
+const tab = [
+  'Act as the student’s counsellor and confidant.',
+  'List strengths and weaknesses, and set practical goals for the next quarter.',
+  'Review the goals every quarter and keep working on them.',
+  'Note anecdotes, performance and participation in a monthly report.',
+];
+---
+
+<Page
+  title="Across Brighton · Nursery to Class XII"
+  heading="The same care"
+  accent="at every stage"
+  eyebrow="Nursery to Class XII"
+  description="What stays the same at Brighton International School, Raipur, from Nursery to Class XII: Kindle life skills, classes of at most 30, TAB, Google Classroom, Activity and Academic Sked, and four Partners in Progress meets."
+  lead="Some things at Brighton don't change with the class. These run through every year, from a child's first day in Nursery to their last in Class XII."
+  image="site/campus-assembly"
+  imageAlt="Students at a Brighton assembly"
+  jump={[
+    { label: 'Kindle and class size', href: '#constants' },
+    { label: 'TAB', href: '#tab' },
+    { label: 'Staying in touch', href: '#parents' },
+    { label: 'Sked', href: '#sked' },
+    { label: 'Partners in Progress', href: '#pip' },
+  ]}
+>
+  <section class="section" id="constants" aria-labelledby="constants-h">
+    <div class="wrap">
+      <h2 id="constants-h" class="visually-hidden">
+        At every stage
+      </h2>
+      <ul class="const" role="list" data-fx="genie">
+        <li class="const__tile" data-genie>
+          <p class="card__kicker">Life skills</p>
+          <h3>Brighton Kindle</h3>
+          <p>
+            Kindle is about picking up life skills, and they grow with the child: from tying shoelaces in kindergarten,
+            to ironing clothes in Class V, to financial literacy for seniors.
+          </p>
+          <ol class="kindle" role="list">
+            <li>
+              <span>Kindergarten</span> Tying shoelaces
+            </li>
+            <li>
+              <span>Class V</span> Ironing clothes
+            </li>
+            <li>
+              <span>Seniors</span> Financial literacy
+            </li>
+          </ol>
+        </li>
+        <li class="const__tile const__tile--big" data-genie>
+          <p class="card__kicker">Every class</p>
+          <h3>
+            <span class="const__num">30</span> students at most
+          </h3>
+          <p>
+            No class at Brighton has more than 30 children: small enough for every child to be known, and for feedback
+            to reach each one.
+          </p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--navy" id="tab" aria-labelledby="tab-h">
+    <div class="wrap split split--top">
+      <div>
+        <p class="eyebrow">TAB</p>
+        <h2 id="tab-h">Track at Brighton</h2>
+        <p>
+          TAB is a personality questionnaire that teachers fill in for every student. Its aim is the child's all-round
+          development, and keeping that feedback continuous for as long as they are at Brighton. The school counsellor,
+          academic head and principal review it from time to time, and it passes from one year's class teacher to the
+          next.
+        </p>
+      </div>
+      <div data-fx="path">
+        <p class="tab__lead">What the class teacher does with TAB</p>
+        <ol class="steps" role="list">
+          {tab.map((t, n) => (
+            <li data-path-step>
+              <span class="steps__dot" data-path-dot aria-hidden="true">
+                {n + 1}
+              </span>
+              <div>
+                <p>{t}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="parents" aria-labelledby="parents-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Parents</p>
+        <h2 id="parents-h">Staying in touch, every day</h2>
+        <p class="lead">
+          Google Classroom and MyClassBoard let students and parents follow daily classwork and activities. Download
+          both apps on your phone to stay up to date.
+        </p>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="card__body">
+            <h3>Google Classroom</h3>
+            <p>
+              Brighton has access to Google Classroom through Google for Education. Lectures, assignments, worksheets
+              and learning resources are all there; teachers share files, grade work and track each student's progress.
+            </p>
+            <a class="link-arrow" href="/parents/google-classroom/">
+              How to join Google Classroom
+            </a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__body">
+            <h3>MyClassBoard</h3>
+            <p>Daily school updates, notices and events for parents, and online fee payment.</p>
+            <a class="link-arrow" href={site.links.feePortal} target="_blank" rel="noopener">
+              Open MyClassBoard<span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper2" id="sked" aria-labelledby="sked-h">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Planned in advance</p>
+        <h2 id="sked-h">Activity Sked and Academic Sked</h2>
+        <h3>Activity Sked: the year at a glance</h3>
+        <p>
+          Brighton's annual calendar of the weekly activities for each class, Nursery to Class XII, with the dates of
+          events, celebrations, competitions, examinations and holidays. Every week and every special occasion is mapped
+          out, so students, parents and teachers know well in advance what is planned, when, and for which classes.
+        </p>
+        <h3>Academic Sked: the syllabus, month by month</h3>
+        <p>
+          A month-wise breakdown of each class's annual syllabus, so parents can see which topics and portions are
+          planned for every month and follow their child's learning as it happens.
+        </p>
+        <a class="btn btn--ghost" href="/curriculum/sked/">
+          See the SKED calendars
+        </a>
+      </div>
+      <figure class="ab-photo">
+        <Photo src="site/aotm-2025-10" alt="An Activity of the Month calendar poster from the 2025–26 session" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="pip" aria-labelledby="pip-h">
+    <div class="wrap split">
+      <div class="pip__num" aria-hidden="true">
+        4
+      </div>
+      <div>
+        <p class="eyebrow">Partners in Progress Meet</p>
+        <h2 id="pip-h">Home and school, working as partners</h2>
+        <p>
+          A child's progress is best supported when parents and teachers work together. Four Partners in Progress Meets
+          each session give parents and teachers regular time to talk about a student's progress, strengths, the areas
+          that need attention, interests and overall development.
+        </p>
+        <p>
+          Parents see more of their child's learning at school; teachers learn how the child is at home. Working
+          together, both can give consistent guidance, deal with challenges early and celebrate every milestone.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <Related
+    links={[
+      { label: 'Pre-Primary', href: '/curriculum/' },
+      { label: 'Primary', href: '/curriculum/primary/' },
+      { label: 'Middle', href: '/curriculum/middle/' },
+      { label: 'Parent FAQs', href: '/parents/' },
+    ]}
+  />
+</Page>
+
+<style>
+  .const {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 860px) {
+    .const {
+      grid-template-columns: 3fr 2fr;
+    }
+  }
+  .const__tile {
+    background: var(--c-card);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.4rem, 3vw, 2.2rem);
+  }
+  .const__tile h3 {
+    margin: 0 0 0.6rem;
+    color: var(--c-navy);
+    font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+  }
+  .const__tile p {
+    color: var(--c-ink-2);
+    margin: 0;
+  }
+  .const__tile--big {
+    background: var(--c-navy);
+    border-color: transparent;
+  }
+  .const__tile--big h3 {
+    color: #fff;
+  }
+  .const__tile--big p {
+    color: #d5def0;
+  }
+  .const__tile--big .card__kicker {
+    color: var(--c-amber);
+  }
+  .const__num {
+    display: block;
+    font-size: clamp(3.5rem, 9vw, 6rem);
+    line-height: 1;
+    color: var(--c-amber);
+  }
+  .kindle {
+    list-style: none;
+    padding: 0;
+    margin: 1.25rem 0 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .kindle li {
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+    font-weight: 550;
+    color: var(--c-navy-deep);
+  }
+  .kindle span {
+    min-width: 7.5rem;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--c-amber-deep);
+  }
+  .tab__lead {
+    font-weight: 600;
+    color: #fff;
+    margin: 0 0 1rem;
+  }
+  #tab .steps p {
+    color: #e8eef9;
+    margin: 0.35rem 0 0;
+  }
+  .ab-photo {
+    margin: 0;
+  }
+  .ab-photo :global(img) {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+    display: block;
+  }
+  .pip__num {
+    font-size: clamp(8rem, 22vw, 15rem);
+    line-height: 0.85;
+    font-weight: 800;
+    color: var(--c-amber);
+    text-align: center;
+  }
+</style>

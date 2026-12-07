@@ -1,0 +1,53 @@
+---
+import Page from '~/layouts/Page.astro';
+---
+
+<Page
+  title="Page not found"
+  heading="This page"
+  accent="has moved"
+  eyebrow="Error 404"
+  description="The page you were looking for could not be found."
+  lead="The school’s website has been redesigned, so some old addresses have changed."
+  variant="dark"
+  noindex
+>
+  <section class="section">
+    <div class="wrap wrap--narrow">
+      <p>Try one of these instead:</p>
+      <ul class="ruled" role="list">
+        <li>
+          <a class="link-arrow" href="/">
+            Home
+          </a>
+        </li>
+        <li>
+          <a class="link-arrow" href="/admissions/">
+            Admission 2027-28
+          </a>
+        </li>
+        <li>
+          <a class="link-arrow" href="/admissions/fee/">
+            Fee structure
+          </a>
+        </li>
+        <li>
+          <a class="link-arrow" href="/notices/">
+            Notices
+          </a>
+        </li>
+        <li>
+          <a class="link-arrow" href="/news/">
+            News
+          </a>
+        </li>
+        <li>
+          <a class="link-arrow" href="/contact/">
+            Contact the school
+          </a>
+        </li>
+      </ul>
+      <p>Or ask Prism, the school assistant, with the chat button at the bottom of the page.</p>
+    </div>
+  </section>
+</Page>

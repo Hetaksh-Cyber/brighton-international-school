@@ -1,0 +1,183 @@
+---
+/** Robotics, STEM and the Atal Tinkering Lab. From brightoninternational.in/curriculum/robotics (relaunched site,
+ * Dec 2026). Fixed from the school's page: four 2026-27 wins were listed twice each, and names were misspelt
+ * ("Anjenya", "india"). Signature effect: a small team of robot cursors builds the highlights as they come into view. */
+import Page from '~/layouts/Page.astro';
+import PhotoGrid from '~/components/PhotoGrid.astro';
+import Related from '~/components/Related.astro';
+import { robotics, site } from '~/lib/data';
+
+const photos = robotics.images.map((src, i) => ({
+  src,
+  title: `Brighton students in the robotics and tinkering labs, photo ${i + 1}`,
+}));
+const total = robotics.highlights.reduce((n, y) => n + y.items.length, 0);
+const programme: [string, string][] = [
+  ['From Class 1', 'Robotics and coding begin in Class 1 and grow into advanced robot design in the senior classes.'],
+  ['Build, program, test', 'Students build, program and test their own robots, learning engineering by doing.'],
+  [
+    'Atal Tinkering Lab',
+    `A government-recognised Atal Tinkering Lab (ATL code ${site.atlCode}) with modern equipment and mentors.`,
+  ],
+  ['Real problems', 'The robotics team looks for real-world problems and designs sustainable technology solutions.'],
+];
+---
+
+<Page
+  title="Robotics and the Atal Tinkering Lab"
+  heading="Not just learning about the future,"
+  accent="building it"
+  eyebrow="Robotics · STEM · Atal Tinkering Lab"
+  description={`Robotics and STEM at Brighton International School, Raipur: coding from Class 1, the Atal Tinkering Lab and ${total} competition wins and milestones since 2023.`}
+  lead="Brighton's robotics programme sparks curiosity and prepares students for the technology of tomorrow, from first steps in coding to award-winning designs."
+  image="site/robotics-lab-students"
+  imageAlt="Brighton students working in the robotics lab"
+  variant="dark"
+  jump={[
+    { label: 'The programme', href: '#programme' },
+    { label: 'Highlights', href: '#highlights' },
+    { label: 'Submit a project', href: '#submit' },
+  ]}
+>
+  <section class="section" id="programme" aria-labelledby="prog-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The programme</p>
+        <h2 id="prog-h">Where young minds design the future</h2>
+        <p class="lead">
+          Critical thinking, teamwork and problem-solving, with science, technology, engineering and mathematics put to
+          real use.
+        </p>
+      </div>
+      <ul class="rb-grid" role="list">
+        {programme.map(([t, d]) => (
+          <li class="rb-card">
+            <h3>{t}</h3>
+            <p>{d}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--navy rb-build" id="highlights" aria-labelledby="hl-h" data-fx="swarm">
+    <div class="wrap">
+      <div class="section-head rb-head">
+        <div>
+          <p class="eyebrow">Competitions and milestones</p>
+          <h2 id="hl-h">Highlights, year by year</h2>
+        </div>
+        <button type="button" class="btn btn--ghost-light rb-rebuild" data-swarm-rebuild hidden data-kb="skip">
+          Rebuild
+        </button>
+      </div>
+      {robotics.highlights.map((y) => (
+        <div class="rb-year">
+          <h3 class="rb-year__h">
+            {y.year} <span>{y.items.length} highlights</span>
+          </h3>
+          <ul class="rb-list" role="list">
+            {y.items.map((item) => (
+              <li class="rb-item" data-build="">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="photos-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">In the lab</p>
+        <h2 id="photos-h">Hands on, every week</h2>
+      </div>
+      <PhotoGrid items={photos} columns={3} />
+    </div>
+  </section>
+
+  <section class="section section--paper2" id="submit" aria-labelledby="submit-h">
+    <div class="wrap wrap--narrow">
+      <div class="panel">
+        <p class="eyebrow">Atal Tinkering Lab projects</p>
+        <h2 id="submit-h">Built something? Share it.</h2>
+        <p>Brighton students submit their projects on the Atal Tinkering Lab's project site.</p>
+        <a class="btn btn--amber" href={robotics.projectSubmitUrl} target="_blank" rel="noopener" data-magnetic>
+          Submit your project<span class="visually-hidden"> (opens the project site in a new tab)</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Related
+    links={[
+      { label: 'Middle School: the Curiosity Lab', href: '/curriculum/middle/#applied' },
+      { label: 'Primary: coding from Class 1', href: '/curriculum/primary/' },
+      { label: 'Infrastructure', href: '/infrastructure/' },
+      { label: 'Events', href: '/events/' },
+    ]}
+  />
+</Page>
+
+<style>
+  .rb-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  }
+  .rb-card {
+    background: var(--c-card);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-lg);
+    padding: 1.4rem;
+  }
+  .rb-card h3 {
+    margin: 0 0 0.4rem;
+    color: var(--c-navy);
+  }
+  .rb-card p {
+    margin: 0;
+    color: var(--c-ink-2);
+  }
+  .rb-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1rem;
+    max-width: none;
+  }
+  .rb-year + .rb-year {
+    margin-top: 2.5rem;
+  }
+  .rb-year__h {
+    margin: 0 0 1rem;
+    font-size: 1.3rem;
+  }
+  .rb-year__h span {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--c-amber);
+    margin-left: 0.5rem;
+  }
+  .rb-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  }
+  .rb-item {
+    padding: 1rem 1.1rem;
+    border: 1px solid rgb(255 255 255 / 0.16);
+    border-radius: var(--radius);
+    background: rgb(255 255 255 / 0.05);
+    color: #fff;
+    font-weight: 550;
+  }
+</style>

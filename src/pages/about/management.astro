@@ -1,0 +1,150 @@
+---
+/** Management. Text from brightoninternational.in/about/management (relaunched site, Dec 2026). */
+import Page from '~/layouts/Page.astro';
+import Photo from '~/components/Photo.astro';
+import Related from '~/components/Related.astro';
+import { leadership, smc } from '~/lib/data';
+
+const slug = (role: string) => role.toLowerCase().replace(/[^a-z]+/g, '-');
+const groups = ['Principal', 'Teacher', 'Parent'].map((g) => ({
+  name: `${g}s`,
+  people: smc.filter(([, role]) => role === g).map(([name]) => name),
+}));
+const grouped = groups.reduce((n, g) => n + g.people.length, 0);
+if (grouped !== smc.length) throw new Error('Management: every SMC member must be a Principal, Teacher or Parent.');
+---
+
+<Page
+  title="Management"
+  heading="The people behind"
+  accent="Brighton"
+  eyebrow="Management"
+  description="The Principal, Vice Principal, Head Mistress, Chairman and Managing Director of Brighton International School, Raipur, their messages to parents, and the School Management Committee."
+  lead="The school's leaders and their messages to parents, followed by the School Management Committee."
+  variant="dark"
+  jump={[
+    ...leadership.map((p) => ({ label: p.role, href: `#${slug(p.role)}` })),
+    { label: 'School Management Committee', href: '#smc' },
+  ]}
+>
+  <section class="section" aria-label="Leaders and their messages" data-fx="genie">
+    <div class="wrap leaders">
+      {leadership.map((p) => (
+        <article class="leader" id={slug(p.role)} data-genie>
+          <div class="leader__photo">
+            {p.photo && (
+              <Photo
+                src={p.photo}
+                alt={`${p.name}, ${p.role}`}
+                widths={[320, 480]}
+                sizes="(min-width: 800px) 240px, 60vw"
+              />
+            )}
+          </div>
+          <div class="leader__text">
+            <p class="card__kicker">{p.role}</p>
+            <h2>{p.name}</h2>
+            {p.bio && <p class="leader__bio">{p.bio}</p>}
+            {p.message && (
+              <figure class="leader__message">
+                <figcaption>{p.messageTitle ?? 'Message'}</figcaption>
+                <blockquote>
+                  {p.message.map((m) => (
+                    <p>{m}</p>
+                  ))}
+                </blockquote>
+              </figure>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section--paper2" id="smc" aria-labelledby="smc-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">As CBSE requires</p>
+        <h2 id="smc-h">School Management Committee</h2>
+      </div>
+      <div class="grid grid-3">
+        {groups.map((g) => (
+          <div>
+            <h3>{g.name}</h3>
+            <ul class="ruled" role="list">
+              {g.people.map((n) => (
+                <li>{n}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Related
+    links={[
+      { label: 'Board of Advisors', href: '/about/board/', note: 'The think tank behind the management' },
+      { label: 'Public Disclosure', href: '/about/disclosure/', note: 'Everything CBSE asks us to share' },
+      { label: 'Work at Brighton', href: '/about/careers/', note: 'Teaching posts and how to apply' },
+    ]}
+  />
+</Page>
+
+<style>
+  .leaders {
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 4.5rem);
+  }
+  .leader {
+    display: grid;
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+    scroll-margin-top: calc(var(--header-h) + 1rem);
+  }
+  @media (min-width: 800px) {
+    .leader {
+      grid-template-columns: 240px 1fr;
+      align-items: start;
+    }
+  }
+  .leader__photo {
+    max-width: 240px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--c-sky-tint);
+    aspect-ratio: 4 / 5;
+  }
+  .leader__photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 20%;
+  }
+  .leader__text h2 {
+    margin: 0.2rem 0 0.6rem;
+  }
+  .leader__bio {
+    color: var(--c-ink-2);
+    max-width: 65ch;
+  }
+  .leader__message {
+    margin: 1.5rem 0 0;
+    padding: 1.4rem 1.6rem;
+    border-left: 4px solid var(--c-amber);
+    background: var(--c-paper-2);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    max-width: 70ch;
+  }
+  .leader__message figcaption {
+    font-weight: 700;
+    color: var(--c-navy);
+  }
+  .leader__message blockquote {
+    margin: 0.6rem 0 0;
+  }
+  .leader__message blockquote p {
+    margin: 0;
+    font-size: 1.08rem;
+    line-height: 1.6;
+  }
+</style>

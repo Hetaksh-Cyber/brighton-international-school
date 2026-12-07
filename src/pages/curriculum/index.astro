@@ -1,0 +1,211 @@
+---
+/** Pre-Primary (Nursery to KG II). From brightoninternational.in/curriculum on the relaunched site (Dec 2026).
+ * Fixed from the school's page: the timetable placeholder is not shown (WeekFacts says where to get it), and the
+ * minimum age now matches the admissions page (the two pages disagree; listed in HANDOVER to confirm). */
+import StagePage from '~/components/StagePage.astro';
+import type { StageBlock } from '~/lib/stages';
+import { site } from '~/lib/data';
+
+const hours = site.schoolHours.find((h) => h.group.startsWith('Nursery'))!.hours;
+
+const blocks: StageBlock[] = [
+  {
+    kind: 'cards',
+    id: 'curriculum',
+    eyebrow: 'Learning areas',
+    heading: 'What children learn in the early years',
+    lead: 'Structured teaching, guided activities, purposeful play and regular practice, in a caring and stimulating classroom.',
+    items: [
+      {
+        title: 'Language & Literacy',
+        kicker: 'English from Nursery',
+        text: 'English is the medium of instruction from Nursery. Jolly Phonics introduces 42 letter sounds and 72 tricky words; children practise sound recognition and blending, and read sentences and suitable texts, aiming to read fluently and independently by KG II. Stories, rhymes, show-and-tell and pre-writing build vocabulary, pencil control and letter formation.',
+      },
+      {
+        title: 'Early Mathematics',
+        kicker: 'Concrete and practical',
+        text: 'Practical, concrete experiences develop number recognition, counting, sequencing, quantities, comparisons and basic mathematical relationships. The focus is on understanding, logical thinking and problem-solving, not memorisation alone.',
+      },
+      {
+        title: 'Understanding Our Surroundings',
+        kicker: 'Environmental studies',
+        text: 'Observation and discussion help children explore themselves, family, school, community, nature, plants, animals and everyday life. Children are encouraged to observe, ask questions and share what they notice.',
+      },
+      {
+        title: 'Creative Expression, Movement & Play',
+        kicker: 'Art, music, dance and yoga',
+        text: 'Art, music, dance, rhymes and creative activities nurture imagination and confidence. Structured play, physical activity and yoga develop balance, body awareness, cooperation, turn-taking and healthy habits.',
+      },
+      {
+        title: 'Values & Life Skills',
+        kicker: 'Everyday habits',
+        text: 'Children practise respect, sharing, helping, cleanliness, care for belongings, following routines and consideration for others. Theme-based assemblies explore kindness, honesty, gratitude and responsibility.',
+      },
+    ],
+  },
+  {
+    kind: 'steps',
+    id: 'experience',
+    tone: 'paper2',
+    eyebrow: 'Learning through experience',
+    heading: 'Play, explore, then put it into words',
+    lead: 'Purposeful play, guided exploration, simple experiments and group activities develop communication, problem-solving, patience and cooperation. Regular time with books supports vocabulary and imagination, and parents are encouraged to read with their child at home.',
+    items: [
+      {
+        title: 'Theme-based vocabulary through attendance',
+        text: 'Each month children learn words around a theme and recall them during daily attendance. A fruit theme, for example, may include around 30 fruit names. The daily practice strengthens word recognition, pronunciation, memory and confidence.',
+        list: ['Fruits', 'Vegetables', 'Flowers', 'Animals', 'Birds', 'Transport', 'Professions'],
+      },
+      {
+        title: 'Growing independence and communication',
+        text: 'Everyday classroom routines help children follow instructions, manage their belongings, finish age-appropriate tasks and say what they need. Storytelling, show-and-tell, discussions and assemblies build speaking skills and stage confidence.',
+      },
+      {
+        title: 'The Annual Class Event',
+        text: 'Each class presents a yearly theme-based event for parents, showing what the children have learnt and what they can do. Preparing and performing builds confidence, communication, teamwork and responsibility. The stage becomes another classroom.',
+      },
+    ],
+  },
+  {
+    kind: 'split',
+    id: 'approach',
+    eyebrow: 'Teaching and learning approach',
+    heading: 'Concepts connected to familiar things',
+    image: 'site/gallery-preprimary-classroom',
+    imageAlt: 'A Brighton pre-primary classroom',
+    text: [
+      'Activities, demonstrations, discussions, practical experiences and purposeful play connect each idea to situations children already know. Jolly Phonics is practised every day, and independent thinking is encouraged.',
+      'English stays the medium of instruction: textbook and notebook content is not translated into Hindi. Teachers support understanding with explanations, examples, repeated reading and discussion, and smart panels enrich the lessons.',
+    ],
+  },
+  {
+    kind: 'split',
+    id: 'progress',
+    tone: 'paper2',
+    flip: true,
+    eyebrow: 'Familiar faces',
+    heading: 'Tracking progress with TAB',
+    image: 'site/first-days',
+    imageAlt: 'Children on their first days at Brighton',
+    text: [
+      'Track at Brighton (TAB) is a monthly anecdotal record of each child’s participation, emerging skills, learning habits, progress and areas needing attention. Every class has a designated mother teacher who observes the children and gives age-appropriate guidance.',
+    ],
+    items: [
+      {
+        title: 'Partnership with parents',
+        text: 'Parents support learning at home through:',
+        list: [
+          'Regular reading and daily dictation',
+          'Meaningful conversations, age-appropriate independent tasks and good routines',
+          'Regular school attendance',
+        ],
+      },
+      {
+        title: 'Homework',
+        text: 'No written homework is set. Reading, daily dictation and suitable practice at home reinforce learning.',
+      },
+      {
+        title: 'External tuition',
+        text: 'External tuition is not encouraged at Pre-Primary. Regular attendance, classroom participation and practice at home support steady progress.',
+      },
+    ],
+  },
+  {
+    kind: 'panel',
+    id: 'grade-one',
+    tone: 'navy',
+    eyebrow: 'Grade I readiness',
+    heading: 'Ready for Grade I',
+    lead: 'By KG II, we aim to prepare children for Grade I with essential literacy and mathematical skills, confidence, independence, positive social habits and curiosity.',
+    text: ['Before Nursery, Brighton runs its own preschool and activity hub, Bubbles, at Ashoka Ratna in Raipur.'],
+    chips: ['Literacy', 'Mathematical skills', 'Confidence', 'Independence', 'Social habits', 'Curiosity'],
+  },
+];
+
+const faq: [string, string][] = [
+  ['Which classes are included?', 'Nursery, KG I and KG II.'],
+  [
+    'What is the minimum age for Nursery admission?',
+    'The admissions page asks that a child joining Nursery be 3½ years old on 31 July of the year of admission. Please confirm your child’s eligibility with the admissions office before applying.',
+  ],
+  ['What are the school timings?', `${hours}, Monday to Saturday. Any change is communicated officially.`],
+  ['What is the medium of instruction?', 'English, from Nursery.'],
+  [
+    'How are early reading and speaking skills developed?',
+    'Jolly Phonics introduces 42 letter sounds and 72 tricky words. Conversations, storytelling, rhymes, show-and-tell, discussions and presentations build vocabulary, reading, sentence formation and confidence.',
+  ],
+  ['Is written homework given?', 'No. Reading, daily dictation and suitable practice at home reinforce learning.'],
+  [
+    'Are English lessons translated into Hindi?',
+    'No. English remains the medium of instruction, and textbook and notebook content is not translated. Teachers support understanding through explanations, examples, repeated reading and discussion.',
+  ],
+  [
+    'How is Mathematics taught?',
+    'Through practical, concept-based activities that develop number sense, an understanding of quantities, logical thinking and problem-solving.',
+  ],
+  [
+    'What is theme-based attendance?',
+    'Each month children learn words around a theme, such as fruits, animals or transport, and recall them during daily attendance.',
+  ],
+  [
+    'What is the Annual Class Event?',
+    'A yearly theme-based event that each class presents for parents, showing the children’s learning and talents.',
+  ],
+  [
+    'How is overall progress monitored?',
+    'Through TAB, a monthly anecdotal record kept by the class’s mother teacher, covering participation, emerging skills, learning habits and areas needing attention.',
+  ],
+  [
+    'Is external tuition encouraged?',
+    'No. Regular attendance, classroom participation and practice at home support steady progress.',
+  ],
+  [
+    'How do you prepare children for Grade I?',
+    'By KG II, children are prepared with essential literacy and mathematical skills, confidence, independence, positive social habits and curiosity.',
+  ],
+  [
+    'How can parents support learning?',
+    'Read with your child regularly, practise daily dictation, talk together, give age-appropriate independent tasks and keep up regular attendance.',
+  ],
+];
+---
+
+<StagePage
+  title="Pre-Primary · Nursery to KG II"
+  heading="A thoughtful beginning"
+  accent="to school"
+  eyebrow="Pre-Primary · Nursery to KG II"
+  description="Pre-Primary at Brighton International School, Raipur: Nursery to KG II, Jolly Phonics, early mathematics, play, values, the school week and parents' questions."
+  lead="The early years lay the foundation for lifelong learning. Our Pre-Primary programme nurtures curiosity, confidence, communication and independence."
+  image="site/stage-pre-primary"
+  imageAlt="Two pre-primary girls in Brighton uniform working at a table"
+  jump={[
+    { label: 'Learning areas', href: '#curriculum' },
+    { label: 'Through experience', href: '#experience' },
+    { label: 'The school week', href: '#day' },
+    { label: 'Questions', href: '#faq' },
+  ]}
+  blocks={blocks}
+  enquiry={{
+    heading: 'Your child’s first chapter at Brighton',
+    lead: 'Speak with our admissions team about the Pre-Primary programme and the application process. Nursery to KG II admissions run alongside BEST each year.',
+  }}
+  week={{
+    heading: 'A week at Brighton: Pre-Primary',
+    intro:
+      'The weekly routine includes classroom learning, phonics, reading, mathematics, EVS, creative experiences, physical activity and group participation.',
+    facts: [
+      ['School timings', hours],
+      ['Working days', 'Monday to Saturday'],
+      ['Homework', 'No written homework. Reading, daily dictation and practice at home.'],
+    ],
+  }}
+  sked
+  faq={faq}
+  related={[
+    { label: 'Primary · Classes 1 to 5', href: '/curriculum/primary/' },
+    { label: 'Bubbles Preschool (before Nursery)', href: site.links.preschool },
+    { label: 'Admission 2027-28', href: '/admissions/' },
+    { label: 'Book list', href: '/curriculum/book-list/' },
+  ]}
+/>

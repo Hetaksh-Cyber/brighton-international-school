@@ -1,0 +1,22 @@
+# Migration notes (internal)
+
+- the-school: old page shows "No of Teaching Staff: 0" (counter bug). Omitted; teacher count TO CONFIRM (Careers360 lists 139).
+- home: Facebook feed embed + YouTube video tour (Q1YxmxqcyCg) + parents video (rTq3ELUNBC0); Google reviews widget 999 reviews "EXCELLENT".
+- book-list: XII Humanities not captured, XII Sci partial (TO COPY).
+- smc: old site lists Hemali Singh and Vandana Singh as "Principal"; kept as published, TO CONFIRM roles.
+- BLS: speaker "Ankita Sharma" old text says "First female IPS Officer in Chhattisgarh" - softened to "IPS Officer" (claim TO CONFIRM). V.C. Pandey listed twice on old site; deduped.
+- campus area: home/infrastructure say 8 acres; mandatory disclosure says 20,748.6 sq m (5 acres). TO CONFIRM.
+- admissions banner "2026-27" vs menu "2027-28": new site uses 2027-28 (fee + BEST pages). TO CONFIRM.
+- outdated old dates on fee page (31 July 2021 cut-off, 31 Mar 2023 refund) dropped.
+- Gallery videos on old site are 10 empty embeds (about:blank) -> not migrated; school to supply YouTube IDs.
+- Privacy policy rewritten for DPDP Act 2023 + chatbot; needs school's legal review.
+- 15-years page: 2,555 students / 170 faculty (2025-26) vs the-school page 1,500 students (AY 2026-27). TO CONFIRM which figure to show.
+- POSH: external member listed twice on old site (deduped); her personal Gmail not republished, routed via office. ICC needs a second external/NGO member? TO CONFIRM composition.
+- BEST results (Round 2, 14 Dec 2025) lists minors' names; not copied (expired list + DPDP). New page is a template for the school to post the current list.
+- Parents' Review page and Alumni Connect page on old site are empty (blank embeds / broken form). Rebuilt: reviews section uses 5 Google reviews from home page; alumni links to alumni portal.
+- Teach Club (/teachclub/) is a separate WordPress blog by the MD (~80 posts) - linked, not migrated.
+- Franchise / Abhiney / About-us pages on old site have no body content; covered by Management and external links.
+- Rays magazine issues: old page embeds viewers; PDFs/links TO SUPPLY.
+- FAQ answers condensed from the 15 FAQ pages; school to review wording.
+- Board of Advisors bios may be dated; TO CONFIRM current roles. No photos.
+- Mindspark Google Form links not copied per event (they change yearly); brochure PDF linked.

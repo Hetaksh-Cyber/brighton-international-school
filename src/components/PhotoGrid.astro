@@ -1,0 +1,264 @@
+---
+/** Grid of photos with an accessible lightbox (native <dialog>, keyboard and swipe friendly). */
+import Photo from './Photo.astro';
+import { legacyImage } from '~/lib/images';
+import { getImage } from 'astro:assets';
+
+interface Props {
+  items: { src: string; title: string; tag?: string | undefined }[];
+  filter?: boolean;
+  columns?: 2 | 3 | 4;
+}
+const { items, filter = false, columns = 3 } = Astro.props;
+const tags = [...new Set(items.map((i) => i.tag).filter(Boolean))] as string[];
+const large = await Promise.all(
+  items.map(async (i) => {
+    const meta = legacyImage(i.src);
+    if (!meta) return null;
+    const out = await getImage({ src: meta, width: Math.min(meta.width, 1600), format: 'webp' });
+    return out.src;
+  }),
+);
+---
+
+<div class="pg" data-photo-grid>
+  {filter && tags.length > 1 && (
+    <div class="pg__filters" role="group" aria-label="Filter photos">
+      <button type="button" aria-pressed="true" data-filter="">
+        All
+      </button>
+      {tags.map((t) => (
+        <button type="button" aria-pressed="false" data-filter={t}>
+          {t}
+        </button>
+      ))}
+    </div>
+  )}
+  <ul class={`pg__grid pg__grid--${columns}`} role="list">
+    {items.map((it, i) => (
+      <li data-tag={it.tag ?? ''}>
+        {large[i] ? (
+          <button
+            type="button"
+            class="pg__item"
+            data-full={large[i]}
+            data-caption={it.title}
+            aria-label={`Open photo: ${it.title}`}
+          >
+            <Photo
+              src={it.src}
+              alt={it.title}
+              widths={[400, 700]}
+              sizes="(min-width: 960px) 30vw, (min-width: 600px) 45vw, 100vw"
+            />
+            <span class="pg__cap">{it.title}</span>
+          </button>
+        ) : (
+          <figure class="pg__item">
+            <Photo src={it.src} alt={it.title} />
+            <figcaption class="pg__cap">{it.title}</figcaption>
+          </figure>
+        )}
+      </li>
+    ))}
+  </ul>
+  <dialog class="pg__dialog" aria-label="Photo viewer">
+    <figure>
+      <img alt="" />
+      <figcaption></figcaption>
+    </figure>
+    <button type="button" class="pg__nav pg__prev" data-step="-1" aria-label="Previous photo">
+      ‹
+    </button>
+    <button type="button" class="pg__nav pg__next" data-step="1" aria-label="Next photo">
+      ›
+    </button>
+    <button type="button" class="pg__close" aria-label="Close photo viewer">
+      ×
+    </button>
+  </dialog>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-photo-grid]').forEach((root) => {
+    const dialog = root.querySelector('dialog')!;
+    const img = dialog.querySelector('img')!;
+    const cap = dialog.querySelector('figcaption')!;
+    const visible = () => [...root.querySelectorAll<HTMLButtonElement>('li:not([hidden]) [data-full]')];
+    let index = 0;
+    const show = (i: number) => {
+      const items = visible();
+      if (!items.length) return;
+      index = (i + items.length) % items.length;
+      const b = items[index]!;
+      img.src = b.dataset['full']!;
+      img.alt = b.dataset['caption'] ?? '';
+      cap.textContent = `${b.dataset['caption'] ?? ''} (${index + 1} of ${items.length})`;
+    };
+    root.addEventListener('click', (e) => {
+      const t = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-full]');
+      if (t) {
+        show(visible().indexOf(t));
+        dialog.showModal();
+      }
+    });
+    dialog
+      .querySelectorAll<HTMLButtonElement>('[data-step]')
+      .forEach((b) => b.addEventListener('click', () => show(index + Number(b.dataset['step']))));
+    dialog.querySelector('.pg__close')!.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') show(index + 1);
+      if (e.key === 'ArrowLeft') show(index - 1);
+    });
+    let x0 = 0;
+    dialog.addEventListener(
+      'touchstart',
+      (e) => {
+        x0 = e.touches[0]?.clientX ?? 0;
+      },
+      { passive: true },
+    );
+    dialog.addEventListener('touchend', (e) => {
+      const dx = (e.changedTouches[0]?.clientX ?? 0) - x0;
+      if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+    });
+    root.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const tag = btn.dataset['filter'] ?? '';
+        root.querySelectorAll('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        root.querySelectorAll<HTMLLIElement>('li[data-tag]').forEach((li) => {
+          li.hidden = !!tag && li.dataset['tag'] !== tag;
+        });
+      }),
+    );
+  });
+</script>
+
+<style>
+  .pg__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .pg__filters button {
+    font: inherit;
+    font-size: 0.92rem;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--c-line);
+    background: #fff;
+    cursor: pointer;
+  }
+  .pg__filters button[aria-pressed='true'] {
+    background: var(--c-brand);
+    border-color: var(--c-brand);
+    color: #fff;
+  }
+  .pg__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  }
+  .pg__grid--2 {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+  }
+  .pg__grid--4 {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  }
+  .pg__item {
+    all: unset;
+    display: block;
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: zoom-in;
+    box-shadow: var(--shadow);
+    background: var(--c-sky-tint);
+    margin: 0;
+  }
+  .pg__item:focus-visible {
+    outline: 3px solid var(--c-gold);
+    outline-offset: 3px;
+  }
+  .pg__item :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+  }
+  .pg__item:hover :global(img) {
+    transform: scale(1.04);
+  }
+  .pg__cap {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 1.75rem 0.9rem 0.7rem;
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    background: linear-gradient(transparent, rgb(0 0 0 / 0.72));
+  }
+  .pg__dialog {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    max-width: 96vw;
+    max-height: 94vh;
+    overflow: visible;
+  }
+  .pg__dialog::backdrop {
+    background: rgb(5 12 24 / 0.9);
+  }
+  .pg__dialog figure {
+    margin: 0;
+  }
+  .pg__dialog img {
+    max-width: 92vw;
+    max-height: 82vh;
+    width: auto;
+    border-radius: var(--radius-sm);
+  }
+  .pg__dialog figcaption {
+    color: #fff;
+    text-align: center;
+    padding-top: 0.75rem;
+  }
+  .pg__nav,
+  .pg__close {
+    position: fixed;
+    border: 0;
+    background: rgb(255 255 255 / 0.14);
+    color: #fff;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .pg__nav:hover,
+  .pg__close:hover {
+    background: rgb(255 255 255 / 0.3);
+  }
+  .pg__prev {
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .pg__next {
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .pg__close {
+    right: 1rem;
+    top: 1rem;
+  }
+</style>

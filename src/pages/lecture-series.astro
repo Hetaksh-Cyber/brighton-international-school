@@ -1,0 +1,164 @@
+---
+/** Brighton Lecture Series. From brightoninternational.in/lecture-series (relaunched site, Dec 2026).
+ * Fixed from the school's page: one speaker was listed twice, three job titles were misspelt ("Desinger",
+ * "Enterprenuer", "Phyical"), honorifics were inconsistent, and one speaker's page address was "7642-2". */
+import Page from '~/layouts/Page.astro';
+import Related from '~/components/Related.astro';
+import { lectureSeries, site } from '~/lib/data';
+
+const initials = (name: string) =>
+  name
+    .replace(/^(Adv|Dr|Mr|Ms|Mrs)\.?\s+/i, '')
+    .split(/[\s.]+/)
+    .filter(Boolean)
+    .map((w) => w[0])
+    .slice(0, 2)
+    .join('')
+    .toUpperCase();
+---
+
+<Page
+  title="Brighton Lecture Series"
+  heading="Brighton"
+  accent="Lecture Series"
+  eyebrow="Classes IX to XII"
+  description={`The Brighton Lecture Series brings professionals from many fields to Brighton International School, Raipur, to talk to senior students about their work. ${lectureSeries.length} speakers so far.`}
+  lead="Professionals from many walks of life visit Brighton to talk to senior students about their work, the road that led them there and the choices ahead."
+  image="site/lecture-series"
+  imageAlt="A guest speaker addressing Brighton students"
+  variant="dark"
+>
+  <section class="section" aria-labelledby="about-h">
+    <div class="wrap">
+      <h2 id="about-h" class="visually-hidden">
+        About the series
+      </h2>
+      <ul class="ls-facts" role="list">
+        <li>
+          <h3>For older students</h3>
+          <p>The series is for Classes IX to XII, when choices about streams, courses and careers start to matter.</p>
+        </li>
+        <li>
+          <h3>Many kinds of work</h3>
+          <p>
+            Eight to ten professionals visit each year: law, medicine, science, the civil services, design, media and
+            business.
+          </p>
+        </li>
+        <li>
+          <h3>Questions welcome</h3>
+          <p>Each talk leaves room for students to ask the speaker about their work and how they got there.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--navy ls" aria-labelledby="speakers-h" data-fx="spotlight">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">{lectureSeries.length} speakers so far</p>
+        <h2 id="speakers-h">Who has spoken at Brighton</h2>
+      </div>
+      <ul class="speakers" role="list">
+        {lectureSeries.map(([name, role]) => (
+          <li class="speaker">
+            <span class="speaker__mono" aria-hidden="true">
+              {initials(name)}
+            </span>
+            <span>
+              <strong>{name}</strong>
+              <span class="speaker__role">{role}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="feature-h">
+    <div class="wrap wrap--narrow">
+      <div class="panel">
+        <p class="eyebrow">Feature in the series</p>
+        <h2 id="feature-h">Would you like to speak to our students?</h2>
+        <p>
+          If you would like to talk to Brighton's senior students about your work, write to
+          <a href={`mailto:${site.emails[0]!.address}?subject=Brighton%20Lecture%20Series`}>
+            {site.emails[0]!.address}
+          </a>
+          or get in touch through the contact page.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn--amber" href="/contact/" data-magnetic>
+            Show your interest
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Related
+    links={[
+      { label: 'Senior Secondary', href: '/curriculum/senior-secondary/' },
+      { label: 'Secondary', href: '/curriculum/secondary/' },
+      { label: 'Events', href: '/events/' },
+      { label: 'Brighton Dialogues', href: '/blogs/dialogues/' },
+    ]}
+  />
+</Page>
+
+<style>
+  .ls-facts {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  }
+  .ls-facts h3 {
+    margin: 0 0 0.4rem;
+    color: var(--c-navy);
+  }
+  .ls-facts p {
+    margin: 0;
+    color: var(--c-ink-2);
+  }
+  .speakers {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  }
+  .speaker {
+    display: flex;
+    gap: 0.9rem;
+    align-items: center;
+    padding: 0.9rem 1rem;
+    border: 1px solid rgb(255 255 255 / 0.14);
+    border-radius: var(--radius);
+    background: rgb(255 255 255 / 0.04);
+  }
+  .speaker strong {
+    display: block;
+    color: #fff;
+  }
+  .speaker__role {
+    display: block;
+    font-size: 0.9rem;
+    color: #c9d6ee;
+  }
+  .speaker__mono {
+    flex: none;
+    width: 2.8rem;
+    height: 2.8rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    background: var(--c-amber);
+    color: var(--c-night);
+  }
+</style>

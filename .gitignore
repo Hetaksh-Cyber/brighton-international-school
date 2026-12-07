@@ -1,0 +1,16 @@
+node_modules/
+dist/
+dist-demo/
+dist-pages/
+.astro/
+data/
+.env
+.env.*
+!.env.example
+test-results/
+playwright-report/
+*.log
+.DS_Store
+
+# Portable Node.js fetched by the start files
+.runtime/

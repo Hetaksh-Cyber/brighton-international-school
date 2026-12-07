@@ -1,0 +1,117 @@
+/* Motion: crisp cross-document view transitions, scroll reveals, and scroll-progress indicator.
+   Everything respects prefers-reduced-motion: reduce and leaves content readable without JS. */
+:root {
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 0.18s;
+  --dur-base: 0.35s;
+  --dur-slow: 0.72s;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root) {
+    animation: motion-fade-out var(--dur-fast) var(--ease-in-out) both;
+  }
+  ::view-transition-new(root) {
+    animation: motion-fade-up var(--dur-base) var(--ease-out) both;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+    transition:
+      opacity var(--dur-slow) var(--ease-out) var(--reveal-delay, 0ms),
+      transform var(--dur-slow) var(--ease-out) var(--reveal-delay, 0ms);
+  }
+  .reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  .page-hero__inner > *,
+  .hero__content > * {
+    animation: motion-fade-up var(--dur-slow) var(--ease-out) both;
+  }
+  .page-hero__inner > :nth-child(2),
+  .hero__content > :nth-child(2) {
+    animation-delay: 80ms;
+  }
+  .page-hero__inner > :nth-child(3),
+  .hero__content > :nth-child(3) {
+    animation-delay: 160ms;
+  }
+  .page-hero__inner > :nth-child(n + 4),
+  .hero__content > :nth-child(n + 4) {
+    animation-delay: 240ms;
+  }
+  .page-hero__bg {
+    animation: motion-settle 1.6s var(--ease-out) both;
+  }
+
+  .card--link img {
+    transition: transform 0.6s var(--ease-out);
+  }
+  .card--link:hover img,
+  .card--link:focus-visible img {
+    transform: scale(1.04);
+  }
+  .card--link .more [aria-hidden='true'] {
+    display: inline-block;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+  .card--link:hover .more [aria-hidden='true'],
+  .card--link:focus-visible .more [aria-hidden='true'] {
+    transform: translateX(4px);
+  }
+
+  .btn:active {
+    transform: translateY(0) scale(0.98);
+  }
+}
+
+/* Live top scroll progress bar */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 3px;
+  z-index: 120;
+  pointer-events: none;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--scroll-p, 0));
+  background: linear-gradient(90deg, var(--c-sky-bright), var(--c-amber), #ffd166);
+  box-shadow: 0 0 12px rgb(245 165 36 / 0.45);
+}
+
+@keyframes motion-fade-up {
+  from {
+    opacity: 0.01;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes motion-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes motion-settle {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@media print {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

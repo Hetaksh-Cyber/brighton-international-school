@@ -1,0 +1,26 @@
+---
+/**
+ * The mark for Prism, the school assistant: a prism splitting one ray into the school's colours.
+ * Decorative only; the name is always given in text beside it.
+ */
+interface Props {
+  size?: number;
+  class?: string;
+}
+const { size = 24, class: className } = Astro.props;
+---
+
+<svg class:list={['prism-mark', className]} aria-hidden="true" viewBox="0 0 24 24" width={size} height={size}>
+  <path d="M1.5 13.2 8.6 12.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none" />
+  <path
+    d="M12 3.2 20.6 19H3.4Z"
+    fill="currentColor"
+    fill-opacity="0.18"
+    stroke="currentColor"
+    stroke-width="1.6"
+    stroke-linejoin="round"
+  />
+  <path d="M15.6 11.6 22.5 9.4" stroke="#7fd3f5" stroke-width="1.6" stroke-linecap="round" />
+  <path d="M15.9 12.6 22.5 12.6" stroke="#f4b400" stroke-width="1.6" stroke-linecap="round" />
+  <path d="M16.1 13.6 22.5 15.8" stroke="#ff8a80" stroke-width="1.6" stroke-linecap="round" />
+</svg>

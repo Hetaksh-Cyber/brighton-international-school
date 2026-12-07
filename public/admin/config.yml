@@ -1,0 +1,79 @@
+# Website editor (Decap CMS) for school staff: https://<your-domain>/admin/
+# Staff sign in with GitHub. Each save is a commit to the repository, which rebuilds and
+# redeploys the site (see HANDOVER.md, "Updating notices and news").
+backend:
+  name: github
+  repo: OWNER/brighton-school-website   # TO SET: the school's GitHub repository
+  branch: main
+  base_url: https://brightoninternational.in  # TO SET if the site runs elsewhere; serves /api/cms-auth
+  auth_endpoint: api/cms-auth/
+  commit_messages:
+    create: 'Add {{collection}} "{{slug}}"'
+    update: 'Update {{collection}} "{{slug}}"'
+    delete: 'Delete {{collection}} "{{slug}}"'
+    uploadMedia: 'Upload "{{path}}"'
+    deleteMedia: 'Delete "{{path}}"'
+
+# Lets you edit on your own computer without GitHub: run `npx decap-server` next to `npm run dev`.
+local_backend: true
+
+# "Editorial workflow" adds Draft / In review / Ready columns so a coordinator can approve posts.
+publish_mode: editorial_workflow
+
+media_folder: src/assets/uploads
+public_folder: uploads
+site_url: https://brightoninternational.in
+display_url: https://brightoninternational.in
+locale: en
+
+collections:
+  - name: notices
+    label: Notices
+    label_singular: Notice
+    description: Short notices for parents and students. Expired notices drop off the site at the next rebuild.
+    folder: src/content/notices
+    create: true
+    slug: '{{year}}-{{month}}-{{slug}}'
+    sortable_fields: [date, title]
+    summary: '{{date | date("DD MMM YYYY")}}: {{title}}'
+    fields:
+      - { label: Title, name: title, widget: string, pattern: ['^.{3,120}$', 'Between 3 and 120 characters'] }
+      - { label: Date, name: date, widget: datetime, date_format: 'DD MMM YYYY', time_format: false, format: 'YYYY-MM-DD' }
+      - { label: Summary (one or two sentences, shown in lists), name: summary, widget: text, pattern: ['^[\s\S]{1,240}$', 'Keep it under 240 characters'] }
+      - { label: For, name: audience, widget: select, options: [All, Parents, Students, Staff, Admissions], default: All }
+      - { label: Pin to top, name: pinned, widget: boolean, default: false, required: false }
+      - { label: Remove from site after, name: expires, widget: datetime, date_format: 'DD MMM YYYY', time_format: false, format: 'YYYY-MM-DD', required: false, hint: 'Leave empty to keep it until you delete it.' }
+      - { label: Attachment (PDF circular), name: attachment, widget: file, required: false, media_folder: /public/docs/notices, public_folder: /docs/notices }
+      - { label: Hide (draft), name: draft, widget: boolean, default: false, required: false }
+      - { label: Details, name: body, widget: markdown, required: false }
+
+  - name: news
+    label: News
+    label_singular: News story
+    description: Achievements, events and stories from the school.
+    folder: src/content/news
+    create: true
+    slug: '{{year}}-{{month}}-{{slug}}'
+    sortable_fields: [date, title]
+    summary: '{{date | date("DD MMM YYYY")}}: {{title}}'
+    fields:
+      - { label: Title, name: title, widget: string, pattern: ['^.{3,120}$', 'Between 3 and 120 characters'] }
+      - { label: Date, name: date, widget: datetime, date_format: 'DD MMM YYYY', time_format: false, format: 'YYYY-MM-DD' }
+      - { label: Summary (shown in lists and link previews), name: summary, widget: text, pattern: ['^[\s\S]{1,240}$', 'Keep it under 240 characters'] }
+      - { label: Photo, name: image, widget: image, required: false, hint: 'Only photos the school has permission to publish. Avoid close-ups of children without parental consent.' }
+      - { label: Photo description (for screen readers), name: imageAlt, widget: string, required: false }
+      - { label: Hide (draft), name: draft, widget: boolean, default: false, required: false }
+      - { label: Story, name: body, widget: markdown }
+
+  - name: knowledge
+    label: Assistant knowledge
+    label_singular: Assistant fact
+    description: Extra facts for Prism, the school assistant (chat). The assistant also reads every page of the website, so add only what is not already published.
+    folder: src/content/knowledge
+    create: true
+    slug: '{{slug}}'
+    fields:
+      - { label: Topic, name: title, widget: string }
+      - { label: Page to link (optional, e.g. /admissions/), name: url, widget: string, required: false, pattern: ['^(/|https://).*', 'Start with / or https://'] }
+      - { label: Last checked, name: updated, widget: datetime, time_format: false, format: 'YYYY-MM-DD', date_format: 'DD MMM YYYY', required: false }
+      - { label: Facts, name: body, widget: markdown, hint: 'Short, plain facts the assistant can quote. One topic per entry. Check them each term.' }

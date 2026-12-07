@@ -1,0 +1,175 @@
+---
+/** School Uniform. From brightoninternational.in/about/uniform (relaunched site, Dec 2026) and the school's
+ * uniform rules. Signature effect: the day colours fold in as the page scrolls (genie). */
+import Page from '~/layouts/Page.astro';
+import Photo from '~/components/Photo.astro';
+import Related from '~/components/Related.astro';
+
+const days = [
+  { day: 'Monday', colour: 'Green', swatch: 'green' },
+  { day: 'Tuesday', colour: 'Red', swatch: 'red' },
+  { day: 'Wednesday', colour: 'Blue', swatch: 'blue' },
+  { day: 'Thursday', colour: 'Orange', swatch: 'orange' },
+  { day: 'Friday', colour: 'Grey', swatch: 'grey' },
+  { day: 'Saturday', colour: 'House colour', swatch: 'house' },
+];
+const senior = [
+  ['Monday to Friday, summer', 'Sky blue shirt and navy blue trousers.'],
+  [
+    'Monday to Friday, winter',
+    'Sky blue shirt, navy blue trousers and the blue school blazer or sweater. Tie for boys.',
+  ],
+  ['Saturday, summer', 'House-colour T-shirt and navy blue track pants.'],
+  ['Saturday, winter', 'House-colour T-shirt, navy blue track pants and blazer or sweater.'],
+];
+const rules = [
+  'Standard black school shoes, as prescribed.',
+  'No make-up or jewellery.',
+  'Carry a handkerchief daily, preferably white.',
+  'Girls with long hair tie it in two plaits with navy blue ribbons or bands. Cycling shorts are worn under skirts; leggings are not allowed.',
+  'Sikh boys wear a navy blue patka.',
+  'Boys keep a haircut as prescribed by the school.',
+];
+---
+
+<Page
+  title="School Uniform"
+  kbBoost={1.3}
+  heading="Elegance and"
+  accent="cosiness"
+  eyebrow="School Uniform"
+  description="The Brighton International School uniform: a colour for every day from Nursery to Class V, and sky blue and navy from Class VI to XII, summer and winter."
+  lead="Juniors wear a wide range of colours to show their excitement; seniors wear a more refined palette with blue taking centre stage."
+  image="site/senior-uniform"
+  imageAlt="Senior students in the Brighton uniform"
+>
+  <section class="section" aria-labelledby="junior-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Nursery to Class V</p>
+        <h2 id="junior-h">A colour for every day</h2>
+        <p class="lead">
+          A T-shirt in the day's colour. In summer boys wear navy blue shorts and girls a navy blue skirt; in winter
+          everyone wears track pants, with sweaters as prescribed.
+        </p>
+      </div>
+      <ul class="days" role="list" data-fx="genie">
+        {days.map((d) => (
+          <li class="day" data-genie>
+            <span class={`day__swatch day__swatch--${d.swatch}`} aria-hidden="true" />
+            <strong>{d.day}</strong>
+            <span class="visually-hidden">: </span>
+            <span>{d.colour} T-shirt</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--paper2" aria-labelledby="senior-h">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Class VI to Class XII</p>
+        <h2 id="senior-h">Blue at the centre</h2>
+        <dl class="facts facts--stack">
+          {senior.map(([k, v]) => (
+            <div>
+              <dt>{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <div class="frame">
+        <Photo
+          src="site/senior-uniform"
+          alt="The senior uniform: sky blue shirt and navy blue trousers"
+          widths={[480, 800]}
+          sizes="(min-width: 900px) 45vw, 100vw"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="rules-h">
+    <div class="wrap wrap--narrow">
+      <h2 id="rules-h">Please note</h2>
+      <ol class="numbered" role="list">
+        {rules.map((r) => (
+          <li>
+            <p>{r}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="supplier">For where to buy the uniform, please ask the school office.</p>
+    </div>
+  </section>
+
+  <Related
+    links={[
+      {
+        label: 'Code of Conduct',
+        href: '/admissions/code-of-conduct/',
+        note: 'What we expect of students and parents',
+      },
+      { label: 'Contact', href: '/contact/', note: 'The school office, phone and email' },
+    ]}
+  />
+</Page>
+
+<style>
+  .days {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  }
+  .day {
+    display: grid;
+    gap: 0.2rem;
+    padding: 1rem;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-lg);
+    background: var(--c-card);
+  }
+  .day__swatch {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius);
+    margin-bottom: 0.5rem;
+  }
+  .day__swatch--green {
+    background: #2e8b57;
+  }
+  .day__swatch--red {
+    background: #c8323c;
+  }
+  .day__swatch--blue {
+    background: #2f6fd1;
+  }
+  .day__swatch--orange {
+    background: #ef8a1f;
+  }
+  .day__swatch--grey {
+    background: #8a94a3;
+  }
+  .day__swatch--house {
+    background: conic-gradient(#c8323c 0 25%, #2f6fd1 0 50%, #2e8b57 0 75%, #f5c518 0);
+  }
+  .day span:last-child {
+    color: var(--c-ink-2);
+  }
+  .facts--stack {
+    grid-template-columns: 1fr;
+    margin-top: 1.25rem;
+  }
+  .numbered p {
+    margin-top: 0.55rem;
+  }
+  .supplier {
+    margin-top: 1.5rem;
+    color: var(--c-ink-2);
+  }
+</style>

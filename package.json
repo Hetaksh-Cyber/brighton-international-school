@@ -1,0 +1,58 @@
+{
+  "name": "brighton-school-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Website and AI assistant for Brighton International School, Raipur",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/build-kb.mjs",
+    "start": "node dist/server/entry.mjs",
+    "preview": "astro preview",
+    "check": "astro check",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "verify": "npm run check && npm run lint && npm test && npm run build && npm run check:site",
+    "fetch-assets": "node scripts/fetch-legacy-assets.mjs",
+    "check:legacy-urls": "node scripts/fetch-legacy-assets.mjs --check-urls",
+    "check:site": "node scripts/check-site.mjs",
+    "build:demo": "npm run build && vite build --config scripts/demo/vite.config.ts && node scripts/demo/make-demo.mjs",
+    "build:pages": "npm run build && vite build --config scripts/demo/vite.config.ts && node scripts/demo/make-demo.mjs --pages",
+    "preview:pages": "node scripts/demo/serve.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@astrojs/node": "^11.1.15",
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource-variable/fraunces": "^5.3.1",
+    "@fontsource-variable/outfit": "^5.3.1",
+    "astro": "^7.4.14",
+    "three": "^0.187.0",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "@types/three": "^0.187.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}

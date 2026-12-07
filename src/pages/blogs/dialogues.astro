@@ -1,0 +1,90 @@
+---
+/**
+ * Brighton Dialogues, the school's note to parents on parenting. Fixes from the school's page (captured
+ * 6 Dec 2026): it promised an issue "every month" while the newest is July 2024, so the page now says what is
+ * published; the article was a truncated excerpt set as a heading button, and is now the full text as an article.
+ */
+import Page from '~/layouts/Page.astro';
+import Related from '~/components/Related.astro';
+import { docHref } from '~/lib/legacy-docs.mjs';
+
+const OLD = 'https://brightoninternational.in/wp-content/uploads/2017/12/';
+const earlier = [
+  { title: 'December 2017', file: `${OLD}English-_-Brighton-Dialogues-December-2017.pdf` },
+  { title: 'November 2017', file: `${OLD}English-_-Brighton-Dialogues-November-2017.pdf` },
+  { title: 'October 2017', file: `${OLD}English-_-Brighton-Dialogues-October-2017.pdf` },
+].map((e) => ({ ...e, href: docHref(e.file) }));
+
+const article = [
+  'Raju’s parents were the epitome of unwavering love and profound faith in their son. It wasn’t without reason; Raju excelled in academics and sports, and was the paragon of obedience. His charm won over everyone, earning praise both at school and at home. As Raju moved into his teenage years, he remained the innocent child in his parents’ eyes.',
+  'However, time ushered in subtle changes. Raju grew into a teenager, but his parents still saw him as their little angel, unaware of the changes brewing within him. Raju, now enamoured with spending time with friends, began to exploit his parents’ trust, unnoticed. His parents, entangled in their busy lives, failed to discern his changing demeanour. Behind his facade of innocence, both physical and mental changes were under way, unnoticed by his parents. The teenage years saw Raju grappling with new desires and uncertainties.',
+  'Feeling the pull of peer influence, Raju sought solace in his friends and veered away from his studies. With his parents occupied, he found opportunities to explore his new freedom. His demands for money, complaints about the lack of family time and his penchant for arguments went unchecked, silenced only by the fear of his father’s reprimand. His mother, preoccupied with work, could only apologise for the misdeeds the school reported, and a wide gap opened between them. She was so caught up in daily chores that she brushed aside any concerns about his behaviour, reassured by his apparent innocence. Meanwhile his father, bound by his own principles, remained unaware of Raju’s inner struggles.',
+  'Beneath the surface, cracks began to appear in Raju’s perfect facade. He started getting into conflicts at home. His silent cries for help went unnoticed until a revelation from the school principal shook his parents to the core. Faced with what Raju had been doing, they had to confront their own complacency. Realising their neglect, they resolved to mend their relationship with their son. Through open communication and unwavering support, they set out on a journey of reconciliation, determined to build a bond of trust and empathy.',
+  'Raju’s story is a reminder of how much parental vigilance and support matter in guiding children through adolescence. Parents need to stay attentive and understanding, and to create a home where children feel safe to share their struggles and ask for guidance. As guardians of their children’s future, parents who put communication and empathy first help their children meet life’s complexities with resilience and integrity.',
+];
+---
+
+<Page
+  title="Brighton Dialogues"
+  heading="Brighton"
+  accent="Dialogues"
+  eyebrow="Blogs"
+  description="Brighton Dialogues: Brighton International School's notes to parents on parenting and child care, in Hindi and English."
+  lead="The school’s notes to parents on parenting and child care, published in Hindi and English."
+  image="site/parents-year"
+  imageAlt="Brighton parents and students at a school event"
+>
+  <section class="section" aria-labelledby="dlg-h">
+    <div class="wrap wrap--narrow">
+      <article class="dlg">
+        <p class="eyebrow">Latest issue · July 2024</p>
+        <h2 id="dlg-h">Navigating adolescence: the vital role of parental guidance</h2>
+        {article.map((p) => (
+          <p>{p}</p>
+        ))}
+      </article>
+    </div>
+  </section>
+
+  <section class="section section--paper2" aria-labelledby="earlier-h">
+    <div class="wrap wrap--narrow">
+      <h2 id="earlier-h">Earlier issues</h2>
+      <p>These issues are in English, as PDF files.</p>
+      <ul class="ruled" role="list">
+        {earlier.map((e) => (
+          <li>
+            <a class="link-arrow" href={e.href} rel="noopener" target="_blank">
+              {e.title}
+              <span class="visually-hidden"> (PDF, opens in a new tab)</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Related
+    links={[
+      { label: 'Rays magazine', href: '/blogs/' },
+      { label: 'Parent FAQs', href: '/parents/' },
+      { label: 'Code of conduct', href: '/admissions/code-of-conduct/' },
+      { label: 'Contact', href: '/contact/' },
+    ]}
+  />
+</Page>
+
+<style>
+  .dlg h2 {
+    margin-bottom: 1.5rem;
+  }
+  .dlg p:not(.eyebrow) {
+    font-size: 1.08rem;
+    line-height: 1.75;
+  }
+  .dlg > p:nth-of-type(2)::first-letter {
+    float: left;
+    font: 600 3.4rem/0.9 var(--font-display);
+    color: var(--c-navy);
+    padding: 0.3rem 0.5rem 0 0;
+  }
+</style>

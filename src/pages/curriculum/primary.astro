@@ -1,0 +1,264 @@
+---
+/** Primary (Classes 1 to 5). From brightoninternational.in/curriculum/primary on the relaunched site (Dec 2026).
+ * Fixed from the school's page: the live "timetable will be added here" placeholder is gone, the Class Event block
+ * no longer says "Nursery – Class V" on a Classes 1 to 5 page, the homework question is answered once, and
+ * photos carry real descriptions instead of repeating the headings. */
+import StagePage from '~/components/StagePage.astro';
+import type { StageBlock } from '~/lib/stages';
+import { site } from '~/lib/data';
+
+const hours = site.schoolHours.find((h) => h.group.startsWith('Class I '))!.hours;
+
+const blocks: StageBlock[] = [
+  {
+    kind: 'cards',
+    id: 'curriculum',
+    eyebrow: 'Our curriculum',
+    heading: 'A comprehensive academic programme',
+    lead: 'The Primary curriculum builds essential academic skills while introducing children to new interests and ways of learning.',
+    items: [
+      {
+        title: 'English',
+        kicker: 'Comprehension and expression',
+        text: 'Reading fluency, comprehension, vocabulary, grammar, spelling and composition, so that children interpret texts, organise their thoughts and express ideas clearly. Public speaking and monthly presentations continue alongside.',
+      },
+      {
+        title: 'Hindi',
+        kicker: 'Reading and language proficiency',
+        text: 'Vocabulary, grammar, comprehension and written expression through varied texts and oral and written activities.',
+      },
+      {
+        title: 'Mathematics',
+        kicker: 'Reasoning and application',
+        text: 'Progressive concepts, operations and problem-solving build accuracy, logical reasoning, pattern recognition and practical application, with classroom study and activity-based learning together.',
+      },
+      {
+        title: 'Environmental Studies',
+        kicker: 'People, places and nature',
+        text: 'Children explore people, places, living things, natural resources and the environment, and learn to see how they relate. Weekly themes connect learning across subjects.',
+      },
+      {
+        title: 'General Knowledge',
+        kicker: 'Aptitude and the world around',
+        text: 'Age-appropriate exercises build aptitude and reasoning, and children explore people, places, events and discoveries. Quizzes give them a chance to share what they know.',
+      },
+      {
+        title: 'Computer Education',
+        kicker: 'Robotics and coding from Class 1',
+        text: 'Practical, hands-on classes build grade-appropriate digital skills. The in-house syllabus means no separate computer textbook is needed. Robotics and coding start in Class 1.',
+      },
+      {
+        title: 'Art, Music & Physical Education',
+        kicker: 'Expression and discipline',
+        text: 'Art, craft, music, dance, drama and sport develop expression, coordination, discipline and perseverance, alongside value education and life skills.',
+      },
+    ],
+  },
+  {
+    kind: 'steps',
+    id: 'interests',
+    tone: 'paper2',
+    eyebrow: 'Beyond the timetable',
+    heading: 'Interests have room to grow',
+    lead: 'Books, practical experiences and wider participation give children the chance to discover what interests them.',
+    items: [
+      {
+        title: 'Books and reading',
+        text: 'Two library periods each week give children regular time to explore books and develop their own reading interests.',
+      },
+      {
+        title: 'Technology in practice',
+        text: 'The computer, robotics and Atal Tinkering labs give children practical places to follow a growing interest in technology.',
+      },
+      {
+        title: 'Discovery and participation',
+        text: 'Olympiads, a yearly field visit and weekly club or activity periods take children beyond their regular lessons.',
+      },
+      {
+        title: 'Discovering and demonstrating talent',
+        text: 'Inter-house activities and competitions build teamwork and sportsmanship; assemblies build awareness and public speaking; projects, presentations and visits connect learning with the world.',
+      },
+      {
+        title: 'The class event',
+        text: 'Every class puts on its own show for parents: theme-based acts that children plan and rehearse together. They learn to speak up, work as a team and carry a stage with confidence.',
+      },
+    ],
+  },
+  {
+    kind: 'split',
+    id: 'experience',
+    eyebrow: 'Classroom experiences',
+    heading: 'From concepts to application',
+    image: 'site/gallery-primary-classroom',
+    imageAlt: 'A Brighton primary classroom',
+    text: [
+      'Teachers explain concepts step by step, use examples and encourage independent thinking. Interactive panels and digital resources add to the lesson when they help.',
+    ],
+    items: [
+      {
+        title: 'Explain and apply',
+        text: 'Children learn to explain answers in their own words, apply ideas to unfamiliar questions and correct their own mistakes.',
+      },
+      {
+        title: 'Reading, writing and communication',
+        text: 'Comprehension, vocabulary, spelling and sentence construction, reinforced by reading, dictation and written exercises.',
+      },
+      {
+        title: 'Academic discipline',
+        text: 'Neat, systematic notebooks, classwork on time, regular revision and taking responsibility for assigned tasks.',
+      },
+      {
+        title: 'Connections across subjects',
+        text: 'Weekly thematic teaching helps children see how subjects relate and bring ideas together.',
+      },
+      {
+        title: 'Questions and discussion',
+        text: 'Flipped-classroom sessions twice a week, daily inquiry-based learning from Class 3, weekly group work and monthly presentations.',
+      },
+    ],
+  },
+  {
+    kind: 'split',
+    id: 'progress',
+    tone: 'paper2',
+    flip: true,
+    eyebrow: 'Track at Brighton',
+    heading: 'Attention that supports steady progress',
+    image: 'site/library-reader',
+    imageAlt: 'A Brighton student reading in the library',
+    text: [
+      'TAB is a monthly anecdotal record of each child’s participation, emerging skills, learning habits, strengths and areas needing attention. It gives a broader view of development and carries over from one grade to the next.',
+    ],
+    items: [
+      {
+        title: 'Classroom continuity',
+        text: 'Each class has a designated class teacher and at most 30 students.',
+      },
+      {
+        title: 'Different learning needs',
+        text: 'Teachers watch for differences in pace, understanding and confidence, and give further explanation, revision and practice where needed.',
+      },
+      {
+        title: 'Assessment for improvement',
+        text: 'Written and oral assessments, classwork, notebooks and activities show where practice is needed; feedback helps children learn from mistakes.',
+      },
+      {
+        title: 'Character, conduct and responsibility',
+        text: 'School routines and shared responsibilities nurture honesty, discipline, respect, empathy and accountability.',
+      },
+      {
+        title: 'Partners in progress',
+        text: 'Four parent–teacher meetings a year. At home, parents help by:',
+        list: [
+          'Encouraging daily revision of classwork, independent practice and effort',
+          'Providing a suitable place to study and a consistent routine',
+          'Raising concerns through the school’s prescribed channels',
+        ],
+      },
+    ],
+  },
+  {
+    kind: 'panel',
+    id: 'next-stage',
+    tone: 'navy',
+    eyebrow: 'Ready for the next stage',
+    heading: 'On to Middle School',
+    lead: 'The Primary years strengthen subject knowledge, comprehension, written expression, mathematical reasoning, organisation and problem-solving, preparing students for Middle School’s more advanced content and greater independent study.',
+    chips: [
+      'Subject knowledge',
+      'Comprehension',
+      'Written expression',
+      'Mathematical reasoning',
+      'Organisation',
+      'Problem-solving',
+    ],
+  },
+];
+
+const faq: [string, string][] = [
+  ['Which grades are included?', 'Classes 1 to 5.'],
+  ['Which curriculum is followed?', 'CBSE, organised according to the applicable grade-level requirements.'],
+  ['What is the medium of instruction?', 'English. Hindi is taught as a language subject.'],
+  [
+    'Which subjects are taught in Primary?',
+    'English, Hindi, Mathematics, EVS, Computer Science and General Knowledge, alongside skill subjects and creative activities.',
+  ],
+  ['What are the school timings?', `${hours}, Monday to Saturday.`],
+  [
+    'Is written homework assigned?',
+    'No. Children are encouraged to read, revise lessons and practise writing independently at home.',
+  ],
+  ['When do robotics and coding begin?', 'In Class 1.'],
+  ['Is a separate computer textbook required?', 'No. The in-house syllabus is taught through practical classes.'],
+  ['How often do students visit the library?', 'Primary students have two library periods each week.'],
+  [
+    'How is academic progress assessed?',
+    'Through written and oral assessments, classwork, notebook work, activities and other academic tasks.',
+  ],
+  [
+    'What is TAB?',
+    'Track at Brighton: a monthly record of participation, learning habits, emerging skills, strengths and areas needing attention.',
+  ],
+  [
+    'What if a child finds a concept difficult?',
+    'Teachers identify where the difficulty lies and give further explanation, revision and suitable practice.',
+  ],
+  [
+    'How can parents support learning?',
+    'Provide a suitable place to study and encourage daily revision, regular reading and independent writing practice.',
+  ],
+  [
+    'How can parents discuss academic concerns?',
+    'Through the school’s prescribed communication channels with the appropriate teacher or authority, and at the four parent–teacher meetings each year.',
+  ],
+  [
+    'Should children be compared with classmates?',
+    'No. Each child has their own pace, strengths and interests. Parents are encouraged to recognise personal progress and effort.',
+  ],
+  [
+    'How does Primary prepare students for Middle School?',
+    'By strengthening subject knowledge, comprehension, writing, mathematical reasoning, problem-solving and independent study.',
+  ],
+];
+---
+
+<StagePage
+  title="Primary · Classes 1 to 5"
+  heading="Building the foundations"
+  accent="for academic success"
+  eyebrow="Primary · Classes 1 to 5"
+  description="Primary at Brighton International School, Raipur: Classes 1 to 5, CBSE subjects, robotics and coding from Class 1, TAB progress tracking, the school week and parents' questions."
+  lead="The Primary years move children from foundational skills to deeper subject understanding, and to more responsibility for their own learning."
+  image="site/stage-primary"
+  imageAlt="Students working at computers"
+  jump={[
+    { label: 'Our curriculum', href: '#curriculum' },
+    { label: 'Classroom experiences', href: '#experience' },
+    { label: 'The school week', href: '#day' },
+    { label: 'Questions', href: '#faq' },
+  ]}
+  blocks={blocks}
+  enquiry={{
+    heading: 'Discover the Primary years at Brighton',
+    lead: 'Connect with our admissions team to learn more about the programme and entry requirements. Students joining Class 1 and above take the BEST entrance test.',
+  }}
+  week={{
+    heading: 'A week at Brighton: Primary',
+    intro: 'Academics, practical learning and wider activities across the school week.',
+    facts: [
+      ['School hours', hours],
+      ['School days', 'Monday to Saturday'],
+      ['Daily periods', 'Seven periods of 40 minutes'],
+      ['Class size', 'At most 30 students'],
+      ['Homework', 'No written homework. Reading, revision and writing practice at home.'],
+    ],
+  }}
+  sked
+  faq={faq}
+  related={[
+    { label: 'Pre-Primary · Nursery to KG II', href: '/curriculum/' },
+    { label: 'Middle · Classes 6 to 8', href: '/curriculum/middle/' },
+    { label: 'Robotics', href: '/curriculum/robotics/' },
+    { label: 'Book list', href: '/curriculum/book-list/' },
+  ]}
+/>

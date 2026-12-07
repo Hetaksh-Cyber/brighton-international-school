@@ -1,0 +1,172 @@
+---
+/** Campus Tour. From brightoninternational.in/admissions/campus-tour (relaunched site, Dec 2026).
+ * Fixes: the school's home page sent "Take a Campus Tour" to the contact page; every tour link now comes here.
+ * The map loads only after the visitor asks for it, so no Google request is made on page load. */
+import Page from '~/layouts/Page.astro';
+import EnquiryForm from '~/components/EnquiryForm.astro';
+import Related from '~/components/Related.astro';
+import { site, fullAddress } from '~/lib/data';
+
+const phone = site.phones.find((p) => p.label === 'Admissions');
+const info = site.emails.find((e) => e.label === 'General & admissions')?.address;
+if (!phone || !info) throw new Error('Campus tour: site.yaml needs the Admissions phone and the general email.');
+const tours = site.officeHours.filter((h) => h.days.startsWith('Campus tours'));
+if (tours.length === 0) throw new Error('Campus tour: site.yaml needs the campus tour hours.');
+const place = 'Brighton International School Nardaha Raipur';
+const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(place)}&output=embed`;
+const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(place)}`;
+const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hello, I would like to book a campus tour of Brighton.')}`;
+---
+
+<Page
+  title="Campus Tour"
+  heading="Come and"
+  accent="see us"
+  eyebrow="Campus Tour"
+  description="Book a campus tour of Brighton International School, Raipur: tour days and times, how long it takes, parking, directions and how to book."
+  lead="The best way to judge a school is to walk through it. Our tour is for prospective students and parents: see the classrooms, labs and grounds, and meet an admissions counsellor."
+  image="site/campus-approach"
+  imageAlt="The Brighton school building from the front drive"
+>
+  <div class="btn-row" slot="hero">
+    <a class="btn btn--amber" href="#book" data-magnetic>
+      Book a tour
+    </a>
+    <a class="btn btn--ghost-light" href={`tel:${phone.tel}`}>
+      Call {phone.number}
+    </a>
+  </div>
+
+  <section class="section" aria-labelledby="when-h">
+    <div class="wrap">
+      <h2 id="when-h" class="visually-hidden">
+        Tour details
+      </h2>
+      <div class="grid grid-4 tour-facts" data-fx="genie">
+        <article class="card" data-genie>
+          <div class="card__body">
+            <p class="card__kicker">Days and timings</p>
+            {tours.map((t) => (
+              <p>
+                <strong>{t.days.replace('Campus tours, ', '')}</strong>
+                <br />
+                {t.hours}
+              </p>
+            ))}
+          </div>
+        </article>
+        <article class="card" data-genie>
+          <div class="card__body">
+            <p class="card__kicker">How long is the tour?</p>
+            <p>About 15 to 20 minutes, longer if you have questions.</p>
+          </div>
+        </article>
+        <article class="card" data-genie>
+          <div class="card__body">
+            <p class="card__kicker">Parking</p>
+            <p>A large parking area at the campus entrance.</p>
+          </div>
+        </article>
+        <article class="card" data-genie>
+          <div class="card__body">
+            <p class="card__kicker">Admission counsellor</p>
+            <p>
+              Talk about our teaching, academic and co-curricular programmes and the fee structure.
+              <a href={`mailto:${info}`}>{info}</a>
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper2" id="book" aria-labelledby="book-h">
+    <div class="wrap split split--top">
+      <div>
+        <h2 id="book-h">Make an appointment</h2>
+        <p class="lead">
+          Tell us who you are, the class you are interested in and when you would like to come. The admissions office
+          will confirm your slot.
+        </p>
+        <p>
+          Prefer to book by phone? Call <a href={`tel:${phone.tel}`}>{phone.number}</a> or
+          <a href={wa} target="_blank" rel="noopener">
+            message us on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+          .
+        </p>
+      </div>
+      <EnquiryForm id="tour" messageLabel="Preferred date and time" />
+    </div>
+  </section>
+
+  <section class="section" id="find-us" aria-labelledby="find-h">
+    <div class="wrap split split--top">
+      <div>
+        <h2 id="find-h">Getting to campus</h2>
+        <address class="addr">{fullAddress}</address>
+        <p>The campus is in Nardaha, off Baloda Bazar Road, near Vidhan Sabha.</p>
+        <div class="btn-row">
+          <a class="btn" href={directions} target="_blank" rel="noopener">
+            Get directions<span class="visually-hidden"> (opens Google Maps in a new tab)</span>
+          </a>
+        </div>
+      </div>
+      <div class="map" data-map={mapSrc}>
+        <button type="button" class="map__load btn btn--ghost">
+          Show the map
+        </button>
+        <noscript>
+          <a href={directions}>Open the campus in Google Maps</a>
+        </noscript>
+      </div>
+    </div>
+  </section>
+
+  <Related
+    links={[
+      { label: 'Admission 2027-28', href: '/admissions/' },
+      { label: 'Our infrastructure', href: '/infrastructure/' },
+      { label: 'Contact', href: '/contact/' },
+    ]}
+  />
+</Page>
+
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('[data-map]')) {
+    box.querySelector('button')?.addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      frame.src = box.dataset.map!;
+      frame.title = 'Map showing Brighton International School, Nardaha, Raipur';
+      frame.loading = 'lazy';
+      frame.referrerPolicy = 'no-referrer-when-downgrade';
+      box.replaceChildren(frame);
+      frame.focus();
+    });
+  }
+</script>
+
+<style>
+  .tour-facts .card__body p:not(.card__kicker) {
+    color: var(--c-ink-2);
+  }
+  .addr {
+    font-style: normal;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+  }
+  .map {
+    min-height: 340px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--c-sky-tint);
+    display: grid;
+    place-items: center;
+  }
+  .map :global(iframe) {
+    width: 100%;
+    height: 100%;
+    min-height: 340px;
+    border: 0;
+  }
+</style>

@@ -1,0 +1,253 @@
+---
+/** Mandatory Public Disclosure. From brightoninternational.in/about/disclosure (relaunched site, checked 6 Dec 2026).
+ * Fixes from the school's page: the PTA row no longer links to a calendar, every document says what kind of
+ * file it is, the filter is a real button group, and the ICC's external member is reached through the school. */
+import Page from '~/layouts/Page.astro';
+import Related from '~/components/Related.astro';
+import { disclosure, site } from '~/lib/data';
+import { docHref } from '~/lib/legacy-docs.mjs';
+
+const categories = ['Recognition', 'Safety', 'School'] as const;
+const codes: [string, string][] = [
+  ['Affiliation code', site.affiliationNo],
+  ['School code', site.schoolCode],
+  ['UDISE code', site.udise],
+  ['ATL code', site.atlCode],
+];
+const kindLabel = { PDF: 'PDF', JPG: 'Image', Page: 'Page' } as const;
+const office = site.emails[0]!.address;
+---
+
+<Page
+  title="Mandatory Public Disclosure"
+  heading="Everything CBSE asks us to"
+  accent="share"
+  eyebrow="Mandatory Public Disclosure"
+  description="CBSE mandatory public disclosure for Brighton International School, Raipur: affiliation and school codes, recognition and safety certificates, staff, infrastructure and the Internal Complaints Committee."
+  lead="Brighton International School is affiliated to CBSE. Here is the information and mandatory public disclosure the board requires."
+  variant="dark"
+  kbBoost={1.1}
+  jump={[
+    { label: 'General information', href: '#general' },
+    { label: 'Documents', href: '#documents' },
+    { label: 'Campus in numbers', href: '#numbers' },
+    { label: 'Internal Complaints Committee', href: '#icc' },
+  ]}
+>
+  <section class="section" id="general" aria-labelledby="general-h">
+    <div class="wrap">
+      <h2 id="general-h">A. General information</h2>
+      <dl class="facts codes">
+        {codes.map(([k, v]) => (
+          <div>
+            <dt>{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))}
+      </dl>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="General information">
+        <table class="data-table">
+          <tbody>
+            {disclosure.general.map(([k, v]) => (
+              <tr>
+                <th scope="row">{k}</th>
+                <td>
+                  {k === 'Email' ? (
+                    <a href={`mailto:${v}`}>{v}</a>
+                  ) : k === 'Phone' ? (
+                    <a href={`tel:${v.replace(/\s/g, '')}`}>{v}</a>
+                  ) : (
+                    v
+                  )}
+                </td>
+              </tr>
+            ))}
+            {disclosure.staff.map(([k, v]) => (
+              <tr>
+                <th scope="row">{k}</th>
+                <td>{v}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper2" id="documents" aria-labelledby="documents-h" data-docs>
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <h2 id="documents-h">B. Documents and information</h2>
+          <p class="lead">Documents open from the school's own website in a new tab.</p>
+        </div>
+        <div class="doc-filter" role="group" aria-label="Show documents" hidden data-doc-filter>
+          <button type="button" aria-pressed="true" data-cat="">
+            All
+          </button>
+          {categories.map((c) => (
+            <button type="button" aria-pressed="false" data-cat={c}>
+              {c}
+            </button>
+          ))}
+        </div>
+      </div>
+      <ul class="docs" role="list">
+        {disclosure.documents.map(([title, cat, kind, href]) => (
+          <li data-cat={cat}>
+            <a
+              href={kind === 'Page' ? href : docHref(href)}
+              {...(kind === 'Page' ? {} : { target: '_blank', rel: 'noopener' })}
+            >
+              <span>
+                {title}
+                {kind !== 'Page' && <span class="visually-hidden"> ({kindLabel[kind]}, opens in a new tab)</span>}
+              </span>
+              <span class="doc-kind" aria-hidden="true">
+                {kindLabel[kind]}
+              </span>
+            </a>
+          </li>
+        ))}
+        <li data-cat="School" class="docs__note">
+          <p>
+            <strong>Parent Teacher Association.</strong> {disclosure.pta} Write to{' '}
+            <a href={`mailto:${office}`}>{office}</a>.
+          </p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="numbers" aria-labelledby="numbers-h">
+    <div class="wrap">
+      <h2 id="numbers-h">D. The campus in numbers</h2>
+      <dl class="facts">
+        {disclosure.infrastructure.map(([k, v]) => (
+          <div>
+            <dt>{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section--paper2" id="icc" aria-labelledby="icc-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Safe working · PoSH</p>
+        <h2 id="icc-h">Internal Complaints Committee</h2>
+        <p>
+          Equal opportunity and fair treatment are an essential part of our code and work ethics. Brighton is committed
+          to a safe workplace for all employees, especially women, and complies with the Prevention of Sexual Harassment
+          (PoSH) Act, 2013. If you believe you have been discriminated against, harassed or not given equal
+          opportunities at work, please submit a complaint to the Internal Complaints Committee (ICC), which has the
+          powers under the PoSH Act and Rules to investigate and redress it.
+        </p>
+      </div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Internal Complaints Committee">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Role</th>
+              <th scope="col">Name</th>
+              <th scope="col">Position</th>
+              <th scope="col">Contact</th>
+            </tr>
+          </thead>
+          <tbody>
+            {disclosure.icc.map(([role, name, position, email]) => (
+              <tr>
+                <td>{role}</td>
+                <td>{name}</td>
+                <td>{position}</td>
+                <td>
+                  {email ? (
+                    <a href={`mailto:${email}`}>{email}</a>
+                  ) : (
+                    <>
+                      Through the school office, <a href={`mailto:${office}`}>{office}</a>
+                    </>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <Related
+    links={[
+      { label: 'Fee structure', href: '/admissions/fee/', note: 'Fees for 2027–28 by class' },
+      { label: 'Board exam results', href: '/curriculum/board-results/', note: 'Class X and XII, year by year' },
+      {
+        label: 'School Management Committee',
+        href: '/about/management/#smc',
+        note: 'Principals, teachers and parents',
+      },
+    ]}
+  />
+</Page>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-docs]')) {
+    const group = root.querySelector<HTMLElement>('[data-doc-filter]');
+    if (!group) continue;
+    const buttons = [...group.querySelectorAll<HTMLButtonElement>('button')];
+    const items = [...root.querySelectorAll<HTMLElement>('.docs > li')];
+    group.hidden = false;
+    group.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest('button');
+      if (!btn) return;
+      const cat = btn.dataset.cat ?? '';
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      items.forEach((li) => (li.hidden = Boolean(cat) && li.dataset.cat !== cat));
+    });
+  }
+</script>
+
+<style>
+  .codes {
+    margin-bottom: 1.5rem;
+  }
+  .codes dd {
+    font-size: 1.4rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--c-navy);
+  }
+  .data-table th[scope='row'] {
+    width: 36%;
+    font-weight: 650;
+  }
+  .doc-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .doc-filter[hidden] {
+    display: none;
+  }
+  .doc-filter button {
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--c-line-2);
+    background: var(--c-card);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .doc-filter button[aria-pressed='true'] {
+    background: var(--c-navy);
+    border-color: var(--c-navy);
+    color: #fff;
+  }
+  .docs__note p {
+    margin: 0;
+    padding: 0.95rem 1.15rem;
+    border: 1px dashed var(--c-line-2);
+    border-radius: var(--radius);
+  }
+</style>

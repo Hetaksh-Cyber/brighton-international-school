@@ -1,0 +1,214 @@
+---
+/** Fee structure. Figures from brightoninternational.in/admissions/fee (relaunched site, checked in a browser on
+ * 6 Dec 2026; every figure matches src/data/fees.yaml).
+ * Fix: the school's bus bands leave gaps (2 to 3 km, 5 to 6 km, 10 to 11 km); here a note says the office
+ * confirms the band for a pick-up point between two bands. */
+import Page from '~/layouts/Page.astro';
+import Related from '~/components/Related.astro';
+import { fees, formatINR, site } from '~/lib/data';
+
+const accounts = site.emails.find((e) => e.label === 'Accounts & fee payment')?.address;
+if (!accounts) throw new Error('Fee: site.yaml needs the accounts email.');
+const priceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: `School fee, session ${fees.session}`,
+  itemListElement: fees.schoolFee.map(([cls, amount], i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: { '@type': 'Offer', name: `${cls} annual school fee`, price: amount, priceCurrency: 'INR' },
+  })),
+};
+---
+
+<Page
+  title="Fee Structure"
+  heading="Fee structure"
+  accent={fees.session}
+  eyebrow="Admissions"
+  description={`Brighton International School, Raipur fee structure for session ${fees.session}: annual school fee by class, admission fee, caution money, bus fee by distance, payment terms and refund rules.`}
+  lead="Every figure for the year in one place: the school fee by class, the one-time charges at admission and the bus fee by distance."
+  image="site/campus-approach"
+  imageAlt="The Brighton school building from the front drive"
+  kbBoost={1.4}
+  jsonLd={[priceLd]}
+  jump={[
+    { label: 'School fee', href: '#school-fee' },
+    { label: 'Bus fee', href: '#bus' },
+    { label: 'Terms', href: '#terms' },
+    { label: 'Refunds', href: '#refunds' },
+  ]}
+>
+  <section class="section" id="school-fee" aria-labelledby="fee-h">
+    <div class="wrap split split--top">
+      <div>
+        <h2 id="fee-h">Annual school fee</h2>
+        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="fee-h">
+          <table class="data-table">
+            <caption class="visually-hidden">Annual school fee by class, session{fees.session}</caption>
+            <thead>
+              <tr>
+                <th scope="col">Class</th>
+                <th scope="col" class="num">
+                  Fee per year
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {fees.schoolFee.map(([cls, amount]) => (
+                <tr>
+                  <th scope="row">{cls}</th>
+                  <td class="num">{formatINR(amount)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h2 id="once-h">Once, at admission</h2>
+        <dl class="facts">
+          {fees.oneTime.map((f) => (
+            <div>
+              <dt>{f.head}</dt>
+              <dd>
+                <strong>{formatINR(f.amount)}</strong> · {f.note}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <h3 class="sub">Good to know</h3>
+        <ul class="ruled">
+          {fees.notes.map((n) => (
+            <li>{n}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper2" id="bus" aria-labelledby="bus-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="bus-h">Bus fee per session</h2>
+        <p class="lead">The same for every class. GPS-tracked buses with CCTV and lady attendants.</p>
+      </div>
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="bus-h">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Distance from school</th>
+              <th scope="col" class="num">
+                Non-AC
+              </th>
+              <th scope="col" class="num">
+                AC
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {fees.bus.map(([band, nonAc, ac]) => (
+              <tr>
+                <th scope="row">{band}</th>
+                <td class="num">{formatINR(nonAc)}</td>
+                <td class="num">{formatINR(ac)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="callout bus-note">{fees.busNote}</p>
+    </div>
+  </section>
+
+  <section class="section" id="terms" aria-labelledby="terms-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="terms-h">The four fee terms</h2>
+        <p class="lead">Pay for the year, half-year or term by term.</p>
+      </div>
+      <ol class="terms" role="list">
+        {fees.terms.map(([term, months]) => (
+          <li>
+            <strong>{term}</strong>
+            <span>{months}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--paper2" id="refunds" aria-labelledby="refunds-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="refunds-h">Withdrawal and refunds</h2>
+        <p class="lead">{fees.withdrawal}</p>
+      </div>
+      <div class="split split--top">
+        <dl class="facts">
+          {fees.refunds.map(([head, rule]) => (
+            <div>
+              <dt>{head}</dt>
+              <dd>{rule}</dd>
+            </div>
+          ))}
+        </dl>
+        <div>
+          <h3 class="sub">Other conditions</h3>
+          <ul class="ruled">
+            {fees.refundTerms.map((t) => (
+              <li>{t}</li>
+            ))}
+          </ul>
+          <div class="btn-row">
+            <a class="btn btn--red" href={site.links.withdrawalForm} target="_blank" rel="noopener">
+              Withdrawal form<span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+            <a class="btn btn--ghost" href={`mailto:${accounts}`}>
+              Ask the accounts office
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Related
+    links={[
+      { label: 'Pay the fee online', href: '/admissions/fee-payment/' },
+      { label: 'Admission 2027-28', href: '/admissions/' },
+      { label: 'Code of conduct', href: '/admissions/code-of-conduct/' },
+      { label: 'Contact', href: '/contact/' },
+    ]}
+  />
+</Page>
+
+<style>
+  .sub {
+    margin: 2rem 0 0.75rem;
+    font-size: 1.15rem;
+  }
+  .bus-note {
+    margin-top: 1.25rem;
+  }
+  .terms {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  }
+  .terms li {
+    display: grid;
+    gap: 0.3rem;
+    padding: 1.3rem 1.4rem;
+    border-radius: var(--radius-lg);
+    background: var(--c-navy);
+    color: #dfe7f6;
+  }
+  .terms strong {
+    color: var(--c-amber);
+    font-size: 1.2rem;
+  }
+</style>

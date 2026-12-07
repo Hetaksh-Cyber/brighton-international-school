@@ -1,0 +1,267 @@
+---
+/** Events & Media. From brightoninternational.in/events (relaunched site, Dec 2026). Fixed from the school's page:
+ * Mindspark 2026-27 (30–31 October) was over but still showed "Register here" links, so it is shown as held;
+ * Sparkles was called biennial in its heading and annual in its text, so no frequency is claimed here (in HANDOVER
+ * to confirm); video thumbnails had empty alt text. Signature effect: the hero photo breaks into particles on scroll. */
+import Page from '~/layouts/Page.astro';
+import Photo from '~/components/Photo.astro';
+import LiteYouTube from '~/components/LiteYouTube.astro';
+import Related from '~/components/Related.astro';
+import { lectureSeries } from '~/lib/data';
+
+const rankings: [string, string, string][] = [
+  ['2026', 'site/award-2026', 'No. 1 in Chhattisgarh'],
+  ['2025', 'site/award-2025', 'No. 1 in Chhattisgarh'],
+  ['2024', 'site/award-2024', 'No. 1 in Chhattisgarh'],
+  ['2023', 'site/award-2023', 'No. 1 in Chhattisgarh'],
+  ['2016', 'site/award-2016', 'No. 1 in 2016, and again in 2017 and 2018'],
+];
+const mindspark: [string, string, string][] = [
+  ['Poem recitation', 'Group A (I–II): Festivals of Joy · Group B (III–V): Technology and Me', '30 Oct'],
+  ['Quiz', 'Group D (IX–XII): GK and current affairs', '30 Oct'],
+  ['Solo song', 'Groups A–D (one entry I–V, one VI–XII), theme: Maa', '30 Oct'],
+  ['Scratch Match', 'Group B (III–V), topic given on the spot', '30 Oct'],
+  ['Cricket tournament', 'Under-17 boys', '30–31 Oct'],
+  ['Dual Robo Soccer', 'Groups C and D (VI–XII)', '30 Oct'],
+  ['Robo Hurdle Race', 'Groups C and D (VI–XII)', '30 Oct'],
+  ['Basketball', 'Under-16 girls, Groups C and D (VI–XII)', '30 Oct'],
+  ['Story narration with hand puppets', 'Groups A and B (I–V), stories on moral values', '31 Oct'],
+  ['Design.com', 'Group C (VI–VIII), Group D (IX–XII)', '31 Oct'],
+  ['Py-Logic', 'Group D (IX–XII), Python coding', '31 Oct'],
+  ['Robo Dangal', 'Groups C and D (VI–XII)', '31 Oct'],
+  ['Robo Maze', 'Groups C and D (VI–XII)', '31 Oct'],
+  ['Dance drama', 'Group dance (VI–XII): patriotic · Solo dance (I–V): festivals of India', '31 Oct'],
+  ['Volleyball', 'Under-16 girls, Groups C and D (VI–XII)', '31 Oct'],
+];
+const videos = {
+  mindspark: [
+    ['KiVwooBAObU', 'Mindspark 2025, Brighton’s annual inter-school festival'],
+    ['L-FxBAtxGaw', 'Glimpses of Mindspark 2024-25'],
+  ],
+  sparkles: [
+    ['4dSs2nGovVc', 'Brighton Sparkles ’26'],
+    ['QpIWMJi__ek', 'Sparkles 2023: Shloka Gayan'],
+    ['jBrecM5dWl0', 'Sparkles 2023: Eid (Sufi)'],
+  ],
+  more: [
+    ['0nAIR2WnRqs', 'Graduation Day 2024-25 highlights'],
+    ['cpKu3NrHJQA', 'Youth Parliament, 2022-23'],
+  ],
+} satisfies Record<string, [string, string][]>;
+---
+
+<Page
+  title="Events & Media"
+  heading="Brighton"
+  accent="in the news"
+  eyebrow="Events & Media"
+  description="Events and media at Brighton International School, Raipur: Education World No. 1 rankings, the Brighton Lecture Series, Mindspark inter-school festival, Sparkles and more."
+  lead="Innovation, care for every student, progressive teaching and the support of our parents, as covered by local and national media."
+  image="site/makers-fair"
+  imageAlt="Students presenting their work at a Brighton fair"
+  revealImage="site/campus-assembly"
+  revealAlt=""
+  variant="overlay"
+  fx="disintegrate"
+  cursorHint="SCATTER"
+  jump={[
+    { label: 'Rankings', href: '#rankings' },
+    { label: 'Lecture Series', href: '#lectures' },
+    { label: 'Mindspark', href: '#mindspark' },
+    { label: 'Sparkles', href: '#sparkles' },
+  ]}
+>
+  <section class="section" id="rankings" aria-labelledby="rank-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Education World India School Rankings</p>
+        <h2 id="rank-h">Ranked No. 1 in Chhattisgarh</h2>
+        <p class="lead">Seven times: 2016, 2017, 2018, 2023, 2024, 2025 and 2026.</p>
+      </div>
+      <ul class="ranks" role="list">
+        {rankings.map(([year, src, note]) => (
+          <li class="rank">
+            <Photo
+              src={src}
+              alt={`Education World India School Rankings ${year} award`}
+              sizes="(min-width: 960px) 20vw, 50vw"
+            />
+            <p>
+              <strong>{year}</strong> {note}
+            </p>
+          </li>
+        ))}
+      </ul>
+      <p>
+        <a class="link-arrow" href="/admissions/media/">
+          Press coverage
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--navy" id="lectures" aria-labelledby="lec-h">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Listen · Learn · Inspire</p>
+        <h2 id="lec-h">Brighton Lecture Series</h2>
+        <p>
+          Regular sessions for Secondary and Senior Secondary students, where professionals from many backgrounds offer
+          guidance on careers and life paths, and students keep the questions coming.
+        </p>
+        <a class="btn btn--amber" href="/lecture-series/" data-magnetic>
+          Meet the speakers
+        </a>
+      </div>
+      <p class="ev-big">
+        <span>{lectureSeries.length}</span>
+        speakers so far, from judges and IPS officers to scientists, designers and radio jockeys.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="mindspark" aria-labelledby="ms-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The inter-school festival · since 2014-15</p>
+        <h2 id="ms-h">Mindspark</h2>
+        <p class="lead">
+          Brighton's annual inter-school event: literary, cultural, craft, fine arts, technology and sports
+          competitions, and a platform for students to discover and refine hidden skills. The school with the most
+          points across all events is honoured as Champion School.
+        </p>
+      </div>
+      <h3 class="ms-held">Mindspark 2026-27 was held on 30 and 31 October 2026</h3>
+      <div class="table-scroll">
+        <table class="data-table">
+          <caption class="visually-hidden">Mindspark 2026-27 competitions</caption>
+          <thead>
+            <tr>
+              <th scope="col">Competition</th>
+              <th scope="col">Groups and theme</th>
+              <th scope="col">Day</th>
+            </tr>
+          </thead>
+          <tbody>
+            {mindspark.map(([c, g, d]) => (
+              <tr>
+                <th scope="row">{c}</th>
+                <td>{g}</td>
+                <td>{d}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <ul class="ev-videos" role="list">
+        {videos.mindspark.map(([id, t]) => (
+          <li>
+            <LiteYouTube id={id} title={t} />
+            <p class="small">{t}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--paper2" id="sparkles" aria-labelledby="sp-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">On stage</p>
+        <h2 id="sp-h">Sparkles</h2>
+        <p class="lead">
+          Brighton's cultural function: students perform, anchor, coordinate and run the event themselves.
+        </p>
+      </div>
+      <ul class="ev-videos ev-videos--3" role="list">
+        {videos.sparkles.map(([id, t]) => (
+          <li>
+            <LiteYouTube id={id} title={t} />
+            <p class="small">{t}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="more-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="more-h">More from Brighton</h2>
+      </div>
+      <ul class="ev-videos" role="list">
+        {videos.more.map(([id, t]) => (
+          <li>
+            <LiteYouTube id={id} title={t} />
+            <p class="small">{t}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Related
+    links={[
+      { label: 'Lecture Series', href: '/lecture-series/' },
+      { label: 'Media coverage', href: '/admissions/media/' },
+      { label: 'News', href: '/news/' },
+      { label: 'Rays magazine', href: '/blogs/' },
+    ]}
+  />
+</Page>
+
+<style>
+  .ranks {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
+  }
+  .rank :global(img) {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    display: block;
+    background: var(--c-card);
+  }
+  .rank p {
+    margin: 0.5rem 0 0;
+    color: var(--c-ink-2);
+  }
+  .rank strong {
+    color: var(--c-navy);
+  }
+  .ev-big {
+    font-size: 1.2rem;
+    color: #d5def0;
+    margin: 0;
+  }
+  .ev-big span {
+    display: block;
+    font-size: clamp(5rem, 14vw, 9rem);
+    line-height: 0.9;
+    font-weight: 800;
+    color: var(--c-amber);
+  }
+  .ms-held {
+    margin: 0 0 1rem;
+    font-size: 1.15rem;
+  }
+  .ev-videos {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  }
+  .ev-videos--3 {
+    margin-top: 0;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  }
+  .ev-videos p {
+    margin: 0.5rem 0 0;
+  }
+</style>

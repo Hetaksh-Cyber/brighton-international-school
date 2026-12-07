@@ -1,0 +1,1560 @@
+---
+/**
+ * Home. Authentic Brighton International School information (brightoninternational.in, Dec 2026)
+ * choreographed as a continuous Dark-Luxe & Crisp Editorial website featuring all 10 signature effects:
+ * 1. Clip-path line reveal (hero curtain)
+ * 2. Continuous GPU liquid cursor reveal (aerodynamic droplet wake -> hidden student action photo)
+ * 3. 3D tilted world page fly-through (five stages)
+ * 4. Object click momentum physics arena (life beyond textbooks)
+ * 5. 150,000-particle cursor scatter & disintegration (moments & celebrations)
+ * 6. Velocity-reactive Mac Genie scroll (The Brighton Difference bento)
+ * 7. 3D Prism & Golden Nib spin with mid-turn label swap (Philosophy in action)
+ * 8. Three.js hyperspace tunnel of media assets (campus spaces)
+ * 9. Three.js 3D tilted cylinder carousel (2025-26 monthly calendars)
+ * 10. Scroll-driven agentic cursor build (Robotics & Atal Tinkering Lab)
+ */
+import { getImage } from 'astro:assets';
+import Base from '~/layouts/Base.astro';
+import PageHero from '~/components/PageHero.astro';
+import Photo from '~/components/Photo.astro';
+import LiteYouTube from '~/components/LiteYouTube.astro';
+import Faq from '~/components/Faq.astro';
+import { legacyImage } from '~/lib/images';
+import { site, home, leadership, robotics } from '~/lib/data';
+
+const leaders = ['Principal', 'Vice Principal', 'Head Mistress']
+  .map((role) => leadership.find((p) => p.role === role))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p));
+if (leaders.length !== 3)
+  throw new Error('Home: Principal, Vice Principal and Head Mistress must all be in leadership.yaml.');
+
+const social = [
+  { label: 'Instagram', href: site.social.instagram },
+  { label: 'YouTube', href: site.social.youtube },
+  { label: 'Facebook', href: site.social.facebook },
+  { label: 'X', href: site.social.x },
+].filter((s) => s.href);
+
+const themes = ['Brands', 'Colours', 'Wonders', 'Monuments', 'Scientists'];
+const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+const aotmRaw = [
+  ['2025-04', 'April 2025'],
+  ['2025-05', 'May 2025'],
+  ['2025-06', 'June 2025'],
+  ['2025-07', 'July 2025'],
+  ['2025-08', 'August 2025'],
+  ['2025-09', 'September 2025'],
+  ['2025-10', 'October 2025'],
+  ['2025-11', 'November 2025'],
+  ['2025-12', 'December 2025'],
+  ['2026-01', 'January 2026'],
+  ['2026-02', 'February 2026'],
+  ['2026-03', 'March 2026'],
+].map(([key, month]) => ({ src: `site/aotm-${key}`, title: `Activity of the Month calendar, ${month}`, month: month! }));
+
+const aotm = await Promise.all(
+  aotmRaw.map(async (item) => {
+    const meta = legacyImage(item.src);
+    const full = meta
+      ? (await getImage({ src: meta, width: Math.min(meta.width, 1600), format: 'webp' })).src
+      : '';
+    return { ...item, full };
+  }),
+);
+
+const disintegrateTop = legacyImage('site/campus-assembly');
+const disintegrateRevealMeta = legacyImage('site/makers-fair');
+const disintegrateReveal = disintegrateRevealMeta
+  ? await getImage({ src: disintegrateRevealMeta, width: Math.min(disintegrateRevealMeta.width, 1600), format: 'webp' })
+  : undefined;
+
+const momentumTokens = [
+  { label: 'Atal Tinkering Lab', href: '/curriculum/robotics/' },
+  { label: 'Scratch & Python', href: '/curriculum/primary/' },
+  { label: 'LEGO & Arduino', href: '/curriculum/robotics/' },
+  { label: 'Cricket Academy', href: '/curriculum/sports/#academy' },
+  { label: 'Football Ground', href: '/curriculum/sports/' },
+  { label: 'Basketball Court', href: '/curriculum/sports/' },
+  { label: 'Volleyball', href: '/curriculum/sports/' },
+  { label: 'Boxing Arena', href: '/curriculum/sports/' },
+  { label: 'Music Studio', href: '/infrastructure/' },
+  { label: 'Dance Studio', href: '/infrastructure/' },
+  { label: 'Brighton Kindle', href: '/curriculum/across-brighton/#constants' },
+  { label: 'Makers Fair', href: '/about/#partners-in-progress' },
+  { label: 'Mindspark', href: '/events/#mindspark' },
+  { label: 'Lecture Series', href: '/lecture-series/' },
+];
+
+const roboticsYear = robotics.highlights[0]?.year ?? '2026–27';
+const roboticsWins = robotics.highlights[0]?.items ?? [];
+---
+
+<Base
+  title={site.name}
+  description="Brighton International School, Raipur: a CBSE school from Nursery to Class XII on Baloda Bazar Road, with never more than 30 children in a section. Admissions open for Session 2027–28."
+  kbBoost={1.2}
+>
+  {/* 1. Clip-path thin-line reveal + 2. Continuous GPU liquid cursor droplet reveal */}
+  <div class="hero-stage" data-fx="clipreveal">
+    <PageHero
+      title="Where every child is"
+      accent="known."
+      eyebrow={`CBSE Affiliation No. ${site.affiliationNo} · Est. ${site.established}`}
+      lead={home.hero.tagline}
+      image={home.hero.image}
+      imageAlt={home.hero.alt}
+      revealImage="site/robotics-lab-students"
+      revealAlt=""
+      variant="overlay"
+      fx="ink"
+      cursorHint="REVEAL"
+    >
+      <ul class="hero-facts" role="list">
+        {home.hero.facts.map((f) => (
+          <li>{f}</li>
+        ))}
+      </ul>
+      <div class="btn-row">
+        <a class="btn btn--amber" href="/admissions/" data-magnetic>
+          Apply Now
+        </a>
+        <a class="btn btn--ghost-light" href="/admissions/campus-tour/" data-magnetic>
+          Book a campus tour
+        </a>
+      </div>
+      <div class="hero-dock" slot="bar">
+        <div class="wrap hero-dock__grid">
+          <div class="hero-dock__item">
+            <div>
+              <h2 class="hero-dock__h">Your child's day, as it unfolds</h2>
+              <p>Get to know your child's everyday activity through the Parents' Portal.</p>
+            </div>
+            <a class="btn btn--sm btn--ghost-light" href={site.links.feePortal} rel="noopener" target="_blank">
+              Parents' Portal<span class="visually-hidden"> (opens MyClassboard in a new tab)</span>
+            </a>
+          </div>
+          <div class="hero-dock__item">
+            <div>
+              <h2 class="hero-dock__h">Learn more through our brochure</h2>
+              <p>Everything about Brighton in one PDF, from the school's own website.</p>
+            </div>
+            <a class="btn btn--sm btn--amber" href={site.links.brochure} rel="noopener" target="_blank">
+              Download brochure<span class="visually-hidden"> (PDF, opens in a new tab)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </PageHero>
+  </div>
+
+  {/* 3. 3D tilted world page fly-through of the five Brighton stages */}
+  <section class="section section--navy programmes" data-fx="flythrough" aria-labelledby="programmes-h">
+    <div class="wrap section-head section-head--center">
+      <p class="eyebrow">Nursery to Class XII</p>
+      <h2 id="programmes-h">Programmes offered at Brighton</h2>
+      <p class="lead">A strong foundation for every stage. A brighter tomorrow.</p>
+    </div>
+    <div class="programmes__track" data-fly-track>
+      <div class="programmes__viewport" data-fly-stage>
+        <ol class="programmes__stage wrap" role="list">
+          {home.programmes.map((p) => (
+            <li class="card card--navy card--link programme" data-fly-item>
+              <div class="card__media">
+                <Photo src={p.image} alt={p.alt} widths={[480, 800]} sizes="(min-width: 960px) 34rem, 90vw" />
+              </div>
+              <div class="card__body">
+                <p class="card__kicker">{p.classes}</p>
+                <h3>
+                  <a href={p.href}>{p.name}</a>
+                </h3>
+                <p>{p.text}</p>
+                <span class="more" aria-hidden="true">
+                  Discover {p.name} →
+                </span>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p data-fly-count aria-hidden="true"></p>
+        <div class="fly-nav" role="group" aria-label="Jump to stage" data-kb="skip">
+          {home.programmes.map((p, idx) => (
+            <button
+              type="button"
+              class="fly-nav__btn"
+              data-fly-nav={String(idx)}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+            >
+              <span>0{idx + 1}</span>
+              {p.name}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* 6. Velocity-reactive Mac Genie scroll + crisp editorial Bento */}
+  <section class="section difference" aria-labelledby="difference-h">
+    <div class="wrap split split--wide-right split--top">
+      <div class="difference__photo">
+        <p class="eyebrow">The Brighton Difference</p>
+        <h2 id="difference-h">Six reasons parents choose us</h2>
+        <p class="lead">
+          The best way to judge a school is to walk through it.{' '}
+          <a class="link-arrow" href="/admissions/campus-tour/">
+            Come and see us
+          </a>
+        </p>
+        <div class="frame difference__frame">
+          <Photo
+            src={home.difference.image}
+            alt={home.difference.alt}
+            widths={[480, 800, 1100]}
+            sizes="(min-width: 900px) 42vw, 100vw"
+          />
+        </div>
+      </div>
+      <ol class="diff-bento" role="list" data-fx="genie">
+        {home.difference.items.map((d, idx) => (
+          <li class="bento-card card" data-genie>
+            <div class="card__body">
+              <span class="bento-card__n" aria-hidden="true">
+                0{idx + 1}
+              </span>
+              <h3>{d.title}</h3>
+              <p>{d.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  {/* 7. Three.js 3D Prism & Nib spin with mid-turn label swap */}
+  <section class="section section--obsidian story3d" aria-labelledby="story-h" data-fx="flip3d">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">This is Brighton's philosophy in action</p>
+        <h2 id="story-h">No life skill? We don't do it.</h2>
+      </div>
+
+      <div class="story3d__grid">
+        <div class="story3d__sticky">
+          <div class="story3d__viewport" data-flip-stage>
+            <div class="story3d__hud" aria-hidden="true" data-kb="skip">
+              <span class="story3d__index" data-flip-index>
+                01
+              </span>
+              <div>
+                <p class="story3d__badge" data-flip-badge>
+                  {home.story[0]!.title}
+                </p>
+                <p class="story3d__sub" data-flip-sub>
+                  {home.story[0]!.skill}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <ol class="story3d__list" role="list">
+          {home.story.map((s, i) => (
+            <li
+              class="story3d__item"
+              data-flip-item
+              data-flip-title={s.title}
+              data-flip-skill={s.skill}
+            >
+              <div class="story3d__meta">
+                <span class="story3d__num" aria-hidden="true">0{i + 1}</span>
+                <span class="story3d__tag">Life skill · {s.skill}</span>
+              </div>
+              <h3>{s.title}</h3>
+              <p class="story3d__lead">{s.text}</p>
+              <div class={`story__visual story__visual--${s.visual}`} aria-hidden="true">
+                {s.visual === 'answers' && (
+                  <div class="sv-answers">
+                    {[0, 1, 2].map((k) => (
+                      <div class="sv-sheet">
+                        <span class="sv-sheet__q">Q. What did you see on the way to school?</span>
+                        <span class={`sv-lines sv-lines--${k}`}>
+                          <i />
+                          <i />
+                          <i />
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {s.visual === 'type' && (
+                  <div class="sv-type">
+                    <p class="sv-type__screen">
+                      <span class="sv-type__text">We type.</span>
+                      <span class="sv-type__caret" />
+                    </p>
+                    <div class="sv-keys">
+                      {['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'].map((k) => (
+                        <kbd class={'WETYP'.includes(k) ? 'is-hit' : undefined}>{k}</kbd>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {s.visual === 'craft' && (
+                  <div class="sv-craft">
+                    {['Pastries', 'Candles', 'Diyas'].map((item) => (
+                      <div class="sv-stall">
+                        <span class="sv-stall__item">{item}</span>
+                        <span class="sv-stall__tag">Made, priced and sold by students</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {s.visual === 'syllabus' && (
+                  <div class="sv-syllabus">
+                    <ul role="list">
+                      <li>Canva</li>
+                      <li>Coding</li>
+                      <li>AI</li>
+                    </ul>
+                  </div>
+                )}
+                {s.visual === 'attendance' && (
+                  <div class="sv-roll">
+                    <ul role="list">
+                      {themes.map((t) => (
+                        <li>{t}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {s.visual === 'week' && (
+                  <div class="sv-week">
+                    <ul role="list">
+                      {days.map((d) => (
+                        <li>{d}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="btn-row story__cta">
+        <a class="btn btn--amber" href="/admissions/campus-tour/" data-magnetic>
+          See it for yourself: book a campus tour
+        </a>
+        <a class="btn btn--ghost-light" href="/about/">
+          See Independence Week and Health Week
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {/* 10. Scroll-driven Agentic Cursor Build — Robotics & Atal Tinkering Lab */}
+  <section class="section section--navy robotics-home" id="robotics-spotlight" data-fx="swarm" aria-labelledby="rob-h">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">Robotics · STEM · Atal Tinkering Lab</p>
+          <h2 id="rob-h">Not just learning about the future, building it</h2>
+          <p class="lead">
+            Coding from Class 1, Scratch, Python, LEGO and Arduino in our Atal Tinkering Lab, with competition wins
+            and milestones since 2023.
+          </p>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn--ghost-light btn--sm" data-swarm-rebuild hidden data-kb="skip">
+            Replay agentic build
+          </button>
+          <a class="btn btn--amber btn--sm" href="/curriculum/robotics/" data-magnetic>
+            Explore Robotics
+          </a>
+        </div>
+      </div>
+
+      <ul class="rob-grid" role="list">
+        {roboticsWins.map((win, idx) => (
+          <li class="rob-card" data-build>
+            <span class="rob-card__tag" aria-hidden="true">
+              {roboticsYear} · 0{idx + 1}
+            </span>
+            <p>{win}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {/* 9. Three.js 3D Tilted Cylinder Carousel — 2025-26 Monthly Calendars */}
+  <section class="section aotm-cyl" data-fx="cylinder" aria-labelledby="calendar-h">
+    <div class="wrap split split--wide-left">
+      <div>
+        <p class="eyebrow">Activity of the Month</p>
+        <h2 id="calendar-h">Brighton's co-curricular calendar</h2>
+        <p class="lead">
+          Each month names an Activity of the Month and sets it out for every class, with the holidays and school
+          programmes beside it.
+        </p>
+        <p>
+          SKED is the year-long calendar of syllabus and class activities. Together, these calendars keep a balance
+          between academics and co-curricular learning.
+        </p>
+        <div class="btn-row">
+          <a class="btn" href="/curriculum/sked/" data-magnetic>
+            Open SKED, class by class
+          </a>
+          <button type="button" class="btn btn--ghost btn--sm" data-cyl-prev data-kb="skip">
+            ← Rotate
+          </button>
+          <button type="button" class="btn btn--ghost btn--sm" data-cyl-next data-kb="skip">
+            Rotate →
+          </button>
+        </div>
+      </div>
+      <div class="frame">
+        <Photo
+          src="site/gallery-art-studio"
+          alt="The art studio, where many of the monthly activities take place"
+          widths={[480, 800]}
+          sizes="(min-width: 900px) 40vw, 100vw"
+        />
+      </div>
+    </div>
+
+    <div class="wrap aotm-cyl__wrap">
+      <h3 class="aotm__h">The 2025–26 calendars, month by month</h3>
+      <div class="fx-cyl-stage" data-cyl-stage data-cursor="DRAG"></div>
+      <ul class="cyl-strip" role="list" data-cyl-lightbox>
+        {aotm.map((c) => (
+          <li data-cyl-item>
+            <button type="button" class="cyl-thumb" data-full={c.full} data-caption={c.title} aria-label={`Open ${c.title}`}>
+              <Photo src={c.src} alt={c.title} widths={[300, 500]} sizes="180px" loading="eager" />
+              <span>{c.month}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <dialog class="pg__dialog" aria-label="Calendar viewer" data-cyl-dialog>
+        <figure>
+          <img alt="" />
+          <figcaption></figcaption>
+        </figure>
+        <button type="button" class="pg__nav pg__prev" data-cyl-dstep="-1" aria-label="Previous calendar">
+          ‹
+        </button>
+        <button type="button" class="pg__nav pg__next" data-cyl-dstep="1" aria-label="Next calendar">
+          ›
+        </button>
+        <button type="button" class="pg__close" data-cyl-close aria-label="Close calendar viewer">
+          ×
+        </button>
+      </dialog>
+    </div>
+  </section>
+
+  {/* 4. Object Click Momentum physics arena */}
+  <section class="section section--obsidian momentum-sec" data-fx="momentum" aria-labelledby="beyond-h">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">Studios, Sports & Clubs</p>
+          <h2 id="beyond-h">Life beyond the classroom</h2>
+          <p class="lead">
+            Sports across four acres, dedicated music and dance studios, Brighton Kindle and school festivals.
+          </p>
+        </div>
+        <button type="button" class="btn btn--ghost-light btn--sm" data-momentum-reset data-kb="skip">
+          Scatter & shift colours
+        </button>
+      </div>
+
+      <div class="momentum-arena" data-momentum-arena data-cursor="KNOCK">
+        {momentumTokens.map((t, i) => (
+          <button type="button" class="momentum-pill" data-momentum-item data-skin={String(i % 6)}>
+            {t.label}
+          </button>
+        ))}
+      </div>
+      <ul class="momentum-links" role="list" aria-label="Explore clubs, sports and studios">
+        <li><a class="link-arrow" href="/curriculum/robotics/">Robotics & ATL</a></li>
+        <li><a class="link-arrow" href="/curriculum/sports/">Sports & Cricket Academy</a></li>
+        <li><a class="link-arrow" href="/curriculum/across-brighton/#constants">Brighton Kindle</a></li>
+        <li><a class="link-arrow" href="/events/#mindspark">Mindspark Festival</a></li>
+        <li><a class="link-arrow" href="/lecture-series/">Lecture Series</a></li>
+      </ul>
+    </div>
+  </section>
+
+  {/* 8. Three.js Hyperspace Tunnel of Media Assets — Campus Tour */}
+  <section class="section section--navy tunnel-sec" data-fx="tunnel" data-cursor="WARP" aria-labelledby="tour-h">
+    <div class="tunnel-sec__stage" data-tunnel-stage>
+      <div class="wrap tunnel-sec__content">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow">Campus</p>
+            <h2 id="tour-h">Take a tour of the Brighton campus</h2>
+            <p class="lead">
+              Thoughtfully designed to spark curiosity, our spaces embrace the modern role of technology in education
+              while encouraging everyday exploration, movement and joy.
+            </p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn--amber" href="/admissions/campus-tour/" data-magnetic>
+              Take a campus tour
+            </a>
+            <a class="btn btn--ghost-light" href="/infrastructure/">
+              All campus facilities
+            </a>
+          </div>
+        </div>
+
+        <ul class="tunnel-cards" role="list">
+          {home.tour.map((t) => (
+            <li class="tunnel-card">
+              <div class="tunnel-card__media">
+                <Photo
+                  src={t.image}
+                  alt={t.alt}
+                  widths={[400, 700]}
+                  sizes="(min-width: 900px) 22vw, 50vw"
+                  loading="eager"
+                />
+              </div>
+              <span class="tunnel-card__title">{t.title}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {/* 5. 150,000-Particle Cursor Scatter & Disintegration + Behind the Scenes & Films */}
+  <section class="section bts-sec" aria-labelledby="bts-h">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">Behind the Scenes</p>
+          <h2 id="bts-h">Step inside a Brighton day</h2>
+          <p class="lead">Unfiltered, hands-on and full of joy.</p>
+        </div>
+        <a class="btn btn--ghost" href="/events/">
+          Events & celebrations
+        </a>
+      </div>
+
+      {disintegrateTop && disintegrateReveal && (
+        <div class="dust-showcase" data-fx="disintegrate" data-cursor="SCATTER">
+          <div class="dust-showcase__media" data-fx-media>
+            <img
+              src={disintegrateReveal.src}
+              alt=""
+              width={disintegrateReveal.attributes.width}
+              height={disintegrateReveal.attributes.height}
+              loading="eager"
+              data-fx-reveal
+            />
+            <Photo
+              src="site/campus-assembly"
+              alt="Morning assembly and student life at Brighton"
+              widths={[800, 1400]}
+              sizes="(min-width: 960px) 85vw, 100vw"
+              loading="eager"
+              class="ph__img"
+            />
+          </div>
+          <div class="dust-showcase__cap" aria-hidden="true" data-kb="skip">
+            <span>Morning Assembly · Makers Fair · Sparkles</span>
+          </div>
+        </div>
+      )}
+
+      <ul class="bts-feature" role="list">
+        {home.behindTheScenes.map((b) => (
+          <li class="card card--link">
+            <div class="card__media">
+              <Photo src={b.image} alt={b.alt} widths={[400, 700]} sizes="(min-width: 960px) 45vw, 100vw" />
+            </div>
+            <div class="card__body">
+              <h3>{b.title}</h3>
+              <p>{b.text}</p>
+              <a class="more" href={b.href}>
+                {b.cta} <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <div class="videos-wrap">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow">Inside Brighton</p>
+            <h3 class="videos-wrap__h">See the school, hear the parents</h3>
+          </div>
+          <a class="btn btn--ghost btn--sm" href="/admissions/parents-speak/">
+            Hear more parents
+          </a>
+        </div>
+        <div class="grid grid-2">
+          {home.videos.map((v) => (
+            <figure class="video">
+              <LiteYouTube id={v.id} title={v.title} />
+              <figcaption>{v.title}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Leadership */}
+  <section class="section section--paper2" aria-labelledby="leaders-h" data-kb="skip">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">Leadership</p>
+          <h2 id="leaders-h">The people who lead Brighton</h2>
+          <p class="lead">Principal, Vice Principal and Head Mistress.</p>
+        </div>
+        <a class="btn btn--ghost" href="/about/management/">
+          Meet the leadership
+        </a>
+      </div>
+      <ul class="grid grid-3 leaders" role="list">
+        {leaders.map((p) => (
+          <li class="card card--link leader">
+            <div class="card__media leader__photo">
+              {p.photo && (
+                <Photo
+                  src={p.photo}
+                  alt={`${p.name}, ${p.role}`}
+                  widths={[400, 600]}
+                  sizes="(min-width: 960px) 30vw, 100vw"
+                />
+              )}
+            </div>
+            <div class="card__body">
+              <h3>
+                <a href={`/about/management/#${p.role.toLowerCase().replaceAll(' ', '-')}`}>{p.name}</a>
+              </h3>
+              <p class="card__kicker">{p.role}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {/* Alumni */}
+  <section class="section section--obsidian" aria-labelledby="alumni-h">
+    <div class="wrap">
+      <div class="alumni">
+        <div class="alumni__photo">
+          <Photo
+            src="site/infrastructure-hero"
+            alt="Aerial view of the Brighton International School campus"
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 900px) 50vw, 100vw"
+          />
+        </div>
+        <div class="alumni__text">
+          <p class="eyebrow">Brighton Alumni</p>
+          <h2 id="alumni-h">Connect, contribute and grow</h2>
+          <p>Brighton's former students can register, stay in touch and help the children who come after them.</p>
+          <div class="btn-row">
+            <a class="btn btn--amber" href="/alumni/" data-magnetic>
+              Open the alumni page
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Follow Brighton */}
+  <section class="section section--paper2" aria-labelledby="follow-h">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">Follow Brighton</p>
+          <h2 id="follow-h">School life, as it happens</h2>
+          <p class="lead">Rays, the writing journal, robotics and the lecture series are all worth a look.</p>
+        </div>
+        <ul class="social" role="list" aria-label="Brighton on social media">
+          {social.map((s) => (
+            <li>
+              <a href={s.href} rel="noopener" target="_blank">
+                {s.label}
+                <span class="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <ul class="follow-split" role="list">
+        {home.follow.map((f) => (
+          <li class="card card--link">
+            <div class="card__media">
+              <Photo src={f.image} alt={f.alt} widths={[400, 700]} sizes="(min-width: 960px) 45vw, 100vw" />
+            </div>
+            <div class="card__body">
+              <h3>
+                <a href={f.href}>{f.title}</a>
+              </h3>
+              <p>{f.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Faq items={home.faq.map((f) => [f.q, f.a] as [string, string])} />
+</Base>
+
+<script>
+  // Tag tunnel images for Three.js media corridor
+  document.querySelectorAll<HTMLImageElement>('.tunnel-card__media img').forEach((img) => {
+    img.dataset['tunnelImg'] = '1';
+  });
+
+  // Accessible lightbox for the 2025-26 calendars (linked to both the 3D cylinder and thumbnail strip)
+  const root = document.querySelector<HTMLElement>('[data-cyl-lightbox]');
+  const dialog = document.querySelector<HTMLDialogElement>('[data-cyl-dialog]');
+  if (root && dialog) {
+    const img = dialog.querySelector('img')!;
+    const cap = dialog.querySelector('figcaption')!;
+    const items = [...root.querySelectorAll<HTMLButtonElement>('[data-full]')];
+    let index = 0;
+    const show = (i: number) => {
+      if (!items.length) return;
+      index = (i + items.length) % items.length;
+      const b = items[index]!;
+      img.src = b.dataset['full']!;
+      img.alt = b.dataset['caption'] ?? '';
+      cap.textContent = `${b.dataset['caption'] ?? ''} (${index + 1} of ${items.length})`;
+    };
+    root.addEventListener('click', (e) => {
+      const t = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-full]');
+      if (t) {
+        show(items.indexOf(t));
+        dialog.showModal();
+      }
+    });
+    dialog
+      .querySelectorAll<HTMLButtonElement>('[data-cyl-dstep]')
+      .forEach((b) => b.addEventListener('click', () => show(index + Number(b.dataset['cylDstep']))));
+    dialog.querySelector('[data-cyl-close]')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') show(index + 1);
+      if (e.key === 'ArrowLeft') show(index - 1);
+    });
+  }
+</script>
+
+<style>
+  .hero-facts {
+    list-style: none;
+    padding: 0;
+    margin: 0.4rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1.25rem;
+    font-size: 0.95rem;
+    color: #e2e8f0;
+  }
+  .hero-facts li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .hero-facts li::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--c-amber);
+  }
+  .hero-dock {
+    background: var(--c-obsidian);
+    border-top: 1px solid rgb(255 255 255 / 0.12);
+    border-bottom: 1px solid rgb(255 255 255 / 0.12);
+  }
+  .hero-dock__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  }
+  .hero-dock__item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 0;
+    color: #e2e8f0;
+  }
+  @media (min-width: 820px) {
+    .hero-dock__item:first-child {
+      padding-right: 2rem;
+      border-right: 1px solid rgb(255 255 255 / 0.1);
+    }
+    .hero-dock__item:last-child {
+      padding-left: 2rem;
+    }
+  }
+  .hero-dock__h {
+    font-size: 1rem;
+    color: #ffffff;
+    margin: 0 0 0.2rem;
+  }
+  .hero-dock__item p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #cbd5e1;
+    max-width: 42ch;
+  }
+
+  /* 3D Fly-through stage */
+  .programmes {
+    overflow-x: clip;
+  }
+  .fly-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+    margin-top: 1.4rem;
+  }
+  .fly-nav__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid rgb(255 255 255 / 0.18);
+    background: rgb(255 255 255 / 0.05);
+    color: #e2e8f0;
+    font: 550 0.86rem/1.2 var(--font-sans);
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      border-color 0.2s,
+      color 0.2s;
+  }
+  .fly-nav__btn span {
+    color: var(--c-amber);
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+  }
+  .fly-nav__btn[aria-pressed='true'] {
+    background: var(--c-amber);
+    border-color: var(--c-amber);
+    color: var(--c-obsidian);
+    font-weight: 700;
+  }
+  .fly-nav__btn[aria-pressed='true'] span {
+    color: var(--c-obsidian);
+  }
+  .programmes__stage {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto;
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  }
+  .programme .more {
+    margin-top: auto;
+    padding-top: 0.6rem;
+    font-weight: 650;
+    color: var(--c-amber);
+  }
+
+  /* Difference Bento + Genie */
+  .difference__frame {
+    margin-top: 1.5rem;
+  }
+  .diff-bento {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  }
+  .bento-card__n {
+    font-size: 0.78rem;
+    font-weight: 750;
+    letter-spacing: 0.12em;
+    color: var(--c-amber-deep);
+    font-variant-numeric: tabular-nums;
+  }
+  .bento-card h3 {
+    color: var(--c-navy-deep);
+  }
+  .bento-card p {
+    color: var(--c-ink-2);
+  }
+
+  /* 3D Prism Flip */
+  .story3d__grid {
+    display: grid;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+  @media (max-width: 959px) {
+    .story3d__sticky {
+      position: sticky;
+      top: calc(var(--header-h) + 0.75rem);
+      z-index: 4;
+    }
+    .story3d__viewport {
+      min-height: 220px;
+      height: 220px;
+    }
+  }
+  @media (min-width: 960px) {
+    .story3d__grid {
+      grid-template-columns: 0.9fr 1.1fr;
+    }
+    .story3d__sticky {
+      position: sticky;
+      top: calc(var(--header-h) + 2.5rem);
+    }
+  }
+  .story3d__viewport {
+    position: relative;
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--c-border-dark);
+    background:
+      radial-gradient(70% 60% at 50% 42%, rgb(31 143 214 / 0.24), transparent 70%),
+      linear-gradient(160deg, #0b1b3a, #050b18);
+    min-height: 430px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+  .story3d__hud {
+    position: absolute;
+    inset: auto 1.25rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 1.15rem;
+    border-radius: var(--radius);
+    background: rgb(5 11 24 / 0.84);
+    border: 1px solid rgb(255 255 255 / 0.16);
+    backdrop-filter: blur(12px);
+  }
+  .story3d__index {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--c-amber);
+    font-variant-numeric: tabular-nums;
+  }
+  .story3d__badge {
+    margin: 0;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 1.02rem;
+  }
+  .story3d__sub {
+    margin: 0.15rem 0 0;
+    font-size: 0.84rem;
+    color: var(--c-sky-bright);
+  }
+  .story3d__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1.5rem;
+  }
+  .story3d__item {
+    padding: clamp(1.4rem, 3vw, 2.2rem);
+    border-radius: var(--radius-xl);
+    border: 1px solid rgb(255 255 255 / 0.12);
+    background: rgb(11 23 46 / 0.72);
+    transition:
+      border-color 0.3s,
+      background-color 0.3s;
+  }
+  .story3d__item.is-active {
+    border-color: rgb(245 165 36 / 0.55);
+    background: rgb(15 32 64 / 0.92);
+  }
+  .story3d__meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .story3d__num {
+    font-weight: 800;
+    color: var(--c-amber);
+    font-variant-numeric: tabular-nums;
+  }
+  .story3d__tag {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--c-sky-bright);
+    letter-spacing: 0.04em;
+  }
+  .story3d__lead {
+    color: #cbd5e1;
+    font-size: 1.05rem;
+  }
+  .story__visual {
+    margin-top: 1.1rem;
+    padding: 1rem;
+    border-radius: var(--radius);
+    background: rgb(5 11 24 / 0.65);
+    border: 1px solid rgb(255 255 255 / 0.08);
+  }
+  .story__cta {
+    margin-top: 2.5rem;
+  }
+
+  /* Story Visual micro-components */
+  .sv-answers {
+    display: grid;
+    gap: 0.55rem;
+  }
+  .sv-sheet {
+    padding: 0.65rem 0.85rem;
+    border-radius: 8px;
+    background: rgb(255 255 255 / 0.05);
+  }
+  .sv-sheet__q {
+    display: block;
+    font-size: 0.74rem;
+    color: #cbd5e1;
+    margin-bottom: 0.35rem;
+  }
+  .sv-lines {
+    display: grid;
+    gap: 0.25rem;
+  }
+  .sv-lines i {
+    display: block;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--c-sky-bright);
+    opacity: 0.7;
+  }
+  .sv-lines--0 i:nth-child(1) {
+    width: 88%;
+  }
+  .sv-lines--0 i:nth-child(2) {
+    width: 62%;
+  }
+  .sv-lines--0 i:nth-child(3) {
+    width: 74%;
+  }
+  .sv-lines--1 i:nth-child(1) {
+    width: 55%;
+  }
+  .sv-lines--1 i:nth-child(2) {
+    width: 94%;
+  }
+  .sv-lines--1 i:nth-child(3) {
+    width: 44%;
+  }
+  .sv-lines--2 i:nth-child(1) {
+    width: 82%;
+  }
+  .sv-lines--2 i:nth-child(2) {
+    width: 84%;
+  }
+  .sv-lines--2 i:nth-child(3) {
+    width: 66%;
+    background: var(--c-amber);
+  }
+  .sv-type__screen {
+    margin: 0 0 0.75rem;
+    font:
+      650 1.4rem/1.2 ui-monospace,
+      Menlo,
+      monospace;
+    color: #fff;
+    text-align: center;
+  }
+  .sv-type__caret {
+    display: inline-block;
+    width: 0.08em;
+    height: 1em;
+    margin-left: 0.08em;
+    vertical-align: -0.12em;
+    background: var(--c-amber);
+  }
+  .sv-keys {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 0.25rem;
+  }
+  .sv-keys kbd {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border-radius: 6px;
+    background: rgb(255 255 255 / 0.08);
+    font: 600 0.75rem/1 var(--font-sans);
+    color: #cbd5e1;
+  }
+  .sv-keys kbd.is-hit {
+    background: rgb(245 165 36 / 0.24);
+    color: var(--c-amber);
+  }
+  .sv-craft {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .sv-stall {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.65rem 0.9rem;
+    border-radius: 8px;
+    background: rgb(255 255 255 / 0.06);
+    border-left: 3px solid var(--c-amber);
+  }
+  .sv-stall__item {
+    font-weight: 700;
+    color: #fff;
+  }
+  .sv-stall__tag {
+    font-size: 0.76rem;
+    color: #cbd5e1;
+  }
+  .sv-syllabus ul,
+  .sv-roll ul,
+  .sv-week ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+  }
+  .sv-syllabus li {
+    padding: 0.55rem 1.1rem;
+    border-radius: 10px;
+    font-weight: 700;
+    color: var(--c-night);
+    background: var(--c-amber);
+  }
+  .sv-syllabus li:nth-child(2) {
+    background: var(--c-sky-bright);
+  }
+  .sv-syllabus li:nth-child(3) {
+    background: #fff;
+  }
+  .sv-roll li {
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid rgb(255 255 255 / 0.24);
+    font-weight: 600;
+    font-size: 0.88rem;
+  }
+  .sv-roll li:first-child {
+    background: var(--c-amber);
+    color: var(--c-night);
+    border-color: var(--c-amber);
+  }
+  .sv-week li {
+    flex: 1;
+    padding: 0.6rem 0.25rem;
+    text-align: center;
+    border-radius: 8px;
+    background: rgb(245 165 36 / 0.9);
+    color: var(--c-night);
+    font-weight: 700;
+    font-size: 0.78rem;
+  }
+
+  /* Robotics Agentic Build */
+  .rob-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.9rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+  }
+  .rob-card {
+    padding: 1.25rem 1.35rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid rgb(255 255 255 / 0.14);
+    background: rgb(11 23 46 / 0.78);
+    color: #f8fafc;
+  }
+  .rob-card__tag {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--c-amber);
+    margin-bottom: 0.45rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .rob-card p {
+    margin: 0;
+    font-weight: 550;
+  }
+
+  /* 3D Cylinder Calendar Carousel */
+  .aotm-cyl__wrap {
+    margin-top: clamp(2.2rem, 5vw, 3.5rem);
+  }
+  .aotm__h {
+    margin: 0 0 1rem;
+    font-size: 1.2rem;
+  }
+  .cyl-strip {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+    gap: 0.65rem;
+  }
+  .cyl-thumb {
+    width: 100%;
+    padding: 0.4rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--c-line);
+    background: var(--c-card);
+    cursor: pointer;
+    text-align: center;
+    transition:
+      border-color 0.2s,
+      transform 0.2s;
+  }
+  .cyl-thumb:hover {
+    border-color: var(--c-navy);
+    transform: translateY(-2px);
+  }
+  .cyl-thumb :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 0.35rem;
+  }
+  .cyl-thumb span {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 650;
+    color: var(--c-navy-deep);
+  }
+
+  /* Object Click Momentum */
+  .momentum-arena {
+    position: relative;
+    min-height: 360px;
+    border-radius: var(--radius-xl);
+    border: 1px solid rgb(255 255 255 / 0.14);
+    background:
+      radial-gradient(60% 60% at 50% 50%, rgb(31 143 214 / 0.16), transparent 70%),
+      rgb(7 18 38 / 0.9);
+    padding: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-content: center;
+    justify-content: center;
+  }
+  .momentum-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.7rem 1.2rem;
+    border-radius: 999px;
+    border: 1.5px solid rgb(255 255 255 / 0.22);
+    background: rgb(255 255 255 / 0.08);
+    color: #fff;
+    font: 650 0.96rem/1.2 var(--font-sans);
+    white-space: nowrap;
+  }
+  .momentum-links {
+    list-style: none;
+    padding: 0;
+    margin: 1.4rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 1.75rem;
+  }
+  .momentum-links a {
+    font-size: 0.92rem;
+    color: #cbd5e1;
+  }
+
+  /* Campus Hyperspace Media Tunnel */
+  .tunnel-sec {
+    padding: 0;
+  }
+  .tunnel-sec__stage {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(4.5rem, 9vw, 8rem);
+    background: var(--c-obsidian);
+  }
+  .tunnel-sec__content {
+    position: relative;
+    z-index: 2;
+  }
+  .tunnel-sec__content .section-head {
+    padding: 1.5rem 1.75rem;
+    border-radius: var(--radius-xl);
+    background: radial-gradient(110% 100% at 20% 20%, rgb(5 11 24 / 0.86), rgb(5 11 24 / 0.68));
+    border: 1px solid rgb(255 255 255 / 0.12);
+    backdrop-filter: blur(8px);
+  }
+  .tunnel-cards {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+    display: grid;
+    gap: 0.85rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
+  }
+  .tunnel-card {
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: rgb(7 18 38 / 0.82);
+    border: 1px solid rgb(255 255 255 / 0.16);
+    backdrop-filter: blur(8px);
+  }
+  .tunnel-card__media :global(img) {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+  .tunnel-card__title {
+    display: block;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #f8fafc;
+  }
+
+  /* 150k Particle Disintegration Showcase */
+  .dust-showcase {
+    position: relative;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    aspect-ratio: 16 / 7;
+    min-height: 280px;
+    margin-bottom: 2rem;
+    background: var(--c-obsidian);
+    box-shadow: var(--shadow-lg);
+  }
+  .dust-showcase__media {
+    position: absolute;
+    inset: 0;
+  }
+  .dust-showcase__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .dust-showcase__cap {
+    position: absolute;
+    left: 1.25rem;
+    bottom: 1.15rem;
+    z-index: 3;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    background: rgb(5 11 24 / 0.78);
+    border: 1px solid rgb(255 255 255 / 0.18);
+    color: #f8fafc;
+    font-size: 0.82rem;
+    font-weight: 600;
+    pointer-events: none;
+  }
+  .bts-feature,
+  .follow-split {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 3rem;
+    display: grid;
+    gap: clamp(1rem, 2.2vw, 1.75rem);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  }
+  .follow-split {
+    margin-bottom: 0;
+  }
+  @media (min-width: 960px) {
+    .bts-feature {
+      grid-template-columns: 1.25fr 1fr;
+    }
+    .bts-feature > li:first-child {
+      grid-row: span 2;
+    }
+    .bts-feature > li:first-child .card__media {
+      aspect-ratio: 16 / 11;
+    }
+    .bts-feature > li:not(:first-child) {
+      flex-direction: row;
+    }
+    .bts-feature > li:not(:first-child) .card__media {
+      width: 42%;
+      aspect-ratio: auto;
+    }
+    .follow-split {
+      grid-template-columns: 1fr 1fr;
+    }
+    .follow-split > li:last-child {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      align-items: center;
+    }
+    .follow-split > li:last-child .card__media {
+      width: 46%;
+      aspect-ratio: 16 / 9;
+    }
+  }
+  .videos-wrap__h {
+    font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+    margin: 0;
+  }
+  .video {
+    margin: 0;
+  }
+  .video figcaption {
+    margin-top: 0.6rem;
+    font-weight: 600;
+  }
+
+  /* Leadership, Alumni, Social */
+  .leaders {
+    list-style: none;
+    padding: 0;
+  }
+  .leader__photo {
+    aspect-ratio: 4 / 4.4;
+  }
+  .leader__photo :global(img) {
+    object-position: 50% 20%;
+  }
+  .alumni {
+    display: grid;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    background: rgb(11 23 46 / 0.9);
+    border: 1px solid var(--c-border-dark);
+    color: #e2e8f0;
+  }
+  .alumni h2 {
+    color: #fff;
+  }
+  .alumni__photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    aspect-ratio: 16 / 10;
+  }
+  .alumni__text {
+    padding: clamp(1.75rem, 4vw, 3.25rem);
+    align-self: center;
+  }
+  @media (min-width: 900px) {
+    .alumni {
+      grid-template-columns: 1fr 1fr;
+    }
+    .alumni__photo :global(img) {
+      aspect-ratio: auto;
+    }
+  }
+  .social {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .social a {
+    display: inline-block;
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--c-line-2);
+    background: var(--c-card);
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--c-navy);
+    transition:
+      background 0.2s,
+      border-color 0.2s;
+  }
+  .social a:hover,
+  .social a:focus-visible {
+    background: var(--c-sky-tint);
+    border-color: var(--c-sky);
+  }
+
+  /* Dialog shared with PhotoGrid */
+  .pg__dialog {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    max-width: 96vw;
+    max-height: 94vh;
+    overflow: visible;
+  }
+  .pg__dialog::backdrop {
+    background: rgb(5 12 24 / 0.9);
+  }
+  .pg__dialog figure {
+    margin: 0;
+  }
+  .pg__dialog img {
+    max-width: 92vw;
+    max-height: 82vh;
+    width: auto;
+    border-radius: var(--radius-sm);
+  }
+  .pg__dialog figcaption {
+    color: #fff;
+    text-align: center;
+    padding-top: 0.75rem;
+  }
+  .pg__nav,
+  .pg__close {
+    position: fixed;
+    border: 0;
+    background: rgb(255 255 255 / 0.14);
+    color: #fff;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .pg__nav:hover,
+  .pg__close:hover {
+    background: rgb(255 255 255 / 0.3);
+  }
+  .pg__prev {
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .pg__next {
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .pg__close {
+    right: 1rem;
+    top: 1rem;
+  }
+</style>

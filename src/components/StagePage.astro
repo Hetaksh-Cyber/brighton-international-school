@@ -1,0 +1,126 @@
+---
+/**
+ * One curriculum stage (Pre-Primary to Senior Secondary). Each stage page passes its own content as data;
+ * this lays it out the same way every time, so the five stages read as one programme:
+ * hero, the stage's own sections, the enquiry form, the school week, SKED, questions and related pages.
+ *
+ * Section kinds:
+ * - cards: a grid of subjects or areas that assemble as they scroll in (genie effect)
+ * - steps: a numbered sequence with a line that draws through it (path effect)
+ * - split: a photo beside text and an optional list
+ * - panel: a navy band with text and optional tags
+ * - videos: YouTube videos that load only when played
+ */
+import Page from '~/layouts/Page.astro';
+import Photo from '~/components/Photo.astro';
+import StageBlocks from '~/components/StageBlocks.astro';
+import EnquiryForm from '~/components/EnquiryForm.astro';
+import WeekFacts from '~/components/WeekFacts.astro';
+import Faq from '~/components/Faq.astro';
+import Related from '~/components/Related.astro';
+import type { StageBlock } from '~/lib/stages';
+
+interface Props {
+  title: string;
+  heading: string;
+  accent: string;
+  eyebrow: string;
+  description: string;
+  lead: string;
+  image: string;
+  imageAlt: string;
+  jump: { label: string; href: string }[];
+  blocks: StageBlock[];
+  enquiry: { heading: string; lead: string };
+  week: { heading: string; intro: string; facts: [string, string][] };
+  sked?: boolean;
+  faq: [string, string][];
+  related: { label: string; href: string }[];
+}
+const p = Astro.props;
+---
+
+<Page
+  title={p.title}
+  heading={p.heading}
+  accent={p.accent}
+  eyebrow={p.eyebrow}
+  description={p.description}
+  lead={p.lead}
+  image={p.image}
+  imageAlt={p.imageAlt}
+  jump={p.jump}
+  kbBoost={1.2}
+>
+  <div class="btn-row" slot="hero">
+    <a class="btn btn--amber" href="#enquire" data-magnetic>
+      Enquire now
+    </a>
+    <a class="btn btn--ghost" href="/admissions/">
+      Admission 2027-28
+    </a>
+  </div>
+
+  <StageBlocks blocks={p.blocks} />
+
+  <slot />
+
+  <section class="section" id="enquire" aria-labelledby="enquire-h" data-kb="skip">
+    <div class="wrap split split--top">
+      <div>
+        <p class="eyebrow">Admissions enquiry</p>
+        <h2 id="enquire-h">{p.enquiry.heading}</h2>
+        <p>{p.enquiry.lead}</p>
+        <p>
+          <a class="link-arrow" href="/admissions/#procedure">
+            See the admission procedure
+          </a>
+        </p>
+      </div>
+      <div class="panel">
+        <EnquiryForm id="stage-enquiry" compact />
+      </div>
+    </div>
+  </section>
+
+  <WeekFacts heading={p.week.heading} intro={p.week.intro} facts={p.week.facts} id="day" />
+
+  {p.sked && (
+    <section class="section" id="sked" aria-labelledby="sked-h">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">A systematic calendar</p>
+          <h2 id="sked-h">SKED</h2>
+          <p>
+            SKED is Brighton's year-long calendar for every class. It lays out the syllabus and the activities of the
+            year, and it weaves in values such as empathy, patriotism, teamwork, courage, saving and conservation. With
+            the year planned this way, academic work and co-curricular learning stay in balance, and children can see
+            the road ahead.
+          </p>
+          <a class="btn btn--ghost" href="/curriculum/sked/">
+            See the SKED calendars
+          </a>
+        </div>
+        <figure class="stage-photo">
+          <Photo src="site/aotm-2025-07" alt="An Activity of the Month calendar from the 2025–26 SKED" />
+        </figure>
+      </div>
+    </section>
+  )}
+
+  <Faq items={p.faq} />
+
+  <Related links={p.related} />
+</Page>
+
+<style>
+  .stage-photo {
+    margin: 0;
+  }
+  .stage-photo :global(img) {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+    display: block;
+  }
+</style>

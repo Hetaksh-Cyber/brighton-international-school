@@ -1,0 +1,73 @@
+---
+import Page from '~/layouts/Page.astro';
+import { getNotices, formatDate } from '~/lib/posts';
+const notices = await getNotices();
+---
+
+<Page
+  title="Notices"
+  description="Current notices and circulars for parents and students of Brighton International School, Raipur."
+  heading="Notices"
+  accent="for parents"
+  eyebrow="Events"
+  lead="Circulars and announcements for parents, students and applicants."
+>
+  <section class="section">
+    <div class="wrap wrap--narrow">
+      {notices.length === 0 ? (
+        <p>There are no current notices.</p>
+      ) : (
+        <ul class="notices" role="list">
+          {notices.map((n) => (
+            <li class:list={['notice', { 'notice--pinned': n.data.pinned }]}>
+              <div class="notice__meta small">
+                <time datetime={n.data.date.toISOString()}>{formatDate(n.data.date)}</time>
+                <span class="tag">{n.data.audience}</span>
+                {n.data.pinned && <span class="tag tag--red">Important</span>}
+              </div>
+              <h2>
+                <a href={`/notices/${n.id}/`}>{n.data.title}</a>
+              </h2>
+              <p class="muted">{n.data.summary}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+</Page>
+<style>
+  .notices {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  .notice {
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.4rem;
+    background: var(--c-card);
+  }
+  .notice--pinned {
+    border-left: 5px solid var(--c-red);
+  }
+  .notice h2 {
+    font-family: var(--font-sans);
+    font-size: 1.2rem;
+    margin: 0.4rem 0;
+  }
+  .notice h2 a {
+    text-decoration: none;
+  }
+  .notice p {
+    margin: 0;
+  }
+  .notice__meta {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    color: var(--c-ink-2);
+  }
+</style>

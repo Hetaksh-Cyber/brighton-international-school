@@ -1,0 +1,69 @@
+---
+/** Board of Advisors. From brightoninternational.in/about/board (relaunched site, Dec 2026). */
+import Page from '~/layouts/Page.astro';
+import Related from '~/components/Related.astro';
+import { advisors } from '~/lib/data';
+
+const initials = (name: string) =>
+  name
+    .replace(/^(Mr|Mrs|Ms|Dr)\.?\s+/, '')
+    .split(/\s+/)
+    .map((w) => w[0])
+    .join('')
+    .slice(0, 2);
+---
+
+<Page
+  title="Board of Advisors"
+  heading="The think"
+  accent="tank"
+  eyebrow="Board of Advisors"
+  description="The Board of Advisors of Brighton International School, Raipur: experts in media, marketing, technology, education and HR."
+  lead="Our advisors meet the management regularly, formally and informally, helping Brighton keep growing."
+  variant="dark"
+>
+  <section class="section" aria-label="Advisors" data-fx="genie">
+    <ul class="wrap grid grid-3 advisors" role="list">
+      {advisors.map((a) => (
+        <li class="card advisor" data-genie>
+          <div class="card__body">
+            <span class="advisor__mono" aria-hidden="true">
+              {initials(a.name)}
+            </span>
+            <p class="card__kicker">{a.field}</p>
+            <h2 class="advisor__name">{a.name}</h2>
+            <p>{a.bio}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <Related
+    links={[
+      { label: 'Management', href: '/about/management/', note: 'The people who run Brighton day to day' },
+      { label: 'The School', href: '/about/', note: 'Our history, vision and the Brighton Way' },
+    ]}
+  />
+</Page>
+
+<style>
+  .advisors {
+    list-style: none;
+    padding: 0;
+  }
+  .advisor__mono {
+    width: 3.4rem;
+    height: 3.4rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--c-navy);
+    color: var(--c-amber);
+    font-weight: 750;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.4rem;
+  }
+  .advisor__name {
+    font-size: 1.3rem;
+  }
+</style>

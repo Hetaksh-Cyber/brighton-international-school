@@ -1,0 +1,423 @@
+---
+/** Sports at Brighton, the Cricket Academy and the Summer Sports Camp. From brightoninternational.in/curriculum/sports
+ * (relaunched site, Dec 2026). Fixed from the school's page: the camp contact number was plain text (now tap to call
+ * or WhatsApp); the Cricket Academy had no way to enquire (now it has); the camp dates carry no year on the school's
+ * site, so this page says they are the most recent published dates. */
+import Page from '~/layouts/Page.astro';
+import PhotoGrid from '~/components/PhotoGrid.astro';
+import Related from '~/components/Related.astro';
+import { site } from '~/lib/data';
+
+const sports = [
+  { src: 'site/sport-cricket', title: 'Cricket' },
+  { src: 'site/sport-football', title: 'Football' },
+  { src: 'site/sport-volleyball', title: 'Volleyball' },
+  { src: 'site/sport-basketball', title: 'Basketball' },
+  { src: 'site/sport-boxing', title: 'Boxing' },
+  { src: 'site/sport-multiplay', title: 'Outdoor multiplay' },
+];
+const academyFacts: [string, string][] = [
+  ['Who', 'Boys and girls aged 5 to 19'],
+  ['Timings', '4:00 pm to 6:00 pm'],
+  ['Days', 'Tuesday, Wednesday, Thursday, Saturday and Sunday'],
+  ['Venue', 'The 4-acre ground at Brighton'],
+  ['Fee', '₹7,000 for 3 months'],
+];
+const why = [
+  'Coaches with professional cricket experience',
+  'Training in every part of the game',
+  'Physical fitness, technique and game awareness',
+  'A safe, supportive place to learn',
+  'Competitive match play and performance reviews',
+];
+const camp = [
+  {
+    sport: 'Cricket',
+    ages: '5 to 19',
+    fee: '₹3,500',
+    coaches: [
+      'Sanjeev Prasad, mentor: former Ranji Trophy player, BCCI/NCA Level I',
+      'Pooja Dhusiya: former CSCS player, CSCS panel umpire',
+      'Kajal Meshram: former CSCS player, BCCI Level 1 coach',
+    ],
+  },
+  {
+    sport: 'Football',
+    ages: '14 to 19',
+    fee: '₹2,500',
+    coaches: ['Madhur Deshpande: AIFF D and E licences, junior assistant coach, DFA Raipur'],
+  },
+  {
+    sport: 'Volleyball',
+    ages: '10 to 19',
+    fee: '₹2,500',
+    coaches: ['Sunil Nayak: NIS certified (NSNIS Patiala), national gold medallist, SGFI referee'],
+  },
+];
+const coach = { name: 'Mr Sanjeev Prasad', number: '+91 98278 84519', tel: '+919827884519', wa: '919827884519' };
+const academyMail = `mailto:${site.emails[0]!.address}?subject=${encodeURIComponent('Brighton Cricket Academy enquiry')}`;
+---
+
+<Page
+  title="Sports, Cricket Academy and Summer Camp"
+  heading="Sports"
+  accent="at Brighton"
+  eyebrow="Fitness, teams and talent"
+  description="Sports at Brighton International School, Raipur: more than four acres for cricket, football, volleyball, basketball and boxing, ten-plus qualified coaches, the Brighton Cricket Academy and the Summer Sports Camp."
+  lead="The sports programme grows with the child: from gross motor skills in the early years to advanced skills, strong school teams and a lifelong habit of fitness."
+  image="site/sport-cricket"
+  imageAlt="Cricket practice on the Brighton ground"
+  variant="overlay"
+  jump={[
+    { label: 'The programme', href: '#programme' },
+    { label: 'Cricket Academy', href: '#academy' },
+    { label: 'Summer Camp', href: '#camp' },
+  ]}
+>
+  <section class="section" id="programme" aria-labelledby="prog-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The programme</p>
+        <h2 id="prog-h">Every child plays, the best go further</h2>
+        <p class="lead">
+          Students meet many sports first-hand, every child works towards a healthy level of fitness, and the most
+          talented players form teams that represent the school at every level.
+        </p>
+      </div>
+      <ul class="sp-facts" role="list" data-fx="genie">
+        <li data-genie>
+          <span class="sp-facts__big">4+ acres</span>
+          <h3>Grounds and courts</h3>
+          <p>
+            Cricket, football, volleyball, basketball and boxing, with table tennis, chess and carrom indoors. An indoor
+            sports academy is planned.
+          </p>
+        </li>
+        <li data-genie>
+          <span class="sp-facts__big">10+ coaches</span>
+          <h3>Qualified faculty</h3>
+          <p>Men and women, each with a B.P.Ed. degree and a specialism in the sports Brighton offers.</p>
+        </li>
+        <li data-genie>
+          <span class="sp-facts__big">3 periods</span>
+          <h3>Every week</h3>
+          <p>
+            Primary classes have at least three sports periods a week; Middle School and above at least two. Sport can
+            also be a student's hobby.
+          </p>
+        </li>
+        <li data-genie>
+          <span class="sp-facts__big">After school</span>
+          <h3>For school teams</h3>
+          <p>Students who represent the school train after hours before competitions.</p>
+        </li>
+      </ul>
+      <div class="sp-photos">
+        <PhotoGrid items={sports} columns={3} />
+      </div>
+      <div class="sp-arena-wrap" data-fx="momentum">
+        <div class="sp-arena-head">
+          <p class="eyebrow" data-kb="skip">Sports & Indoor Games</p>
+          <button type="button" class="btn btn--ghost-light btn--sm" data-momentum-reset data-kb="skip">
+            Scatter & shift colours
+          </button>
+        </div>
+        <div class="sp-arena" data-momentum-arena data-cursor="KNOCK">
+          {['Cricket', 'Football', 'Volleyball', 'Basketball', 'Boxing', 'Table Tennis', 'Chess', 'Carrom', 'Cricket Academy', 'Summer Camp'].map((sportName, idx) => (
+            <span class="sp-token" data-momentum-item data-skin={String(idx % 6)}>
+              {sportName}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--navy" id="academy" aria-labelledby="academy-h">
+    <div class="wrap split split--top">
+      <div>
+        <p class="eyebrow">After school · fee separate from the school fee</p>
+        <h2 id="academy-h">Brighton Cricket Academy</h2>
+        <p>
+          Coaching in batting, bowling, fielding and game strategy for school-going students, building confidence,
+          teamwork and leadership. The academy's aim is to find, develop and nurture young cricketing talent.
+        </p>
+        <dl class="sp-dl">
+          {academyFacts.map(([k, v]) => (
+            <div>
+              <dt>{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+        </dl>
+        <div class="btn-row">
+          <a class="btn btn--amber" href={`tel:${coach.tel}`} data-magnetic>
+            Call {coach.number}
+          </a>
+          <a class="btn btn--ghost-light" href={`https://wa.me/${coach.wa}`} target="_blank" rel="noopener">
+            WhatsApp the coach<span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+          <a class="btn btn--ghost-light" href={academyMail}>
+            Email the school
+          </a>
+        </div>
+      </div>
+      <div>
+        <h3>Why train here</h3>
+        <ul class="ruled">
+          {why.map((w) => (
+            <li>{w}</li>
+          ))}
+        </ul>
+        <h3 class="sp-coaches-h">Coaches</h3>
+        <ul class="ruled">
+          <li>
+            <strong>Mr Sanjeev Prasad.</strong> Former Ranji Trophy player (1997–2001); PGT Physical Education at
+            Brighton since 2012; member of the Chhattisgarh veterans team; assistant coach, Odisha Under-14 boys and the
+            Delhi Daredevils Cricket Academy, Raipur.
+          </li>
+          <li>
+            <strong>Miss Kajal Meshram.</strong> BCCI Level 1 certified coach (2022–23) and assistant coach at the
+            academy; assistant coach, Chhattisgarh State Cricket Sangh U-15 and U-19 (2023–24); head coach of a
+            university team (2023–24); former CSCS player.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="camp" aria-labelledby="camp-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Summer vacation · AC bus available</p>
+        <h2 id="camp-h">Brighton Summer Sports Camp</h2>
+        <p class="lead">A summer of sport, run by Brighton's own coaches, for boys and girls.</p>
+      </div>
+      <ul class="camp" role="list">
+        {camp.map((c) => (
+          <li class="camp__card">
+            <h3>{c.sport}</h3>
+            <p class="camp__meta">
+              Ages {c.ages} · <strong>{c.fee}</strong>
+            </p>
+            <ul>
+              {c.coaches.map((x) => (
+                <li>{x}</li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+
+      <div class="grid grid-2 camp__info">
+        <div>
+          <h3>Dates and times</h3>
+          <dl class="facts">
+            <div>
+              <dt>15 to 30 April</dt>
+              <dd>4:30 pm to 6:30 pm</dd>
+            </div>
+            <div>
+              <dt>1 to 15 May</dt>
+              <dd>6:30 am to 8:30 am</dd>
+            </div>
+          </dl>
+          <p class="small muted">
+            These are the most recent dates the school has published. Confirm this year's dates with the coach.
+          </p>
+          <h3>Bus fee</h3>
+          <dl class="facts">
+            <div>
+              <dt>Up to 6 km</dt>
+              <dd>₹2,500</dd>
+            </div>
+            <div>
+              <dt>6 to 10 km</dt>
+              <dd>₹3,000</dd>
+            </div>
+            <div>
+              <dt>Over 10 km</dt>
+              <dd>₹3,500</dd>
+            </div>
+          </dl>
+        </div>
+        <div>
+          <h3>Terms</h3>
+          <ul class="ruled">
+            <li>
+              Register on or before the first day, and pay the full camp fee in advance. Arrive 15 minutes early on the
+              first day.
+            </li>
+            <li>The camp fee is not refundable, even if a child attends only one day.</li>
+            <li>
+              There is no seating for spectators. Parents may stay briefly on the first day until activities begin.
+            </li>
+            <li>Send a packed lunch with at least one drink. Every participant gets a reusable water bottle.</li>
+          </ul>
+          <div class="panel camp__ask">
+            <p>
+              <strong>Questions?</strong> Call or WhatsApp {coach.name}.
+            </p>
+            <div class="btn-row">
+              <a class="btn btn--amber" href={`tel:${coach.tel}`}>
+                Call {coach.number}
+              </a>
+              <a class="btn btn--ghost" href={`https://wa.me/${coach.wa}`} target="_blank" rel="noopener">
+                WhatsApp<span class="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Related
+    links={[
+      { label: 'Infrastructure', href: '/infrastructure/' },
+      { label: 'Across Brighton', href: '/curriculum/across-brighton/' },
+      { label: 'Events', href: '/events/' },
+      { label: 'Fee structure', href: '/admissions/fee/' },
+    ]}
+  />
+</Page>
+
+<style>
+  .sp-facts {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  }
+  .sp-facts li {
+    background: var(--c-card);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-lg);
+    padding: 1.4rem;
+  }
+  .sp-facts__big {
+    display: block;
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    font-weight: 750;
+    color: var(--c-amber-deep);
+    line-height: 1.1;
+  }
+  .sp-facts h3 {
+    margin: 0.4rem 0 0.4rem;
+    color: var(--c-navy);
+  }
+  .sp-facts p {
+    margin: 0;
+    color: var(--c-ink-2);
+  }
+  .sp-photos {
+    margin-top: 2.5rem;
+  }
+  .sp-arena-wrap {
+    margin-top: 2.5rem;
+    padding: 1.5rem;
+    border-radius: var(--radius-xl);
+    background: var(--c-obsidian);
+    color: #fff;
+  }
+  .sp-arena-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .sp-arena-head .eyebrow {
+    margin: 0;
+    color: var(--c-amber);
+  }
+  .sp-arena {
+    position: relative;
+    min-height: 260px;
+    border-radius: var(--radius-lg);
+    border: 1px solid rgb(255 255 255 / 0.14);
+    background: rgb(7 18 38 / 0.85);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    padding: 1.25rem;
+    align-content: center;
+    justify-content: center;
+  }
+  .sp-token {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.6rem 1.15rem;
+    border-radius: 999px;
+    border: 1.5px solid rgb(255 255 255 / 0.24);
+    font-weight: 650;
+    font-size: 0.94rem;
+    white-space: nowrap;
+  }
+  .sp-dl {
+    margin: 1.5rem 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .sp-dl > div {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: 1rem;
+  }
+  .sp-dl dt {
+    color: var(--c-amber);
+    font-weight: 600;
+  }
+  .sp-dl dd {
+    margin: 0;
+  }
+  .sp-coaches-h {
+    margin-top: 2rem;
+  }
+  .camp {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2.5rem;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  }
+  .camp__card {
+    background: var(--c-card);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-lg);
+    padding: 1.4rem;
+  }
+  .camp__card h3 {
+    margin: 0;
+    color: var(--c-navy);
+  }
+  .camp__meta {
+    margin: 0.3rem 0 0.75rem;
+    color: var(--c-ink-2);
+  }
+  .camp__card ul {
+    margin: 0;
+    padding-left: 1.1rem;
+    font-size: 0.95rem;
+    color: var(--c-ink-2);
+  }
+  .camp__info h3 {
+    margin: 0 0 0.75rem;
+  }
+  .camp__info .facts + .small {
+    margin-top: 0.5rem;
+  }
+  .camp__info .small + h3 {
+    margin-top: 1.5rem;
+  }
+  .camp__ask {
+    margin-top: 1.5rem;
+  }
+  .camp__ask p {
+    margin: 0 0 0.75rem;
+  }
+</style>

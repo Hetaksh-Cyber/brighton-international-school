@@ -1,0 +1,70 @@
+---
+import { getCollection, render } from 'astro:content';
+import Page from '~/layouts/Page.astro';
+import Photo from '~/components/Photo.astro';
+import { formatDate } from '~/lib/posts';
+import { site } from '~/lib/data';
+
+export async function getStaticPaths() {
+  const items = await getCollection('news', (n) => !n.data.draft);
+  return items.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'NewsArticle',
+    headline: entry.data.title,
+    datePublished: entry.data.date.toISOString(),
+    description: entry.data.summary,
+    publisher: {
+      '@type': 'Organization',
+      name: site.name,
+      logo: { '@type': 'ImageObject', url: new URL('/brand/logo-square.png', Astro.site).href },
+    },
+  },
+];
+---
+
+<Page
+  title={entry.data.title}
+  heading={entry.data.title}
+  description={entry.data.summary}
+  eyebrow={`News · ${formatDate(entry.data.date)}`}
+  lead={entry.data.summary}
+  jsonLd={ld}
+>
+  <section class="section">
+    <div class="wrap wrap--narrow">
+      <p class="muted">
+        <time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date)}</time>
+      </p>
+      {entry.data.image && (
+        <div class="post-img">
+          <Photo
+            src={entry.data.image}
+            alt={entry.data.imageAlt ?? ''}
+            widths={[700, 1100]}
+            sizes="(min-width: 960px) 760px, 100vw"
+          />
+        </div>
+      )}
+      <article class="prose">
+        <Content />
+      </article>
+      <p>
+        <a class="link-arrow" href="/news/">
+          All news
+        </a>
+      </p>
+    </div>
+  </section>
+</Page>
+<style>
+  .post-img :global(img) {
+    border-radius: var(--radius);
+    margin-bottom: 1.5rem;
+    width: 100%;
+  }
+</style>

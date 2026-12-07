@@ -1,0 +1,140 @@
+---
+/** Work at Brighton. From brightoninternational.in/about/careers (relaunched site, Dec 2026).
+ * Fix: the school's "Apply" button has no target; here it opens an email to the careers address. */
+import Page from '~/layouts/Page.astro';
+import Related from '~/components/Related.astro';
+import { site } from '~/lib/data';
+
+const jobs = site.emails.find((e) => e.label === 'Careers')?.address;
+if (!jobs) throw new Error('Careers: site.yaml needs a Careers email.');
+const apply = `mailto:${jobs}?subject=${encodeURIComponent('Application: teaching post at Brighton')}`;
+const levels = [
+  [
+    'PRT',
+    'Primary Teacher',
+    'Senior Secondary (10+2) with at least 50% marks, plus D.El.Ed., B.El.Ed. or a B.Ed. with primary focus.',
+  ],
+  [
+    'TGT',
+    'Middle School',
+    "Bachelor's degree in the relevant subject with at least 50% marks, plus a B.Ed. in the subject taught.",
+  ],
+  [
+    'PGT',
+    'Secondary and Higher Secondary',
+    'Postgraduate degree in the relevant subject with at least 50% marks, plus a B.Ed. or equivalent.',
+  ],
+];
+const offer = [
+  'Health insurance cover',
+  'Provident Fund and ESIC as mandated',
+  'Free transport from home to school',
+  'Reduced fees for staff children',
+  'A maximum of 26 classes a week and 30 students a class',
+  'Salary in line with industry standards, based on experience',
+];
+const hours = [
+  ['Class VI to XII', '7:30 am to 1:00 pm'],
+  ['Nursery to KG II', '9:30 am to 1:00 pm'],
+  ['Class I to V', '9:30 am to 3:00 pm'],
+];
+---
+
+<Page
+  title="Work at Brighton"
+  heading="We are always looking for the"
+  accent="Bright ones"
+  eyebrow="Work at Brighton"
+  description="Teaching careers at Brighton International School, Raipur: PRT, TGT and PGT eligibility, what we offer, working hours and how to apply."
+  lead="If you believe you can bring a unique perspective to school teaching, come work with us: a great working environment, bright colleagues and the best of facilities."
+  image="site/office-meeting"
+  imageAlt="A teacher meeting students in a Brighton office"
+>
+  <div class="btn-row" slot="hero">
+    <a class="btn btn--amber" href={apply}>
+      Email your CV
+    </a>
+  </div>
+
+  <section class="section" aria-labelledby="levels-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="levels-h">Qualifications</h2>
+        <p class="lead">
+          We consider candidates as vacancies arise. Everyone needs the degree required for their subject and grade and
+          a strong command of English; experience is preferred.
+        </p>
+      </div>
+      <div class="grid grid-3">
+        {levels.map(([code, name, req]) => (
+          <article class="card">
+            <div class="card__body">
+              <p class="card__kicker">{name}</p>
+              <h3 class="level">{code}</h3>
+              <p>{req}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper2" aria-label="What we offer and working hours">
+    <div class="wrap grid grid-2">
+      <div>
+        <h2>What we offer</h2>
+        <ul class="ruled" role="list">
+          {offer.map((o) => (
+            <li>{o}</li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2>Working hours</h2>
+        <p>Monday to Saturday.</p>
+        <dl class="facts facts--stack">
+          {hours.map(([k, v]) => (
+            <div>
+              <dt>{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="apply-h">
+    <div class="wrap wrap--narrow apply">
+      <h2 id="apply-h">How to apply</h2>
+      <p class="lead">
+        Email your CV to <a href={apply}>{jobs}</a>, with the post and subject you are applying for.
+      </p>
+    </div>
+  </section>
+
+  <Related
+    links={[
+      { label: 'The School', href: '/about/', note: 'Our history, vision and the Brighton Way' },
+      { label: 'Management', href: '/about/management/', note: 'The people you would work with' },
+    ]}
+  />
+</Page>
+
+<style>
+  .level {
+    font-size: 2.4rem;
+    letter-spacing: -0.02em;
+    color: var(--c-navy);
+    margin: 0;
+  }
+  .facts--stack {
+    grid-template-columns: 1fr;
+  }
+  .apply {
+    text-align: center;
+  }
+  .apply .lead {
+    margin-inline: auto;
+  }
+</style>

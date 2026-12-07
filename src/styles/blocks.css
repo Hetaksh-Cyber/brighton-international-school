@@ -1,0 +1,275 @@
+/* Building blocks shared by several pages. Page-specific styles stay in each page. */
+
+/* A plain list that the 3D fly-through can stage. Without scripts it is a responsive grid. */
+.fly-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: clamp(1rem, 2.2vw, 1.5rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+.fly-card {
+  background: linear-gradient(155deg, rgb(14 31 64 / 0.94), rgb(7 18 38 / 0.98));
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.35rem, 3vw, 2.1rem);
+  color: #e2e8f0;
+  box-shadow: var(--shadow-lg);
+}
+.fly-card__year {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 760;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--c-amber);
+}
+.fly-card h3 {
+  margin: 0.65rem 0 0.45rem;
+  color: #ffffff;
+}
+.fly-card p:last-child {
+  margin-bottom: 0;
+  color: #cbd5e1;
+}
+
+/* Bulleted lists without bullets, ruled between items. */
+.ruled {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.ruled > li {
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--c-line);
+}
+.ruled > li:last-child {
+  border-bottom: 1px solid var(--c-line);
+}
+.section--navy .ruled > li,
+.section--obsidian .ruled > li,
+.panel--navy .ruled > li {
+  border-color: rgb(255 255 255 / 0.14);
+}
+
+/* People: name, role, optional photo. */
+.people {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+}
+.people > li {
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  background: var(--c-card);
+  box-shadow: 0 1px 3px rgb(9 19 38 / 0.04);
+}
+.people strong {
+  display: block;
+  color: var(--c-navy-deep);
+}
+.people span {
+  color: var(--c-ink-2);
+  font-size: 0.92rem;
+}
+
+/* Documents: title, kind and size label, opening in a new tab. */
+.docs {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+.docs a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  background: var(--c-card);
+  color: var(--c-ink);
+  text-decoration: none;
+  font-weight: 600;
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    transform 0.25s var(--ease-out);
+}
+.docs a:hover,
+.docs a:focus-visible {
+  border-color: var(--c-sky);
+  background: var(--c-sky-tint);
+  transform: translateY(-2px);
+}
+.docs .doc-kind {
+  flex: none;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  background: var(--c-paper-2);
+  color: var(--c-ink-2);
+}
+
+/* Definition grid: label above value. */
+.facts {
+  display: grid;
+  gap: 1px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  background: var(--c-line);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin: 0;
+}
+.facts > div {
+  background: var(--c-card);
+  padding: 1.15rem 1.35rem;
+}
+.facts dt {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-ink-2);
+}
+.facts dd {
+  margin: 0.3rem 0 0;
+  font-weight: 650;
+  color: var(--c-ink);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  background: var(--c-card);
+}
+.data-table caption {
+  text-align: left;
+  font-weight: 700;
+  padding-bottom: 0.6rem;
+}
+.data-table th,
+.data-table td {
+  text-align: left;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--c-line);
+  vertical-align: top;
+}
+.data-table thead th {
+  background: var(--c-navy-deep);
+  color: #fff;
+  font-weight: 650;
+}
+.data-table td.num,
+.data-table th.num {
+  text-align: right;
+  white-space: nowrap;
+}
+.data-table tbody tr:nth-child(even) {
+  background: var(--c-paper);
+}
+
+/* Tabs (see src/scripts/tabs.ts). Without scripts the tab row stays hidden and every panel shows. */
+.tabs__list {
+  display: flex;
+  gap: 0.45rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding-bottom: 0.35rem;
+  margin-bottom: 1.35rem;
+}
+.tabs__list[hidden] {
+  display: none;
+}
+.tabs__list [role='tab'] {
+  flex: none;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--c-line-2);
+  background: var(--c-card);
+  color: var(--c-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+.tabs__list [role='tab']:hover {
+  border-color: var(--c-navy);
+}
+.tabs__list [role='tab'][aria-selected='true'] {
+  background: var(--c-navy-deep);
+  border-color: var(--c-navy-deep);
+  color: #fff;
+}
+.tabs__panel + .tabs__panel {
+  margin-top: 2rem;
+}
+.is-tabs .tabs__panel + .tabs__panel {
+  margin-top: 0;
+}
+.is-tabs .tabs__panel-h {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Steps on a line: numbered markers joined by the path effect. */
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1.2rem;
+}
+.steps > li {
+  display: grid;
+  grid-template-columns: 2.6rem 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+.steps__dot {
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 750;
+  background: var(--c-navy);
+  color: #fff;
+}
+.steps h4,
+.steps h3 {
+  margin: 0.35rem 0 0.25rem;
+}
+.steps p {
+  margin: 0;
+  color: var(--c-ink-2);
+}
+.section--navy .steps__dot,
+.section--obsidian .steps__dot,
+.panel--navy .steps__dot {
+  background: var(--c-amber);
+  color: var(--c-night);
+}
+.section--navy .steps p,
+.section--obsidian .steps p,
+.panel--navy .steps p {
+  color: #cbd5e1;
+}

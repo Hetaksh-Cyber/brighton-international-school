@@ -1,0 +1,111 @@
+---
+/** Parents Speak. Videos from brightoninternational.in/admissions/parents-speak (relaunched site, Dec 2026).
+ * Fixes: the school's thumbnails have no text alternative (here every video is named); children's names are
+ * left out of the captions. */
+import Page from '~/layouts/Page.astro';
+import LiteYouTube from '~/components/LiteYouTube.astro';
+import Related from '~/components/Related.astro';
+import { site } from '~/lib/data';
+
+const featured: [string, string][] = [
+  ['EeMwICND6So', 'Why parents choose Brighton International School, Raipur'],
+  ['rTq3ELUNBC0', "Parents' feedback about Brighton International School, Raipur"],
+];
+const parents: [string, string][] = [
+  ['t5V0vRptzA8', 'Mr Gunjan Kohli'],
+  ['wbtNsh1fzaU', 'Dr Divya Tyagi'],
+  ['hNGlHLjY1Xo', 'Mrs Sirisha Gorti'],
+  ['69neu0rsLXM', 'Mr Prince Grover'],
+  ['U7cVdKBNh18', 'Mrs Namrata Khelwani and Mr Dinesh Agrawal'],
+  ['4tBGp1wSAfI', 'Mrs Tripti Jain'],
+  ['ZL22cS7Gtxw', 'Sardar Baljeet Singh Khalsa'],
+  ['ea05Q_OLPz0', 'Mrs Minakshi Sharma'],
+  ['g7B1EIvlwXs', 'Mrs Vichitra Sharma'],
+  ['Swf5F-sd2ds', 'Mrs Bindu Xavier'],
+  ['XmoSmf-iZRw', 'Mr Amandeep Singh Bhatia'],
+  ['q9axQIWzlh8', 'Mr Tarun Pradhanani'],
+];
+---
+
+<Page
+  title="Parents Speak"
+  heading="Parents"
+  accent="speak"
+  eyebrow="Parent reviews"
+  description="Brighton International School parents talk about their children's years at the school, in their own words, on video."
+  lead="The best judges of a school are the families in it. Here Brighton parents talk about their children's years with us."
+  image="site/parents-year"
+  imageAlt="Parents talking about their child's school year"
+>
+  <section class="section" aria-labelledby="featured-h">
+    <div class="wrap">
+      <h2 id="featured-h" class="visually-hidden">
+        Featured videos
+      </h2>
+      <div class="grid grid-2">
+        {featured.map(([id, title]) => (
+          <figure class="vid">
+            <LiteYouTube id={id} title={title} />
+            <figcaption>{title}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper2" aria-labelledby="parents-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="parents-h">In their own words</h2>
+        <p class="lead">Twelve families, twelve short films. Each one plays here, without leaving the page.</p>
+      </div>
+      <ul class="vids" role="list" data-fx="genie">
+        {parents.map(([id, name]) => (
+          <li class="vid" data-genie>
+            <LiteYouTube id={id} title={`${name}, a Brighton parent`} />
+            <p class="vid__name">{name}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="more">
+        <a class="link-arrow" href={site.social.youtube} target="_blank" rel="noopener">
+          More on the school's YouTube channel<span class="visually-hidden"> (opens in a new tab)</span>
+        </a>
+        <a class="link-arrow" href={site.googleReview} target="_blank" rel="noopener">
+          Review Brighton on Google<span class="visually-hidden"> (opens in a new tab)</span>
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <Related
+    links={[
+      { label: 'Admission 2027-28', href: '/admissions/' },
+      { label: 'Campus tour', href: '/admissions/campus-tour/' },
+      { label: 'Starting at Brighton', href: '/admissions/beginnings/' },
+    ]}
+  />
+</Page>
+
+<style>
+  .vids {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  }
+  .vid figcaption,
+  .vid__name {
+    margin: 0.6rem 0 0;
+    font-weight: 600;
+    color: var(--c-navy-deep);
+  }
+  .more {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.6rem;
+  }
+</style>

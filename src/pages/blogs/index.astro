@@ -1,0 +1,201 @@
+---
+/**
+ * Rays, the school magazine. Fixes from the school's page (captured 6 Dec 2026): it said "every quarter since
+ * 2013" while the archive holds one to three issues a year with no 2014 or 2022 issue, so the claim is dropped;
+ * one issue had no cover, so every issue now gets the same typeset cover; links say they open a PDF.
+ */
+import Page from '~/layouts/Page.astro';
+import Related from '~/components/Related.astro';
+import { rays } from '~/lib/data';
+
+const total = rays.years.reduce((n, y) => n + y.issues.length, 0);
+const first = rays.years.at(-1)!.year;
+const latest = rays.years[0]!.issues[0]!;
+const [latestMonth, latestYear] = latest.title.split(' ');
+---
+
+<Page
+  title="Rays, the school magazine"
+  heading="Rays"
+  accent="the school magazine"
+  eyebrow="Blogs"
+  description={`Rays, Brighton International School's magazine of school news and student writing: ${total} issues since ${first}, free to read as PDFs.`}
+  lead={`School happenings and student writing, in ${total} issues since ${first}. Every issue opens as a PDF.`}
+  image="site/campus-aerial"
+  imageAlt="Aerial view of the Brighton International School campus"
+  variant="dark"
+  jump={rays.years.map((y) => ({ label: String(y.year), href: `#y${y.year}` }))}
+>
+  <Fragment slot="hero">
+    <div class="btn-row">
+      <a class="btn btn--amber" href={latest.file} rel="noopener" target="_blank" data-magnetic>
+        Read the {latest.title} issue<span class="visually-hidden"> (PDF, opens in a new tab)</span>
+      </a>
+      <a class="btn btn--ghost" href="/blogs/dialogues/">
+        Brighton Dialogues
+      </a>
+    </div>
+  </Fragment>
+
+  <section class="section" aria-labelledby="latest-h">
+    <div class="wrap split">
+      <div class="ry-cover ry-cover--big" aria-hidden="true">
+        <span class="ry-mast" aria-hidden="true">
+          Rays
+        </span>
+        <span class="ry-date" aria-hidden="true">
+          <span>{latestMonth}</span>
+          <span>{latestYear}</span>
+        </span>
+        <span class="ry-foot" aria-hidden="true">
+          Brighton International School, Raipur
+        </span>
+      </div>
+      <div>
+        <p class="eyebrow">Latest issue</p>
+        <h2 id="latest-h">{latest.title}</h2>
+        <p>Each issue rounds up school events and carries writing by Brighton students.</p>
+        <a class="link-arrow" href={latest.file} rel="noopener" target="_blank">
+          Read it<span class="visually-hidden"> (PDF, opens in a new tab)</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper2" data-fx="cylinder" aria-labelledby="archive-h">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">Archive</p>
+          <h2 id="archive-h">Every issue</h2>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn--ghost btn--sm" data-cyl-prev data-kb="skip">
+            ← Rotate
+          </button>
+          <button type="button" class="btn btn--ghost btn--sm" data-cyl-next data-kb="skip">
+            Rotate →
+          </button>
+        </div>
+      </div>
+      <div class="fx-cyl-stage" data-cyl-stage data-cursor="DRAG"></div>
+      {rays.years.map((y, yi) => (
+        <section class="ry-year" id={`y${y.year}`} aria-labelledby={`yh${y.year}`}>
+          <h3 id={`yh${y.year}`}>{y.year}</h3>
+          <ul class="ry-grid" role="list" data-fx="genie">
+            {y.issues.map((i) => (
+              <li data-genie data-cyl-item={yi < 4 ? '' : undefined} data-cyl-title={yi < 4 ? i.title : undefined}>
+                <a class="ry-cover" href={i.file} rel="noopener" target="_blank">
+                  <span class="ry-mast" aria-hidden="true">
+                    Rays
+                  </span>
+                  <span class="ry-date">
+                    {i.title}
+                    <span class="visually-hidden"> issue (PDF, opens in a new tab)</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <Related
+    links={[
+      { label: 'Brighton Dialogues', href: '/blogs/dialogues/' },
+      { label: 'News', href: '/news/' },
+      { label: 'Events', href: '/events/' },
+      { label: 'Library', href: '/infrastructure/library/' },
+    ]}
+  />
+</Page>
+
+<style>
+  .ry-year + .ry-year {
+    margin-top: 2.5rem;
+  }
+  .ry-year h3 {
+    font-size: 1.1rem;
+    margin: 0 0 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--c-line);
+  }
+  .ry-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  }
+  .ry-cover {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    aspect-ratio: 3 / 4;
+    padding: 0.9rem;
+    border-radius: var(--radius);
+    background:
+      radial-gradient(120% 80% at 100% 0%, rgb(245 165 36 / 0.55), transparent 60%),
+      linear-gradient(160deg, var(--c-navy), var(--c-navy-deep));
+    color: #fff;
+    text-decoration: none;
+    overflow: hidden;
+    box-shadow: 0 10px 24px -14px rgb(10 25 60 / 0.6);
+    transition:
+      transform 0.3s var(--ease-out),
+      box-shadow 0.3s var(--ease-out);
+  }
+  .ry-cover::after {
+    content: '';
+    position: absolute;
+    inset: -40% -60% auto auto;
+    width: 120%;
+    aspect-ratio: 1;
+    background: conic-gradient(from 200deg, transparent 0 70%, rgb(255 255 255 / 0.12) 75%, transparent 82%);
+    pointer-events: none;
+  }
+  .ry-cover:hover,
+  .ry-cover:focus-visible {
+    transform: translateY(-4px) rotate(-0.6deg);
+    box-shadow: 0 18px 32px -16px rgb(10 25 60 / 0.7);
+  }
+  .ry-mast {
+    font: italic 600 1.6rem/1 var(--font-display);
+    color: var(--c-amber);
+  }
+  .ry-date {
+    align-self: end;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .ry-foot {
+    font-size: 0.7rem;
+    opacity: 0.75;
+    margin-top: 0.75rem;
+  }
+  .ry-cover--big {
+    max-width: 22rem;
+    width: 100%;
+    justify-self: center;
+    padding: 1.5rem;
+  }
+  .ry-cover--big .ry-mast {
+    font-size: clamp(3rem, 8vw, 4.5rem);
+  }
+  .ry-cover--big .ry-date {
+    display: grid;
+    font: 600 clamp(1.6rem, 4vw, 2.2rem) / 1.1 var(--font-display);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ry-cover {
+      transition: none;
+    }
+    .ry-cover:hover,
+    .ry-cover:focus-visible {
+      transform: none;
+    }
+  }
+</style>

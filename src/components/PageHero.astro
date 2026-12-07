@@ -1,0 +1,292 @@
+---
+/**
+ * Full-bleed architectural hero (overlay/dark) and crisp asymmetric editorial split hero.
+ * Supports optional `revealImage` underneath for dual-image Liquid Cursor Reveal & 150k Particle Scatter.
+ */
+import { Picture, getImage } from 'astro:assets';
+import { legacyImage } from '~/lib/images';
+
+interface Props {
+  title: string;
+  accent?: string | undefined;
+  eyebrow?: string | undefined;
+  lead?: string | undefined;
+  image?: string | undefined;
+  imageAlt?: string | undefined;
+  revealImage?: string | undefined;
+  revealAlt?: string | undefined;
+  variant?: 'split' | 'overlay' | 'dark';
+  fx?: string | undefined;
+  cursorHint?: string | undefined;
+  jump?: { label: string; href: string }[];
+}
+const {
+  title,
+  accent,
+  eyebrow,
+  lead,
+  image,
+  imageAlt = '',
+  revealImage,
+  revealAlt = '',
+  variant = 'split',
+  fx,
+  cursorHint,
+  jump = [],
+} = Astro.props;
+const img = image ? legacyImage(image) : undefined;
+if (image && !img) throw new Error(`PageHero: photo "${image}" not found in src/assets.`);
+const revImgMeta = revealImage ? legacyImage(revealImage) : undefined;
+if (revealImage && !revImgMeta) throw new Error(`PageHero: reveal photo "${revealImage}" not found in src/assets.`);
+const revImg = revImgMeta
+  ? await getImage({ src: revImgMeta, width: Math.min(revImgMeta.width, 1600), format: 'webp' })
+  : undefined;
+
+const widths = img ? [480, 800, 1200, 1600].filter((w) => w <= img.width) : [];
+if (img && widths.length === 0) widths.push(img.width);
+---
+
+<section
+  class:list={['ph', `ph--${variant}`, { 'ph--noimg': !img }]}
+  data-fx={fx}
+  data-cursor={cursorHint}
+  aria-labelledby="page-title"
+>
+  <div class="ph__frame">
+    {img && (
+      <div class="ph__media" data-fx-media>
+        {revImg && (
+          <img
+            src={revImg.src}
+            alt={revealAlt}
+            width={revImg.attributes.width}
+            height={revImg.attributes.height}
+            loading="eager"
+            decoding="async"
+            data-fx-reveal
+          />
+        )}
+        <Picture
+          src={img}
+          alt={imageAlt}
+          widths={widths}
+          sizes={variant === 'split' ? '(min-width: 960px) 50vw, 100vw' : '100vw'}
+          formats={['avif', 'webp']}
+          fallbackFormat="jpg"
+          loading="eager"
+          fetchpriority="high"
+          class="ph__img"
+        />
+      </div>
+    )}
+    <div class="ph__grid-lines" aria-hidden="true"></div>
+    <div class="ph__text page-hero__inner">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h1 id="page-title">
+        {title}
+        {accent && (
+          <>
+            {' '}
+            <em class="accent">{accent}</em>
+          </>
+        )}
+      </h1>
+      {lead && <p class="lead">{lead}</p>}
+      <slot />
+    </div>
+  </div>
+  <slot name="bar" />
+  {jump.length > 0 && (
+    <nav class="ph__jump wrap" aria-label="On this page">
+      <ul role="list">
+        {jump.map((j) => (
+          <li>
+            <a href={j.href}>{j.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )}
+</section>
+
+<style>
+  .ph {
+    position: relative;
+  }
+  .ph__frame {
+    position: relative;
+    display: grid;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .ph__media {
+    position: relative;
+    overflow: hidden;
+  }
+  .ph__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ph__grid-lines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+  }
+  .ph__text {
+    position: relative;
+    z-index: 2;
+    padding: clamp(2rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 3rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.3rem;
+  }
+  .ph__text h1 {
+    margin-bottom: 0.3em;
+  }
+  .ph__text .lead {
+    max-width: 39rem;
+  }
+
+  /* Split: clean architectural editorial header (not a boxed rounded slide). */
+  .ph--split {
+    background: var(--c-paper);
+    border-bottom: 1px solid var(--c-line);
+    padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .ph--split:first-child {
+    padding-top: calc(var(--header-h) + 1.5rem);
+  }
+  .ph--split .ph__frame {
+    width: var(--wrap);
+    margin-inline: auto;
+    padding-top: clamp(1.5rem, 3vw, 2.5rem);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: center;
+  }
+  .ph--split .ph__text {
+    padding: 0;
+  }
+  .ph--split .ph__media {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow);
+  }
+  @media (min-width: 960px) {
+    .ph--split .ph__frame {
+      grid-template-columns: 1.08fr 1fr;
+    }
+    .ph--split .ph__media {
+      order: 2;
+      aspect-ratio: 16 / 11;
+    }
+  }
+
+  /* Overlay and dark: full-bleed edge-to-edge website heroes. */
+  .ph--overlay,
+  .ph--dark {
+    background: var(--c-obsidian);
+    color: #fff;
+  }
+  .ph--overlay .ph__frame,
+  .ph--dark .ph__frame {
+    min-height: min(92vh, 820px);
+    width: 100%;
+  }
+  .ph--overlay .ph__media,
+  .ph--dark .ph__media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  .ph--overlay .ph__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background:
+      linear-gradient(90deg, rgb(5 11 24 / 0.88) 0%, rgb(5 11 24 / 0.56) 48%, rgb(5 11 24 / 0.16) 100%),
+      linear-gradient(0deg, rgb(5 11 24 / 0.72) 0%, transparent 48%);
+    pointer-events: none;
+  }
+  .ph--dark .ph__media {
+    opacity: 0.42;
+  }
+  .ph--dark .ph__grid-lines {
+    opacity: 0.45;
+    background-image:
+      linear-gradient(to right, rgb(56 189 248 / 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(56 189 248 / 0.08) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+  .ph--overlay .ph__text,
+  .ph--dark .ph__text {
+    width: var(--wrap);
+    margin-inline: auto;
+    padding-inline: 0;
+    padding-top: calc(var(--header-h) + 4.25rem);
+    padding-bottom: clamp(3rem, 6vw, 5.5rem);
+    justify-content: flex-end;
+    align-items: flex-start;
+  }
+  .ph--overlay .ph__text > *,
+  .ph--dark .ph__text > * {
+    max-width: 52rem;
+  }
+  .ph--overlay :is(h1, .lead),
+  .ph--dark :is(h1, .lead) {
+    color: #fff;
+  }
+  .ph--overlay .eyebrow,
+  .ph--dark .eyebrow {
+    color: var(--c-amber);
+  }
+  .ph--noimg.ph--split .ph__frame {
+    grid-template-columns: 1fr;
+  }
+
+  .ph__jump {
+    padding-bottom: 1.25rem;
+  }
+  .ph__jump ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 1rem 0 0;
+    margin: 0;
+  }
+  .ph__jump a {
+    display: inline-block;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--c-line-2);
+    background: var(--c-card);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 550;
+    color: var(--c-navy-deep);
+    transition:
+      border-color 0.2s,
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .ph__jump a:hover {
+    border-color: var(--c-navy);
+    background: var(--c-sky-tint);
+  }
+  .ph--overlay .ph__jump a,
+  .ph--dark .ph__jump a {
+    background: rgb(255 255 255 / 0.08);
+    border-color: rgb(255 255 255 / 0.2);
+    color: #f8fafc;
+  }
+  .ph--overlay .ph__jump a:hover,
+  .ph--dark .ph__jump a:hover {
+    background: var(--c-amber);
+    border-color: var(--c-amber);
+    color: var(--c-obsidian);
+  }
+</style>

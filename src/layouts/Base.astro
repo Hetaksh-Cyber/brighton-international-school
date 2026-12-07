@@ -1,0 +1,99 @@
+---
+import '~/styles/global.css';
+import '~/styles/motion.css';
+import '~/styles/blocks.css';
+import '~/styles/effects.css';
+import SiteHeader from '~/components/SiteHeader.astro';
+import SiteFooter from '~/components/SiteFooter.astro';
+import ChatWidget from '~/components/ChatWidget.astro';
+import { site, fullAddress } from '~/lib/data';
+import { sectionFor } from '~/lib/nav';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Absolute or root-relative image for link previews. */
+  ogImage?: string | undefined;
+  noindex?: boolean;
+  /** Extra JSON-LD objects for this page. */
+  jsonLd?: Record<string, unknown>[];
+  /** Weight for this page's sections in Prism's search (read by scripts/build-kb.mjs). */
+  kbBoost?: number | undefined;
+}
+
+const { title, description, ogImage = '/brand/logo-square.png', noindex = false, jsonLd = [], kbBoost } = Astro.props;
+const fullTitle =
+  title === site.name ? `${site.name}, ${site.city} | CBSE School` : `${title} | ${site.name}, ${site.city}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogUrl = new URL(ogImage, Astro.site);
+
+const schoolLd = {
+  '@context': 'https://schema.org',
+  '@type': 'School',
+  '@id': new URL('/#school', Astro.site).href,
+  name: site.name,
+  alternateName: `${site.name}, ${site.city}`,
+  url: new URL('/', Astro.site).href,
+  logo: new URL('/brand/logo-square.png', Astro.site).href,
+  foundingDate: String(site.established),
+  telephone: site.phones[0]?.tel,
+  email: site.emails[0]?.address,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: `${site.address.line1}, ${site.address.line2}`,
+    addressLocality: site.address.city,
+    addressRegion: site.address.state,
+    postalCode: site.address.pin,
+    addressCountry: 'IN',
+  },
+  ...(site.geo.lat !== null && site.geo.lng !== null
+    ? { geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng } }
+    : {}),
+  hasMap: site.mapUrl,
+  sameAs: Object.values(site.social),
+  description: `${site.tagline}. ${fullAddress}.`,
+};
+const ld = [schoolLd, ...jsonLd];
+const current = sectionFor(Astro.url.pathname)?.href;
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#13397a" />
+    <link rel="icon" href="/brand/icon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/brand/icon-180.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <SiteHeader current={current} />
+    <main id="main" tabindex="-1" data-kb-boost={kbBoost}>
+      <slot />
+    </main>
+    <SiteFooter />
+    <ChatWidget />
+    <script>
+      import '~/scripts/motion';
+      import '~/scripts/fx';
+    </script>
+  </body>
+</html>

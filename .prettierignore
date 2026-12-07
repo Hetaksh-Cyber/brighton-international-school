@@ -1,0 +1,10 @@
+dist
+dist-demo
+dist-pages
+.astro
+node_modules
+.runtime
+public/admin
+src/content
+src/data
+package-lock.json

@@ -1,0 +1,90 @@
+---
+/** The Brighton library. From the Library section of brightoninternational.in/infrastructure (relaunched site,
+ * Dec 2026) and the old site's library page, with its photos. */
+import Page from '~/layouts/Page.astro';
+import PhotoGrid from '~/components/PhotoGrid.astro';
+import Related from '~/components/Related.astro';
+import { library } from '~/lib/data';
+
+const photos = library.images.map((src, i) => ({
+  src,
+  title: `The Brighton library, photo ${i + 1} of ${library.images.length}`,
+}));
+const habits: [string, string][] = [
+  ['Two library classes a week', 'Every class has two library periods each week: regular, unhurried time with books.'],
+  ['A new theme every month', 'A monthly library theme introduces new authors and subjects.'],
+  ['The Reader’s Badge', 'Keen readers earn the Reader’s Badge.'],
+  ['More than five books per student', 'Plus digital content and reference books for every class.'],
+];
+---
+
+<Page
+  title="Library"
+  heading="More than a place"
+  accent="to borrow books"
+  eyebrow="Infrastructure · Library"
+  description="The Brighton International School library, Raipur: more than five books per student, two library classes a week, a monthly theme and the Reader's Badge."
+  lead="A lively hub for readers of every class, built to grow independent thinkers and lifelong learners."
+  image="site/library-reader"
+  imageAlt="Students reading together in the library"
+>
+  <section class="section" aria-labelledby="habits-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Reading at Brighton</p>
+        <h2 id="habits-h">How every class reads</h2>
+      </div>
+      <ul class="lib" role="list" data-fx="genie">
+        {habits.map(([t, d]) => (
+          <li class="lib__tile" data-genie>
+            <h3>{t}</h3>
+            <p>{d}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--paper2" aria-labelledby="lib-photos-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="lib-photos-h">Inside the library</h2>
+      </div>
+      <PhotoGrid items={photos} columns={4} />
+    </div>
+  </section>
+
+  <Related
+    links={[
+      { label: 'Book list', href: '/curriculum/book-list/' },
+      { label: 'Infrastructure', href: '/infrastructure/' },
+      { label: 'Rays magazine', href: '/blogs/' },
+      { label: 'Primary: two library periods a week', href: '/curriculum/primary/' },
+    ]}
+  />
+</Page>
+
+<style>
+  .lib {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  }
+  .lib__tile {
+    background: var(--c-card);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-lg);
+    padding: 1.4rem;
+  }
+  .lib__tile h3 {
+    margin: 0 0 0.4rem;
+    color: var(--c-navy);
+  }
+  .lib__tile p {
+    margin: 0;
+    color: var(--c-ink-2);
+  }
+</style>

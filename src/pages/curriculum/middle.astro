@@ -1,0 +1,261 @@
+---
+/** Middle (Classes 6 to 8). From brightoninternational.in/curriculum/middle on the relaunched site (Dec 2026).
+ * Fixed from the school's page: the timetable placeholder is gone; the "full playlist" link used a truncated
+ * playlist id (broken), so it now points to the school's YouTube channel; the computing card no longer says
+ * "Grades I to VIII" on a Classes 6 to 8 page; video titles are corrected. Sparkles is called biennial here and
+ * annual on the Events page: listed in HANDOVER to confirm, so neither word is used. */
+import StagePage from '~/components/StagePage.astro';
+import type { StageBlock } from '~/lib/stages';
+import { site } from '~/lib/data';
+
+const hours = site.schoolHours.find((h) => h.group.startsWith('Class VI'))!.hours;
+
+const blocks: StageBlock[] = [
+  {
+    kind: 'cards',
+    id: 'curriculum',
+    eyebrow: 'Our curriculum',
+    heading: 'A broader academic perspective',
+    lead: 'The Middle years introduce new disciplines while strengthening the knowledge and learning habits students will carry into Secondary school.',
+    items: [
+      {
+        title: 'Languages',
+        kicker: 'English, Hindi and Sanskrit',
+        text: 'Grammar is taught inside textbook lessons and literature, so students meet language in context. Real-life writing, role plays, debates and discussions make it purposeful. Sanskrit joins English and Hindi as a third language from Class 6.',
+      },
+      {
+        title: 'Mathematics',
+        kicker: 'Practical and meaningful',
+        text: 'Real-life situations and practical examples build conceptual clarity and logical thinking. Students explore methods on their own and gain confidence applying mathematics. The Maths Club takes it further.',
+      },
+      {
+        title: 'Science',
+        kicker: 'Exploring and experimenting',
+        text: 'Taught as a combined subject, with dedicated Physics, Chemistry and Biology laboratories and the Curiosity Lab. Experiments, demonstrations, research and presentations deepen understanding.',
+      },
+      {
+        title: 'Social Studies',
+        kicker: 'Past, present and future',
+        text: 'Role plays, debates, documentaries, map work and the study of historical sources build critical thinking, interpretation and an understanding of different perspectives.',
+      },
+      {
+        title: 'Computing, Robotics & AI',
+        kicker: 'Artificial Intelligence as a subject',
+        text: 'Practical work in MS Office, website design and coding. Artificial Intelligence is taught alongside Computer Science. The robotics team, the Atal Tinkering Lab and STEM projects take students from spotting a real problem to building a prototype.',
+      },
+      {
+        title: 'Weekly enrichment',
+        kicker: 'Beyond the core subjects',
+        text: 'General Knowledge, value education, life skills and yoga, plus weekly periods of:',
+        list: ['Art and craft', 'Music and dance', 'Library', 'Robotics', 'Sports'],
+      },
+    ],
+  },
+  {
+    kind: 'split',
+    id: 'applied',
+    tone: 'paper2',
+    eyebrow: 'Applied learning',
+    heading: 'Enquiry-based learning, Classes 6 to 8',
+    image: 'site/gallery-curiosity-lab',
+    imageAlt: 'The Curiosity Lab at Brighton',
+    text: [
+      'From Class 6, enquiry-based learning carries more weight. Students question and investigate as part of everyday teaching, with lesson plans that are activity-led and sometimes go beyond the classroom.',
+    ],
+    items: [
+      {
+        title: 'Daily inquiry',
+        text: 'Questioning and investigating are built into everyday lessons.',
+      },
+      {
+        title: 'Weekly case studies',
+        text: 'Students examine real situations, discuss different perspectives and apply what they know.',
+      },
+      {
+        title: 'Practical exploration',
+        text: 'The hands-on Curiosity Lab and Robotics Lab, alongside the computer and Atal Tinkering labs.',
+      },
+    ],
+  },
+  {
+    kind: 'videos',
+    id: 'curiosity-lab',
+    eyebrow: 'From the Curiosity Lab',
+    heading: 'Students test an idea',
+    lead: 'Two short experiments recorded by Middle School students.',
+    videos: [
+      { id: 'V-Msv7fozcY', title: 'Generating electricity from a potato' },
+      { id: 'gsX-4rMtFJg', title: 'The colour of shadows' },
+    ],
+    text: [],
+  },
+  {
+    kind: 'steps',
+    id: 'experiences',
+    tone: 'paper2',
+    eyebrow: 'A wider circle of experiences',
+    heading: 'Discover, lead and give back',
+    lead: 'Clubs, programmes and competitions help students find their interests, take on responsibility and grow as leaders.',
+    items: [
+      {
+        title: 'Clubs and interests',
+        text: 'Science, mathematics, robotics and coding clubs, plus the Artisans Club, Green Guardians Cooking Crew, Eco Club and Bake-a-Licious Club. Donation drives nurture empathy.',
+      },
+      {
+        title: 'Voice and responsibility',
+        text: 'Model United Nations, the Student Council, Badge and Oath ceremonies and Youth Parliament build leadership, debate and an understanding of how democracy works.',
+      },
+      {
+        title: 'Learning beyond school',
+        text: 'A field visit every year, educational tours, and the chance to represent the school at regional, state, national and international competitions.',
+      },
+      {
+        title: 'KINDLE and hobby classes',
+        text: 'Hands-on baking, jam and candle making, sewing, pottery, decorative crafts and practical skills such as changing a tyre. Students pick one hobby for the year and may choose another the next year.',
+      },
+      {
+        title: 'Mindspark',
+        text: 'Brighton’s annual inter-school fest of literary, cultural, technical and sporting competitions.',
+      },
+      {
+        title: 'Social, environmental and civic responsibility',
+        text: 'Kitchen gardening, plantation, recycling and sustainability projects; Health Week and Independence Week; and student-run stalls at Parent Interaction Programmes, planned, made, marketed and sold by the students.',
+      },
+    ],
+  },
+  {
+    kind: 'split',
+    id: 'class-event',
+    flip: true,
+    eyebrow: 'Class events',
+    heading: 'Every student gets a chance to take part',
+    image: 'site/campus-auditorium',
+    imageAlt: 'The Brighton auditorium',
+    text: [
+      'Class events bring two or three sections together for theme-based presentations on social awareness and life values, and every student takes part. Special assemblies mark occasions and social issues through speeches, role plays and performances.',
+      'Sparkles, Brighton’s cultural function, gives students the chance to perform, anchor, coordinate and manage an event.',
+    ],
+  },
+  {
+    kind: 'panel',
+    id: 'awareness',
+    tone: 'navy',
+    eyebrow: 'Awareness for life',
+    heading: 'Knowledge for growing up',
+    lead: 'Age-appropriate, interactive sessions build essential knowledge, healthy habits, emotional well-being and informed, responsible choices.',
+    chips: ['Adolescence', 'Personal and menstrual hygiene', 'Managing stress', 'Traffic rules'],
+  },
+  {
+    kind: 'cards',
+    id: 'guidance',
+    eyebrow: 'Guidance through the Middle years',
+    heading: 'Support as expectations grow',
+    lead: 'Consistent classroom support helps students meet a broader curriculum and higher academic expectations.',
+    items: [
+      {
+        title: 'Classroom support',
+        text: 'Each class has a designated class teacher, with at most 30 students.',
+      },
+      {
+        title: 'Individual learning needs',
+        text: 'Additional help classes, doubt-clearing sessions and work adapted to different ability levels, according to need.',
+      },
+      {
+        title: 'Communication with families',
+        text: 'Four parent–teacher meetings a year, alongside assessments and the annual report card.',
+      },
+    ],
+  },
+];
+
+const faq: [string, string][] = [
+  ['Which classes are included?', 'Classes 6, 7 and 8.'],
+  [
+    'How is the move from Primary managed?',
+    'The curriculum gradually strengthens subject knowledge, independent learning and study skills, with teachers guiding students as they take more responsibility.',
+  ],
+  ['Which languages are taught?', 'English, Hindi and Sanskrit.'],
+  ['Is Artificial Intelligence taught as a subject?', 'Yes, for Classes 6 to 8, alongside Computer Science.'],
+  ['What are the school timings?', `${hours}, Monday to Saturday.`],
+  [
+    'Should answers use textbook wording?',
+    'Students are encouraged to frame answers in their own words, focusing on understanding, relevant content and clear expression.',
+  ],
+  [
+    'Can students use the Science laboratories?',
+    'Yes. Dedicated Physics, Chemistry and Biology labs and the Curiosity Lab support experiments and demonstrations. Science stays a combined subject, with lab access as required.',
+  ],
+  [
+    'How are computer theory concepts taught practically?',
+    'Through MS Office, website design and coding tasks, so students build skills they can use rather than memorising textbook content.',
+  ],
+  [
+    'Does every student take part in class events?',
+    'Yes. Each event involves two or three sections and every child gets an opportunity to take part.',
+  ],
+  [
+    'What if a student is shy about performing?',
+    'Class activities, presentations, discussions, assemblies and class events offer gradual opportunities to build confidence.',
+  ],
+  [
+    'Can a hobby be changed during the year?',
+    'Students keep their hobby for the academic year and may choose a different one at the start of the next year.',
+  ],
+  [
+    'How are adolescent changes addressed?',
+    'Age-appropriate sessions cover adolescence, personal and menstrual hygiene, stress management and related concerns.',
+  ],
+  [
+    'How are students supported when they need extra help?',
+    'Additional help classes, doubt clearing and work adapted to different ability levels, according to need.',
+  ],
+  [
+    'How do parents stay informed?',
+    'Four parent–teacher meetings a year, alongside the school’s assessments and the annual report card.',
+  ],
+  [
+    'How does Middle School prepare students for higher classes?',
+    'It builds subject foundations, independent thinking, communication, research, analysis, problem-solving and responsibility for learning.',
+  ],
+];
+---
+
+<StagePage
+  title="Middle · Classes 6 to 8"
+  heading="Strong foundations"
+  accent="for independent learning"
+  eyebrow="Middle · Classes 6 to 8"
+  description="Middle School at Brighton International School, Raipur: Classes 6 to 8, Sanskrit and Artificial Intelligence, the Curiosity Lab, clubs, KINDLE hobbies, the school week and parents' questions."
+  lead="Practical activities, projects, discussions, experiments and independent thinking take learning well beyond the textbook."
+  image="site/stage-middle"
+  imageAlt="A Brighton student in glasses building a stick-and-ball science model"
+  jump={[
+    { label: 'Our curriculum', href: '#curriculum' },
+    { label: 'Applied learning', href: '#applied' },
+    { label: 'The school week', href: '#day' },
+    { label: 'Questions', href: '#faq' },
+  ]}
+  blocks={blocks}
+  enquiry={{
+    heading: 'Explore the Middle years at Brighton',
+    lead: 'Speak with our admissions team about the curriculum, learning support and the admission process, including the BEST entrance test.',
+  }}
+  week={{
+    heading: 'A week at Brighton: Middle School',
+    intro: 'Subject study, practical work and wider participation across the school week.',
+    facts: [
+      ['School hours', hours],
+      ['School days', 'Monday to Saturday'],
+      ['Daily periods', 'Seven periods of 40 minutes'],
+      ['Class size', 'At most 30 students'],
+    ],
+  }}
+  sked
+  faq={faq}
+  related={[
+    { label: 'Primary · Classes 1 to 5', href: '/curriculum/primary/' },
+    { label: 'Secondary · Classes 9 and 10', href: '/curriculum/secondary/' },
+    { label: 'Robotics', href: '/curriculum/robotics/' },
+    { label: 'More experiments on YouTube', href: site.social.youtube },
+  ]}
+/>

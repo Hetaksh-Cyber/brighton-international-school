@@ -1,0 +1,46 @@
+---
+import { getCollection, render } from 'astro:content';
+import Page from '~/layouts/Page.astro';
+import { formatDate } from '~/lib/posts';
+import { docHref } from '~/lib/legacy-docs.mjs';
+
+export async function getStaticPaths() {
+  const items = await getCollection('notices', (n) => !n.data.draft);
+  return items.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const expired = entry.data.expires && entry.data.expires < new Date();
+---
+
+<Page
+  title={entry.data.title}
+  heading={entry.data.title}
+  description={entry.data.summary}
+  eyebrow={`Notice · ${formatDate(entry.data.date)}`}
+  lead={entry.data.summary}
+>
+  <section class="section">
+    <div class="wrap wrap--narrow">
+      <p class="muted small">
+        <time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date)}</time> · For: {entry.data.audience}
+      </p>
+      {expired && <p class="callout callout--warn">This notice has expired and is kept for reference.</p>}
+      <article class="prose">
+        <Content />
+      </article>
+      {entry.data.attachment && (
+        <p>
+          <a class="btn" href={docHref(entry.data.attachment)}>
+            Download attachment
+          </a>
+        </p>
+      )}
+      <p>
+        <a class="link-arrow" href="/notices/">
+          All notices
+        </a>
+      </p>
+    </div>
+  </section>
+</Page>

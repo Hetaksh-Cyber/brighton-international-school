@@ -1,0 +1,42 @@
+---
+/** Admission enquiry. The school's admissions page has no form of its own; this one fills that gap. */
+import Page from '~/layouts/Page.astro';
+import EnquiryForm from '~/components/EnquiryForm.astro';
+import { site } from '~/lib/data';
+const phone = site.phones.find((p) => p.label === 'Admissions');
+if (!phone) throw new Error('Enquiry: site.yaml needs the Admissions phone.');
+const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hello, I would like to know about admission at Brighton.')}`;
+---
+
+<Page
+  title="Admission Enquiry"
+  heading="Ask us about"
+  accent="admission"
+  eyebrow="Enquire"
+  description={`Ask about admission to ${site.name}, ${site.city}. Leave your number and the admissions office will contact you.`}
+  lead="Leave your number and the class you are interested in. The admissions office will call or WhatsApp you."
+  image="site/school-entrance"
+  imageAlt="The Brighton school entrance"
+>
+  <section class="section">
+    <div class="wrap split split--top">
+      <EnquiryForm />
+      <aside class="callout">
+        <p>
+          <strong>Prefer to talk now?</strong>
+        </p>
+        <p>
+          Call <a href={`tel:${phone.tel}`}>{phone.number}</a> or
+          <a href={wa} target="_blank" rel="noopener">
+            message us on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+          . The admissions office is open every day, Sundays included.
+        </p>
+        <p>
+          Read about the <a href="/admissions/#procedure">admission process</a>, the
+          <a href="/admissions/#best">entrance test</a> and the <a href="/admissions/fee/">fees</a>.
+        </p>
+      </aside>
+    </div>
+  </section>
+</Page>
