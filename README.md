@@ -4,7 +4,7 @@ A rebuilt website for Brighton International School, with **Prism**, a school as
 questions in English and Hindi from the school's own published information.
 
 - **Website:** 63 pages built with [Astro](https://astro.build) 7. Content and photos come from the school's official
-  website. Each section has its own animation, and visitors who turn on reduced motion get a still page.
+  website. Each section has its own animation, and visitors who turn on reduced motion get a still page. The website URL is https://hetaksh-cyber.github.io/brighton-international-school/
 - **Prism:** searches the website's own text and answers with links to the pages it used. It runs in the browser with
   no paid key. On a Node server it can also use a model (Claude, or a free self-hosted Ollama model).
 - **Details:** [HANDOVER.md](HANDOVER.md) covers hosting, costs, Prism's safety rules, the problems found on the
